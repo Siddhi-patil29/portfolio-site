@@ -34,7 +34,7 @@ export const portfolio = {
   linkedin: "https://www.linkedin.com/in/siddhi-p-6a47b2344",
   location: "Nashik, Maharashtra, India",
   profileImage: "/profile.jpg",
-  resumeUrl: "", // Add "/resume.pdf" after placing your PDF in public/resume.pdf
+  resumeUrl: "/resume.pdf",
   about:
     "Second-year Mechanical Engineering student at KBTCOE, Nashik (9.05 CGPA in first year) interested in mechanical design, renewable energy, and EV technology. I am currently learning AutoCAD, have worked on Arduino-based automation and a solar EV charging project, and completed a 10-week internship at Scaler School of Technology. President-Elect of the ISHRAE Student Chapter and Secretary of MESA, with experience in event coordination, anchoring, and state-level cricket.",
   skills: {

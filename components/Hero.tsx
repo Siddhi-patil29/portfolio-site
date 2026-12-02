@@ -47,22 +47,21 @@ export default function Hero() {
           View Projects <ArrowRight className="ml-2" size={18} />
         </a>
 
-        {portfolio.resumeUrl ? (
+        {portfolio.resumeUrl && (
           <a
             href={portfolio.resumeUrl}
-            download
+            download="Siddhi_Patil_Resume.pdf"
             className="inline-flex items-center px-6 py-3 border border-primary text-primary dark:border-blue-400 dark:text-blue-300 rounded-full font-medium hover:bg-primary/10 dark:hover:bg-blue-900/30 transition"
           >
             <Download className="mr-2" size={18} /> Download Resume
           </a>
-        ) : (
-          <a
-            href="#contact"
-            className="inline-flex items-center px-6 py-3 border border-primary text-primary dark:border-blue-400 dark:text-blue-300 rounded-full font-medium hover:bg-primary/10 dark:hover:bg-blue-900/30 transition"
-          >
-            <Mail className="mr-2" size={18} /> Contact Me
-          </a>
         )}
+        <a
+          href="#contact"
+          className="inline-flex items-center px-6 py-3 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-full font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+        >
+          <Mail className="mr-2" size={18} /> Contact Me
+        </a>
       </div>
 
       <div className="flex gap-5 mt-8">
