@@ -47,8 +47,11 @@ export default function Footer() {
           )}
           {portfolio.email && (
             <a
-              href={`mailto:${portfolio.email}`}
-              aria-label="Email"
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(portfolio.email)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Email via Gmail"
+              title={`Email ${portfolio.email}`}
               className="hover:text-blue-300 transition"
             >
               <Mail className="w-5 h-5" />

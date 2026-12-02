@@ -3,13 +3,34 @@
 import { useState } from "react";
 import { portfolio } from "@/data/portfolio";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Check, Copy, ExternalLink, Mail, MapPin, Phone, Send } from "lucide-react";
 
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const gmailBaseUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    portfolio.email
+  )}`;
+
+  const gmailComposeUrl = `${gmailBaseUrl}&su=${encodeURIComponent(
+    `Portfolio Inquiry from ${name || "Visitor"}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+  )}`;
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(portfolio.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -17,7 +38,10 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
     );
-    window.location.href = `mailto:${portfolio.email}?subject=${subject}&body=${body}`;
+    window.open(
+      `mailto:${portfolio.email}?subject=${subject}&body=${body}`,
+      "_self"
+    );
     setSubmitted(true);
   };
 
@@ -41,7 +65,7 @@ export default function Contact() {
             <div className="bg-white dark:bg-gray-900 p-5 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-primary dark:text-blue-300 mt-0.5 shrink-0" />
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
                     Email
                   </p>
@@ -51,6 +75,31 @@ export default function Contact() {
                   >
                     {portfolio.email}
                   </a>
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    <a
+                      href={gmailBaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md bg-primary/10 dark:bg-blue-900/40 text-primary dark:text-blue-200 hover:bg-primary/20 transition"
+                    >
+                      Open in Gmail <ExternalLink size={12} />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                    >
+                      {copied ? (
+                        <>
+                          Copied <Check size={12} className="text-green-600" />
+                        </>
+                      ) : (
+                        <>
+                          Copy <Copy size={12} />
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -155,13 +204,19 @@ export default function Contact() {
             </button>
 
             {submitted && (
-              <p className="text-sm text-green-700 dark:text-green-400 text-center">
-                Your email app should open with this message pre-filled. You can also email{" "}
-                <a href={`mailto:${portfolio.email}`} className="underline">
-                  {portfolio.email}
-                </a>{" "}
-                directly.
-              </p>
+              <div className="text-sm text-green-700 dark:text-green-400 text-center space-y-2">
+                <p>
+                  If your desktop email app did not open automatically, send it directly in your browser:
+                </p>
+                <a
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary/10 dark:bg-blue-900/40 text-primary dark:text-blue-200 font-medium hover:bg-primary/20 transition"
+                >
+                  Open in Gmail <ExternalLink size={14} />
+                </a>
+              </div>
             )}
           </form>
         </div>

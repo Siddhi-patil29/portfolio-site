@@ -88,8 +88,11 @@ export default function Hero() {
           </svg>
         </a>
         <a
-          href={`mailto:${portfolio.email}`}
-          aria-label="Email"
+          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(portfolio.email)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Email via Gmail"
+          title={`Email ${portfolio.email}`}
           className="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
         >
           <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
