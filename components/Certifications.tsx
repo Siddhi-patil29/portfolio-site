@@ -15,9 +15,10 @@ import ImageLightbox, { type LightboxItem } from "./ImageLightbox";
 export default function Certifications() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const certsWithFiles = portfolio.certifications.filter((c) => Boolean(c.fileUrl));
-  const certsWithoutFiles = portfolio.certifications.filter((c) => !c.fileUrl);
+  const featuredCerts = portfolio.certifications.filter((c) => Boolean(c.featured));
+  const otherCerts = portfolio.certifications.filter((c) => !c.featured);
 
+  const certsWithFiles = portfolio.certifications.filter((c) => Boolean(c.fileUrl));
   const lightboxItems: LightboxItem[] = certsWithFiles.map((c) => ({
     title: c.title,
     subtitle: `${c.issuer}${c.date ? ` · ${c.date}` : ""}`,
@@ -56,13 +57,13 @@ export default function Certifications() {
             </h2>
           </div>
           <p className="text-sm text-[var(--text-secondary)] max-w-md">
-            Original certificates, official verification links, and verified technical coursework.
+            Core mechanical, CAD, computing, and energy credentials featured first, with all remaining verified certificates listed below.
           </p>
         </motion.div>
 
-        {/* Visual Certificate Cards (with actual certificate images) */}
+        {/* 5 Core Engineering Certificate Cards (CFD, AutoCAD, MATLAB, Solar PV, ISHRAE) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {certsWithFiles.map((cert) => (
+          {featuredCerts.map((cert) => (
             <motion.article
               key={cert.id}
               initial={{ opacity: 0, y: 14 }}
@@ -142,48 +143,64 @@ export default function Certifications() {
           ))}
         </div>
 
-        {/* Additional Verified Credentials & Memberships */}
+        {/* Compact Additional Credentials & Memberships List (All files & links preserved) */}
         <div className="space-y-4">
           <h3 className="text-lg font-bold text-[var(--text-heading)]">
-            Additional Verified Credentials &amp; Memberships
+            Other Certifications &amp; Credentials
           </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {certsWithoutFiles.map((cert) => (
+          <div className="studio-card rounded-2xl divide-y divide-[var(--border-hairline)] overflow-hidden">
+            {otherCerts.map((cert) => (
               <div
                 key={cert.id}
-                className="studio-card rounded-2xl p-5 flex flex-col justify-between gap-3"
+                className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg-muted)]/40 transition"
               >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Award size={14} className="text-[var(--accent)] shrink-0" />
+                    <h4 className="text-sm font-bold text-[var(--text-heading)]">
+                      {cert.title}
+                    </h4>
+                    <span className="text-[11px] font-mono text-[var(--accent)]">
                       {cert.category}
                     </span>
-                    <Award size={16} className="text-[var(--accent)] shrink-0" />
                   </div>
-                  <h4 className="text-base font-bold text-[var(--text-heading)]">
-                    {cert.title}
-                  </h4>
-                  <p className="text-xs font-medium text-[var(--text-secondary)]">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     {cert.issuer}
                     {cert.date ? ` · ${cert.date}` : ""}
-                  </p>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed pt-1">
-                    {cert.summary}
+                    {cert.credentialId ? ` · ID: ${cert.credentialId}` : ""}
                   </p>
                 </div>
 
-                {cert.credentialUrl && (
-                  <div className="pt-2 border-t border-[var(--border-hairline)]">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {cert.fileUrl && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => openFilePreview(cert)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--btn-primary-bg)] text-white text-[11px] font-medium hover:opacity-90 transition"
+                      >
+                        <Eye size={12} /> View Certificate
+                      </button>
+                      <a
+                        href={cert.fileUrl}
+                        download
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border-hairline)] text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+                      >
+                        <Download size={12} /> Download
+                      </a>
+                    </>
+                  )}
+                  {cert.credentialUrl && (
                     <a
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)] hover:underline"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border-hairline)] text-[11px] font-medium text-[var(--accent)] hover:bg-[var(--bg-muted)] transition"
                     >
-                      View Credential <ExternalLink size={12} />
+                      Verify <ExternalLink size={11} />
                     </a>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             ))}
           </div>

@@ -13,16 +13,7 @@ import {
   Terminal,
   Wind,
 } from "lucide-react";
-import { portfolio, type SkillLevel, type SkillSpecimen } from "@/data/portfolio";
-
-const levelClasses: Record<SkillLevel, string> = {
-  Beginner:
-    "bg-neutral-500/10 text-neutral-600 dark:text-neutral-300 border-neutral-500/25",
-  Learning:
-    "bg-[#0f2744]/10 dark:bg-[#7ba6d6]/15 text-[#0f2744] dark:text-[#93c5fd] border-[#0f2744]/25 dark:border-[#7ba6d6]/30",
-  Experienced:
-    "bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 border-emerald-600/25",
-};
+import { portfolio, type SkillSpecimen } from "@/data/portfolio";
 
 function SkillIcon({ id }: { id: SkillSpecimen["id"] }) {
   const cls = "w-5 h-5 text-[var(--accent)]";
@@ -77,11 +68,11 @@ export default function Skills() {
             </h2>
           </div>
           <p className="text-sm text-[var(--text-secondary)] max-w-md">
-            Select or hover any skill to review what I have learned, tools used, and practical applications.
+            Select or hover any skill to inspect technical foundations, tools used, and practical engineering applications.
           </p>
         </motion.div>
 
-        {/* Clean 9-Skill Responsive Grid */}
+        {/* Clean 9-Skill Responsive Grid (no proficiency badges) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {portfolio.skills.map((skill) => {
             const isActive = skill.id === activeSkill.id;
@@ -97,22 +88,15 @@ export default function Skills() {
                     : "studio-card hover:bg-[var(--bg-muted)]/60"
                 }`}
               >
-                <div className="flex items-start justify-between gap-3 mb-3.5">
+                <div className="flex items-center justify-between gap-3 mb-3.5">
                   <div className="p-2.5 rounded-xl bg-[var(--bg-muted)] border border-[var(--border-hairline)]">
                     <SkillIcon id={skill.id} />
                   </div>
-                  <span
-                    className={`px-2.5 py-0.5 text-[11px] font-medium rounded-full border ${
-                      levelClasses[skill.level]
-                    }`}
-                  >
-                    {skill.level}
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+                    {skill.category}
                   </span>
                 </div>
-                <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
-                  {skill.category}
-                </p>
-                <h3 className="text-base font-semibold text-[var(--text-primary)] mt-0.5">
+                <h3 className="text-base font-semibold text-[var(--text-primary)]">
                   {skill.name}
                 </h3>
               </button>
@@ -136,19 +120,12 @@ export default function Skills() {
                 </p>
               </div>
             </div>
-            <span
-              className={`inline-block px-3 py-1 text-xs font-medium rounded-full border ${
-                levelClasses[activeSkill.level]
-              }`}
-            >
-              Proficiency Status: {activeSkill.level}
-            </span>
           </div>
 
           <div className="md:col-span-8 grid sm:grid-cols-2 gap-4 text-sm">
             <div className="rounded-2xl bg-[var(--bg-muted)]/70 border border-[var(--border-hairline)] p-4">
               <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)] font-semibold mb-1.5">
-                What I Have Learned
+                Core Foundations
               </p>
               <p className="text-[var(--text-primary)] leading-relaxed">
                 {activeSkill.learned}

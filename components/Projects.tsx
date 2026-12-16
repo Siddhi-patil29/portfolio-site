@@ -4,16 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
-  Activity,
   ArrowUpRight,
   Cpu,
   Expand,
   Eye,
-  FileCode2,
   FolderGit2,
   Info,
   Sparkles,
-  Video,
   X,
 } from "lucide-react";
 import { portfolio, type FeaturedProject } from "@/data/portfolio";
@@ -24,101 +21,6 @@ function TechnicalProjectPreview({
 }: {
   kind: NonNullable<FeaturedProject["previewKind"]>;
 }) {
-  if (kind === "seo") {
-    return (
-      <div className="w-full h-full p-6 flex flex-col justify-between bg-[var(--bg-muted)] text-[var(--text-primary)] font-mono text-xs">
-        <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
-          <span className="inline-flex items-center gap-1.5 font-sans font-semibold text-[var(--accent)]">
-            <FileCode2 size={14} /> SEO Content Cluster Architecture
-          </span>
-          <span>FUTURE_PE_03</span>
-        </div>
-        <div className="grid grid-cols-2 gap-3 my-2 font-sans">
-          <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3.5">
-            <p className="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
-              Target Domain
-            </p>
-            <p className="font-semibold mt-1">HVAC&amp;R · Nashik</p>
-          </div>
-          <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3.5">
-            <p className="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
-              Workflow
-            </p>
-            <p className="font-semibold mt-1">Keyword Clustering</p>
-          </div>
-        </div>
-        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-3.5 py-2.5 text-[11px] text-[var(--text-secondary)] truncate">
-          prompts/ → local-seo-strategy.md · hvac-blog-clusters.md
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "ugc") {
-    return (
-      <div className="w-full h-full p-6 flex flex-col justify-between bg-[var(--bg-muted)] text-[var(--text-primary)] font-mono text-xs">
-        <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
-          <span className="inline-flex items-center gap-1.5 font-sans font-semibold text-[var(--accent)]">
-            <Video size={14} /> UGC AdCraft AI Pipeline
-          </span>
-          <span>FUTURE_PE_02</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2.5 my-2 font-sans">
-          {["Hooks & Script", "Synthesia AI", "IG & CTAs"].map((step, i) => (
-            <div
-              key={step}
-              className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3"
-            >
-              <p className="text-[10px] font-mono text-[var(--accent)]">
-                0{i + 1}
-              </p>
-              <p className="font-semibold text-xs mt-1">{step}</p>
-            </div>
-          ))}
-        </div>
-        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-3.5 py-2.5 text-[11px] text-[var(--text-secondary)] truncate">
-          Product Campaign · boAt Airdopes 141 Gen 2
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "vision") {
-    return (
-      <div className="w-full h-full p-6 flex flex-col justify-between bg-[var(--bg-muted)] text-[var(--text-primary)] font-mono text-xs">
-        <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
-          <span className="inline-flex items-center gap-1.5 font-sans font-semibold text-[var(--accent)]">
-            <Eye size={14} /> Computer Vision Landmark Pipeline
-          </span>
-          <span>OpenCV + MediaPipe</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2.5 my-2 font-sans">
-          <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3">
-            <p className="text-[10px] uppercase text-[var(--text-secondary)]">
-              Right Hand
-            </p>
-            <p className="font-semibold text-xs mt-1">Brightness</p>
-          </div>
-          <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3">
-            <p className="text-[10px] uppercase text-[var(--text-secondary)]">
-              Left Hand
-            </p>
-            <p className="font-semibold text-xs mt-1">OS Cursor</p>
-          </div>
-          <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3">
-            <p className="text-[10px] uppercase text-[var(--text-secondary)]">
-              Eye Blink
-            </p>
-            <p className="font-semibold text-xs mt-1">Zoom Toggle</p>
-          </div>
-        </div>
-        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-3.5 py-2.5 text-[11px] text-[var(--text-secondary)] truncate">
-          21 Hand Landmarks + FaceMesh EAR → PyAutoGUI Control
-        </div>
-      </div>
-    );
-  }
-
   if (kind === "arduino") {
     return (
       <div className="w-full h-full p-6 flex flex-col justify-between bg-[var(--bg-muted)] text-[var(--text-primary)] font-mono text-xs">
@@ -159,26 +61,32 @@ function TechnicalProjectPreview({
     <div className="w-full h-full p-6 flex flex-col justify-between bg-[var(--bg-muted)] text-[var(--text-primary)] font-mono text-xs">
       <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
         <span className="inline-flex items-center gap-1.5 font-sans font-semibold text-[var(--accent)]">
-          <Activity size={14} /> 12-Month Load &amp; Solar Analytics
+          <Eye size={14} /> Computer Vision Landmark Pipeline
         </span>
-        <span>Energy-Guard</span>
+        <span>OpenCV + MediaPipe</span>
       </div>
-      <div className="grid grid-cols-2 gap-3 my-2 font-sans">
-        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
-            Diagnostics
+      <div className="grid grid-cols-3 gap-2.5 my-2 font-sans">
+        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3">
+          <p className="text-[10px] uppercase text-[var(--text-secondary)]">
+            Right Hand
           </p>
-          <p className="font-semibold mt-1">Idle Baseload &amp; Wastage</p>
+          <p className="font-semibold text-xs mt-1">Brightness</p>
         </div>
-        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
-            Recommendation
+        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3">
+          <p className="text-[10px] uppercase text-[var(--text-secondary)]">
+            Left Hand
           </p>
-          <p className="font-semibold mt-1">Rooftop Solar Advisory</p>
+          <p className="font-semibold text-xs mt-1">OS Cursor</p>
+        </div>
+        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3">
+          <p className="text-[10px] uppercase text-[var(--text-secondary)]">
+            Eye Blink
+          </p>
+          <p className="font-semibold text-xs mt-1">Zoom Toggle</p>
         </div>
       </div>
       <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-3.5 py-2.5 text-[11px] text-[var(--text-secondary)] truncate">
-        12-Month kWh Profiling · Wastage Detection · Solar ROI
+        21 Hand Landmarks + FaceMesh EAR → PyAutoGUI Control
       </div>
     </div>
   );
@@ -210,31 +118,30 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-20 sm:py-28 px-4 sm:px-6 border-t border-[var(--border-hairline)]"
+      className="py-20 sm:py-24 px-4 sm:px-6 border-t border-[var(--border-hairline)]"
     >
       <div id="work" className="scroll-mt-24" />
-      <div className="max-w-7xl mx-auto space-y-16">
-        {/* Sarthak-inspired Editorial Header updated for Mechanical Engineering */}
+      <div className="max-w-7xl mx-auto space-y-14">
         <motion.div
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[var(--border-hairline)] pb-10"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[var(--border-hairline)] pb-8"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="max-w-2xl space-y-3">
+          <div className="max-w-2xl space-y-2.5">
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)]">
-              03 · Selected Engineering &amp; AI Work
+              03 · Selected Engineering &amp; Applied Work
             </p>
             <h2 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-heading)] leading-[1.08]">
               Engineering ideas into real-world work.
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md leading-relaxed">
-            Deployed AI platforms, Smart India Hackathon EV station architecture, computer vision, Arduino automation, and HVAC&amp;R systems.
+            Featured mechanical concepts, embedded hardware automation, computer vision, and full-stack software.
           </p>
         </motion.div>
 
-        {/* Editorial Numbered Rows + Balanced Preview Frames */}
+        {/* 4 Featured Engineering Projects */}
         <div className="divide-y divide-[var(--border-hairline)]">
           {portfolio.featuredProjects.map((project, idx) => {
             const isEven = idx % 2 === 1;
@@ -247,7 +154,7 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: Math.min(idx * 0.04, 0.16) }}
-                className="py-12 first:pt-2 last:pb-4 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+                className="py-10 first:pt-2 last:pb-4 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center"
               >
                 {/* Preview Column */}
                 <div
@@ -276,11 +183,10 @@ export default function Projects() {
                       </>
                     ) : (
                       <TechnicalProjectPreview
-                        kind={project.previewKind ?? "seo"}
+                        kind={project.previewKind ?? "arduino"}
                       />
                     )}
 
-                    {/* Signature Circular Corner Action Button */}
                     {actionHref ? (
                       <a
                         href={actionHref}
@@ -308,7 +214,7 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Editorial Spec Column */}
+                {/* Spec Column: Problem, My Role, Outcome (1 concise line each) */}
                 <div
                   className={`lg:col-span-6 space-y-4 ${
                     isEven ? "lg:order-1" : "lg:order-2"
@@ -330,7 +236,7 @@ export default function Projects() {
                     </p>
                   </div>
 
-                  <div className="space-y-2.5 text-sm leading-relaxed">
+                  <div className="space-y-2 text-sm leading-relaxed">
                     <p className="text-[var(--text-secondary)]">
                       <span className="font-semibold text-[var(--text-primary)]">
                         Problem:{" "}
@@ -339,15 +245,15 @@ export default function Projects() {
                     </p>
                     <p className="text-[var(--text-secondary)]">
                       <span className="font-semibold text-[var(--text-primary)]">
-                        Contribution:{" "}
+                        My Role:{" "}
                       </span>
-                      {project.contribution}
+                      {project.role}
                     </p>
                     <p className="text-[var(--text-secondary)]">
                       <span className="font-semibold text-[var(--text-primary)]">
-                        Key Learning:{" "}
+                        Outcome:{" "}
                       </span>
-                      {project.keyLearning}
+                      {project.outcome}
                     </p>
                   </div>
 
@@ -400,7 +306,7 @@ export default function Projects() {
                         onClick={() => setSelectedProject(project)}
                         className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
                       >
-                        Architecture Details
+                        Details
                       </button>
                     )}
                   </div>
@@ -410,12 +316,12 @@ export default function Projects() {
           })}
         </div>
 
-        {/* Supplementary Engineering Research / Competition Poster */}
+        {/* Compact More Projects List */}
         {portfolio.additionalProjects.length > 0 && (
-          <div className="pt-4 space-y-5">
+          <div className="pt-2 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xl font-bold text-[var(--text-heading)]">
-                Technical Presentations &amp; Repositories
+              <h3 className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
+                More Projects
               </h3>
               <a
                 href={portfolio.profile.github}
@@ -423,36 +329,51 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
               >
-                Browse All Repositories on GitHub <ArrowUpRight size={14} />
+                All Repositories on GitHub <ArrowUpRight size={14} />
               </a>
             </div>
 
-            <div className="grid gap-4">
-              {portfolio.additionalProjects.map((repo) => (
+            <div className="studio-card rounded-2xl divide-y divide-[var(--border-hairline)] overflow-hidden">
+              {portfolio.additionalProjects.map((item) => (
                 <div
-                  key={repo.title}
-                  className="studio-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  key={item.title}
+                  className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg-muted)]/40 transition"
                 >
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)]">
-                      {repo.tag}
-                    </span>
-                    <h4 className="text-lg font-bold text-[var(--text-heading)]">
-                      {repo.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-                      {repo.description}
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="text-sm font-bold text-[var(--text-heading)]">
+                        {item.title}
+                      </h4>
+                      <span className="text-[11px] font-mono text-[var(--accent)]">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                      {item.description}
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 shrink-0">
-                    {repo.technologies.map((t) => (
-                      <span
-                        key={t}
-                        className="px-2.5 py-1 rounded-full text-xs bg-[var(--bg-muted)] border border-[var(--border-hairline)] text-[var(--text-primary)]"
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--btn-primary-bg)] text-white text-[11px] font-medium hover:opacity-90 transition"
                       >
-                        {t}
-                      </span>
-                    ))}
+                        Live <ArrowUpRight size={12} />
+                      </a>
+                    )}
+                    {item.repoUrl && (
+                      <a
+                        href={item.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[var(--border-hairline)] text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+                      >
+                        <FolderGit2 size={12} /> GitHub
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}
@@ -508,19 +429,10 @@ export default function Projects() {
               </div>
             )}
 
-            <div className="rounded-2xl bg-[var(--bg-muted)]/70 border border-[var(--border-hairline)] p-4">
-              <p className="text-[11px] uppercase tracking-wider font-semibold text-[var(--text-secondary)] mb-1">
-                Objective
-              </p>
-              <p className="text-sm text-[var(--text-primary)] leading-relaxed">
-                {selectedProject.objective}
-              </p>
-            </div>
-
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="rounded-2xl bg-[var(--bg-muted)]/70 border border-[var(--border-hairline)] p-4">
                 <p className="text-[11px] uppercase tracking-wider font-semibold text-[var(--text-secondary)] mb-1">
-                  Problem Statement
+                  Problem
                 </p>
                 <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
                   {selectedProject.problemStatement}
@@ -528,10 +440,10 @@ export default function Projects() {
               </div>
               <div className="rounded-2xl bg-[var(--bg-muted)]/70 border border-[var(--border-hairline)] p-4">
                 <p className="text-[11px] uppercase tracking-wider font-semibold text-[var(--text-secondary)] mb-1">
-                  Key Learning
+                  Outcome
                 </p>
                 <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
-                  {selectedProject.keyLearning}
+                  {selectedProject.outcome}
                 </p>
               </div>
             </div>
@@ -549,7 +461,7 @@ export default function Projects() {
 
             <div>
               <p className="text-xs uppercase tracking-wider font-semibold text-[var(--text-secondary)] mb-2">
-                Key Features &amp; Architecture
+                Key Highlights
               </p>
               <ul className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm">
                 {selectedProject.highlights.map((item) => (
@@ -566,11 +478,9 @@ export default function Projects() {
 
             <div className="text-sm">
               <p className="text-xs uppercase tracking-wider font-semibold text-[var(--text-secondary)] mb-1">
-                My Contribution
+                My Role
               </p>
-              <p className="text-[var(--text-primary)]">
-                {selectedProject.contribution}
-              </p>
+              <p className="text-[var(--text-primary)]">{selectedProject.role}</p>
             </div>
 
             {selectedProject.note && (
