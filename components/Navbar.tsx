@@ -87,7 +87,7 @@ export default function Navbar() {
           {/* Center: Clean Single-Row Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-0.5 px-2 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs"
+            className="hidden xl:flex items-center gap-0.5 px-1.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs shrink-0"
           >
             {navLinks.map((link) => {
               const isActive = activeId === link.id;
@@ -95,7 +95,7 @@ export default function Navbar() {
                 <Link
                   key={link.id}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  className={`px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive
                       ? "bg-[var(--btn-primary-bg)] text-white"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
@@ -108,13 +108,13 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Motion Toggle + 3-Option Theme Selector + View Resume + Mobile Toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setMotionEnabled(!motionEnabled)}
               aria-pressed={motionEnabled}
               title="Toggle 3D gear rotation & motion"
-              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
+              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0 transition"
             >
               <Waves size={11} className={motionEnabled ? "text-cyan-600 dark:text-cyan-400" : ""} />
               <span>{motionEnabled ? "Motion On" : "Motion Off"}</span>
@@ -123,7 +123,7 @@ export default function Navbar() {
             <div
               role="group"
               aria-label="Color theme selector"
-              className="inline-flex items-center p-0.5 rounded-full bg-[var(--bg-muted)] border border-[var(--border-hairline)]"
+              className="inline-flex items-center p-0.5 rounded-full bg-[var(--bg-muted)] border border-[var(--border-hairline)] shrink-0"
             >
               {themeOptions.map((opt) => {
                 const Icon = opt.icon;
@@ -135,7 +135,7 @@ export default function Navbar() {
                     onClick={() => setTheme(opt.id)}
                     aria-pressed={active}
                     title={`${opt.label} theme`}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition ${
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition ${
                       active
                         ? "bg-[var(--btn-primary-bg)] text-white shadow-xs"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -151,7 +151,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setResumeOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--btn-primary-bg)] text-white hover:opacity-90 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--btn-primary-bg)] text-white whitespace-nowrap shrink-0 hover:opacity-90 transition"
             >
               <Download size={13} />
               <span>View Resume</span>

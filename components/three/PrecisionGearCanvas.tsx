@@ -174,18 +174,18 @@ function PrecisionGearAssembly({ mode, motionEnabled }: GearStageProps) {
   const fogColor =
     mode === "dark" ? "#0c1017" : mode === "warm" ? "#f7f4ed" : "#ffffff";
 
-  // Theme-adapted realistic alloy steel materials
+  // Theme-adapted realistic brushed alloy steel materials
   const steelColor = isDark
-    ? "#6d7d92"
+    ? "#7b8ca3"
     : mode === "warm"
-      ? "#b5aea1"
-      : "#b8c2cf";
+      ? "#c9c2b5"
+      : "#cfd8e3";
   const hubColor = isDark
-    ? "#364558"
+    ? "#425368"
     : mode === "warm"
-      ? "#888075"
-      : "#7b8798";
-  const accentRimColor = isDark ? "#38bdf8" : "#0f2744";
+      ? "#9e9688"
+      : "#9aa6b8";
+  const accentRimColor = isDark ? "#38bdf8" : "#0284c7";
 
   useFrame((state, delta) => {
     const docHeight =
@@ -211,14 +211,14 @@ function PrecisionGearAssembly({ mode, motionEnabled }: GearStageProps) {
     }
 
     if (assemblyRef.current) {
-      const baseTiltX = 0.24 + scrollProgress * 0.16;
-      const baseTiltY = -0.34 + scrollProgress * 0.28;
+      const baseTiltX = 0.34 + scrollProgress * 0.16;
+      const baseTiltY = -0.48 + scrollProgress * 0.28;
       const mouseX = motionEnabled ? state.pointer.y * 0.08 : 0;
       const mouseY = motionEnabled ? state.pointer.x * 0.1 : 0;
 
       const targetX = baseTiltX + mouseX;
       const targetY = baseTiltY + mouseY;
-      const targetPosY = -0.05 - scrollProgress * 0.55;
+      const targetPosY = 0.08 - scrollProgress * 0.5;
 
       assemblyRef.current.rotation.x = THREE.MathUtils.lerp(
         assemblyRef.current.rotation.x,
@@ -246,49 +246,49 @@ function PrecisionGearAssembly({ mode, motionEnabled }: GearStageProps) {
 
   return (
     <>
-      <fog attach="fog" args={[fogColor, 6.5, 16.5]} />
+      <fog attach="fog" args={[fogColor, 7.0, 17.5]} />
 
       <Environment resolution={256}>
-        <group rotation={[-Math.PI / 3, 0, 0]}>
+        <group rotation={[-Math.PI / 4, 0, 0]}>
           <Lightformer
             form="rect"
-            intensity={isDark ? 1.8 : 2.6}
-            position={[0, 5, -2]}
-            scale={[10, 4, 1]}
+            intensity={isDark ? 2.1 : 3.2}
+            position={[2, 4, 5]}
+            scale={[9, 3.5, 1]}
             color="#ffffff"
           />
           <Lightformer
             form="rect"
-            intensity={isDark ? 1.4 : 1.3}
-            position={[-6, 1, 2]}
-            rotation={[0, Math.PI / 2, 0]}
+            intensity={isDark ? 1.5 : 2.1}
+            position={[-5, 2, 4]}
+            rotation={[0, Math.PI / 3, 0]}
             scale={[8, 3, 1]}
-            color={isDark ? "#93c5fd" : "#eef2f7"}
+            color={isDark ? "#93c5fd" : "#f8fafc"}
           />
           <Lightformer
             form="rect"
-            intensity={isDark ? 1.6 : 1.1}
-            position={[6, -2, 3]}
-            rotation={[0, -Math.PI / 2, 0]}
+            intensity={isDark ? 1.8 : 1.5}
+            position={[6, -3, 3]}
+            rotation={[0, -Math.PI / 2.2, 0]}
             scale={[7, 3, 1]}
-            color={isDark ? "#38bdf8" : "#dbeafe"}
+            color={isDark ? "#38bdf8" : "#e0f2fe"}
           />
         </group>
       </Environment>
 
-      <ambientLight intensity={isDark ? 0.35 : 0.75} />
+      <ambientLight intensity={isDark ? 0.32 : 0.85} />
       <directionalLight
-        position={[5, 6, 5]}
-        intensity={isDark ? 1.45 : 1.25}
+        position={[6, 7, 6]}
+        intensity={isDark ? 1.65 : 1.55}
         color="#ffffff"
       />
       <directionalLight
         position={[-5, -4, 3]}
-        intensity={isDark ? 0.6 : 0.45}
+        intensity={isDark ? 0.7 : 0.5}
         color={accentRimColor}
       />
 
-      <group ref={assemblyRef} position={[2.25, -0.05, -1.6]} scale={0.98}>
+      <group ref={assemblyRef} position={[2.65, 0.08, -1.7]} scale={0.86}>
         {/* Primary 20-tooth Machined Steel Spur Gear */}
         <group ref={mainGearRef}>
           <mesh geometry={mainGeo} castShadow receiveShadow>
@@ -411,13 +411,13 @@ export default function PrecisionGearCanvas() {
     <div
       aria-hidden="true"
       className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-500 ${
-        isDark ? "opacity-65" : "opacity-55"
+        isDark ? "opacity-60" : "opacity-45"
       }`}
       style={{
         maskImage:
-          "radial-gradient(ellipse 85% 85% at 72% 42%, black 35%, rgba(0,0,0,0.35) 75%, transparent 100%)",
+          "radial-gradient(ellipse 68% 82% at 78% 46%, black 30%, rgba(0,0,0,0.3) 68%, transparent 98%)",
         WebkitMaskImage:
-          "radial-gradient(ellipse 85% 85% at 72% 42%, black 35%, rgba(0,0,0,0.35) 75%, transparent 100%)",
+          "radial-gradient(ellipse 68% 82% at 78% 46%, black 30%, rgba(0,0,0,0.3) 68%, transparent 98%)",
       }}
     >
       <Canvas
