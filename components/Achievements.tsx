@@ -36,7 +36,7 @@ export default function Achievements() {
             {portfolio.cricket.heading}
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2">
-            Consistency, composure under pressure, and captaincy built through state-level cricket and competitive athletics.
+            Consistency, composure under pressure, and teamwork built through state-level cricket and competitive athletics.
           </p>
         </motion.div>
 
@@ -97,7 +97,7 @@ export default function Achievements() {
 
               <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100">
                 <span>U-19 Girls State Cricket</span>
-                <span className="font-semibold">State 2nd Place · DSO Captain</span>
+                <span className="font-semibold">State 2nd Place · 2024</span>
               </div>
             </div>
           </motion.div>

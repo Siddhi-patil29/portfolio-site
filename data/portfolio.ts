@@ -54,6 +54,7 @@ export interface CertificationItem {
   issuer: string;
   category: string;
   date?: string;
+  credentialId?: string;
   summary: string;
   credentialUrl?: string;
   fileUrl?: string;
@@ -107,43 +108,44 @@ export const portfolio = {
     linkedin: "https://www.linkedin.com/in/siddhi-patil29",
     linkedinAlt: "https://www.linkedin.com/in/siddhi-p-6a47b2344",
     googleDev: "https://g.dev/siddhi29patil",
+    portfolioUrl: "https://siddhipatilportfolio.vercel.app/",
     profileImage: "/profile.jpg",
     resumeUrl: "/resume.pdf",
   },
 
   about: {
     summary:
-      "I am a second-year B.Tech Mechanical Engineering student at KBTCOE, Nashik (Savitribai Phule Pune University) with a 9.05 first-year CGPA. My engineering journey combines core mechanical design, automotive R&D curiosity, and HVAC&R leadership with hands-on software, Arduino automation, and generative AI projects.",
+      "I am a second-year B.Tech Mechanical Engineering student at KBTCOE, Nashik (Savitribai Phule Pune University, 2025–2029) with a 9.05 first-year CGPA (Sem I SGPA: 8.86, Sem II SGPA: 9.23). My engineering journey combines core mechanical design, automotive R&D curiosity, and HVAC&R leadership with hands-on software, MATLAB, Arduino automation, and generative AI projects.",
     pillars: [
       {
         label: "Mechanical Engineering",
         detail:
-          "Strong grounding in thermodynamics, engineering mechanics, and manufacturing fundamentals at KBTCOE, Nashik.",
+          "Strong grounding in thermodynamics, fluid mechanics, engineering mechanics, and manufacturing fundamentals at KBTCOE, Nashik.",
       },
       {
         label: "Automotive Engineering & R&D",
         detail:
-          "Active SAE TIFAN club member interested in vehicle systems, solar EV battery swapping infrastructure, and mechanical innovation.",
+          "Active member of SAE TIFAN and Team AGROWARRIORS interested in vehicle systems, solar EV battery swapping, and mechanical innovation.",
       },
       {
         label: "CAD/CAM & AutoCAD",
         detail:
-          "Developing AutoCAD 2D & 3D engineering graphics skills toward precision component modeling and manufacturing readiness.",
+          "Completed AutoCAD Essential Course (SourceCAD) and developing 2D/3D drafting workflows toward precision component modeling.",
       },
       {
         label: "HVAC&R Leadership",
         detail:
-          "President-Elect of the ISHRAE Student Chapter at KBTCOE, engaging with thermal comfort systems, technical talks, and industry networking.",
+          "President-Elect of ISHRAE Student Chapter at KBTCOE (2026–27) and REFCOLD India Daikin Poster presenter on Ozone-Safe Smart Refrigeration.",
       },
       {
         label: "Programming & AI Exposure",
         detail:
-          "Certified in C and Python, building web and prompt-engineered AI applications on GitHub using Next.js, TypeScript, and Gemini.",
+          "Trained in C/C++, Python (IIT Bombay), and MATLAB Onramp, building full-stack and prompt-engineered AI applications on GitHub.",
       },
       {
         label: "Teamwork & Discipline",
         detail:
-          "Shaped by serving as MESA Secretary, coordinating technical student events, and competing in state-level U-19 cricket as DSO Captain.",
+          "Shaped by serving as MESA Secretary, Team Forge Operations Lead, SIH 2026 Team Leader, and representing the state in U-19 Girls Cricket.",
       },
     ],
   },
@@ -155,10 +157,10 @@ export const portfolio = {
       level: "Learning",
       category: "Core Engineering",
       learned:
-        "Thermodynamics, engineering mechanics, manufacturing fundamentals, solar PV fundamentals, and EV battery energy storage.",
-      tools: ["Thermodynamics", "Engineering Mechanics", "Arduino IDE", "Solar PV Concepts"],
+        "Thermodynamics, computational fluid mechanics, engineering mechanics, manufacturing fundamentals, solar PV, and MATLAB modeling.",
+      tools: ["Thermodynamics", "Computational Fluid Mechanics", "MATLAB", "Solar PV"],
       application:
-        "Designing the Solar EV Battery Swapping System concept and Arduino-actuated hardware prototypes.",
+        "Leading Team Sustainable for the Solar-Powered EV Battery Swapping Station (SIH 2026) and Arduino hardware prototypes.",
     },
     {
       id: "automotive",
@@ -166,10 +168,10 @@ export const portfolio = {
       level: "Learning",
       category: "Mobility & Vehicle Systems",
       learned:
-        "Vehicle subsystem fundamentals, EV 2W/3W energy management concepts, and team-based automotive design workflows.",
-      tools: ["SAE TIFAN", "EV Battery Concepts", "Mechanical Subsystems"],
+        "Vehicle subsystem fundamentals, EV 2W/3W battery swapping concepts, and team-based agricultural/automotive design workflows.",
+      tools: ["SAE TIFAN", "Team AGROWARRIORS", "EV Battery Systems"],
       application:
-        "Contributing to mechanical design and innovation projects in SAE TIFAN and EV charging/swapping architecture.",
+        "Collaborating on mechanical design projects in SAE TIFAN / Team AGROWARRIORS and EV energy-swapping architecture.",
     },
     {
       id: "cadcam",
@@ -188,10 +190,10 @@ export const portfolio = {
       level: "Learning",
       category: "Engineering Drafting",
       learned:
-        "2D technical drafting, dimensioning, orthographic projections, and foundational 3D mechanical wireframe modeling.",
-      tools: ["AutoCAD", "Engineering Drawing", "2D/3D Drafting"],
+        "2D technical drafting, dimensioning, orthographic projections, and foundational 3D mechanical modeling.",
+      tools: ["AutoCAD", "SourceCAD Essential Course", "2D/3D Drafting"],
       application:
-        "Drafting clean mechanical part layouts and building 3D geometric visualization skills.",
+        "Completed AutoCAD Essential Course (SourceCAD) and drafting clean mechanical component layouts.",
     },
     {
       id: "hvacr",
@@ -199,10 +201,10 @@ export const portfolio = {
       level: "Learning",
       category: "Thermal & Refrigeration",
       learned:
-        "Heating, ventilation, air-conditioning, refrigeration cycle basics, and energy-conscious thermal design.",
-      tools: ["Thermodynamics", "ISHRAE Technical Sessions", "HVAC Content Strategy"],
+        "Heating, ventilation, air-conditioning, ozone-safe smart refrigeration cycles, and energy-conscious thermal design.",
+      tools: ["ISHRAE Chapter", "Daikin Poster Competition", "HVAC Content Strategy"],
       application:
-        "Leading ISHRAE KBTCOE Student Chapter initiatives and authoring the Nashik ClimateCare HVAC SEO strategy pack.",
+        "President-Elect at ISHRAE KBTCOE (2026–27) and presenter at Daikin Global Student Poster Competition 2026 (REFCOLD India).",
     },
     {
       id: "c-prog",
@@ -213,7 +215,7 @@ export const portfolio = {
         "Structured programming, control flow, arrays, pointers, functions, and embedded C/C++ logic.",
       tools: ["C", "C++", "Arduino IDE"],
       application:
-        "Completed C Programming certification and programmed microcontroller logic for rain-sensor hardware automation.",
+        "Completed C/C++ Internship at Cognifyz Technologies and programmed microcontroller logic for hardware automation.",
     },
     {
       id: "python",
@@ -222,9 +224,9 @@ export const portfolio = {
       category: "Programming & Vision",
       learned:
         "Modular Python scripting, algorithmic problem solving, and webcam computer-vision pipelines.",
-      tools: ["Python", "OpenCV", "MediaPipe", "GitHub"],
+      tools: ["Python (IIT Bombay)", "OpenCV", "MediaPipe", "PyAutoGUI"],
       application:
-        "Completed Python certification and built OpenCV + MediaPipe hand-gesture and eye-blink Windows control.",
+        "Completed IIT Bombay Python training and built OpenCV + MediaPipe hand-gesture and eye-blink Windows control.",
     },
     {
       id: "genai",
@@ -232,10 +234,10 @@ export const portfolio = {
       level: "Learning",
       category: "AI Technology",
       learned:
-        "Agentic AI foundations, LLM API integration, Google Cloud Generative AI concepts, and AI SaaS workflows.",
-      tools: ["Google Gemini API", "Google Cloud GenAI", "Agentic AI Foundations"],
+        "Agentic AI foundations, LLM API integration, Google Cloud Generative AI Studio, and AI automation workflows.",
+      tools: ["Google Gemini API", "Google Cloud GenAI", "Simplilearn GenAI"],
       application:
-        "Integrated Gemini AI into CopyCraft AI and designed student career intelligence features in EngineerReady AI.",
+        "Integrated Gemini AI into CopyCraft AI, EngineerReady AI, and TXON AI automation internship tasks.",
     },
     {
       id: "prompt-eng",
@@ -274,8 +276,8 @@ export const portfolio = {
     {
       id: "solar-ev-station",
       title: "Solar EV Battery Swapping System",
-      subtitle: "Renewable Energy & EV Infrastructure Design",
-      badge: "Ongoing Engineering Project",
+      subtitle: "Smart India Hackathon (SIH) 2026 · Team Sustainable",
+      badge: "SIH 2026 Team Leader Project",
       objective:
         "Design a solar-assisted EV charging and battery swapping station tailored for electric two-wheelers and three-wheelers.",
       problemStatement:
@@ -283,19 +285,20 @@ export const portfolio = {
       proposedSolution:
         "Combine solar PV generation with modular battery energy storage and dedicated swapping compartments so depleted packs can be exchanged rapidly while standby packs recharge from solar power.",
       highlights: [
+        "Led Team Sustainable for Smart India Hackathon (SIH) 2026",
         "Tilted solar PV array paired with local battery energy storage",
         "Modular battery swapping bays for 2W/3W EV packs",
         "Grid-independence & charging-efficiency focused energy management concept",
       ],
       technologies: [
-        "Solar PV Fundamentals",
+        "Solar PV Design",
         "Battery Energy Storage",
         "EV Charging Systems",
         "Mechanical Layout Design",
       ],
       contribution:
-        "System conceptualization, solar-storage integration design, and mechanical station architecture.",
-      note: "Academic & engineering concept project (ongoing).",
+        "Team Leader (Siddhi Patil) driving system conceptualization, solar-storage integration, and mechanical station architecture with Team Sustainable.",
+      note: "Smart India Hackathon (SIH) 2026 engineering concept project.",
     },
     {
       id: "copycraft-ai",
@@ -350,6 +353,13 @@ export const portfolio = {
 
   additionalProjects: [
     {
+      title: "Ozone-Safe Smart Refrigeration (Daikin Poster 2026)",
+      tag: "REFCOLD India · Daikin Global Competition",
+      description:
+        "Presented \"Ozone-Safe Smart Refrigeration: Cooling the World, Protecting Its Shield\" at the Daikin Global Student Poster Competition 2026.",
+      technologies: ["HVAC&R", "Low-GWP Refrigerants", "Thermal Engineering"],
+    },
+    {
       title: "UGC AdCraft AI – boAt Airdopes 141 Gen 2",
       tag: "Future Interns Task 02",
       description:
@@ -358,19 +368,19 @@ export const portfolio = {
       repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_02",
     },
     {
+      title: "OpenCV + MediaPipe Gesture Control",
+      tag: "Computer Vision (Python)",
+      description:
+        "Webcam-based Windows computer controller tracking hands and facial landmarks: right hand adjusts brightness, left hand moves cursor, and eye blinks toggle Magnifier Zoom.",
+      technologies: ["Python", "OpenCV", "MediaPipe", "PyAutoGUI"],
+      repoUrl: "https://github.com/Siddhi-patil29/Gesture_Control",
+    },
+    {
       title: "Rain-Sensor Based Automatic Clothesline System",
       tag: "Arduino Hardware Automation",
       description:
         "Built an Arduino-controlled mechatronic system using a rain sensor and actuator to automatically retract clothes under cover when rainfall is detected.",
       technologies: ["Arduino", "C++", "Rain Sensor", "Linear Actuator"],
-    },
-    {
-      title: "OpenCV + MediaPipe Gesture Control",
-      tag: "Computer Vision (Python)",
-      description:
-        "Webcam-based Windows computer controller tracking hands and facial landmarks: right hand adjusts brightness, left hand moves cursor, and eye blinks toggle Magnifier Zoom.",
-      technologies: ["Python", "OpenCV", "MediaPipe"],
-      repoUrl: "https://github.com/Siddhi-patil29/Gesture_Control",
     },
     {
       title: "Energy Guard",
@@ -392,10 +402,10 @@ export const portfolio = {
           "Represented the state in Under-19 Girls Cricket competition, finishing as State Runners-Up (2nd Place) in 2024.",
       },
       {
-        title: "DSO Cricket Captain",
-        badge: "District Sports Organization",
+        title: "KTHM College Cricket & Sports",
+        badge: "Collegiate Sports Representation",
         detail:
-          "Served as District Sports Organization (DSO) Cricket Captain, leading match strategy, field coordination, and team discipline.",
+          "Represented KTHM College in competitive cricket and sports tournaments alongside HSC Science academics.",
       },
       {
         title: "Division-Level Athletics Participant",
@@ -404,10 +414,10 @@ export const portfolio = {
           "Competed at the division level in athletics alongside competitive state-level cricket.",
       },
       {
-        title: "Hackathons & Technical Presentations",
-        badge: "3 Hackathons · SAE",
+        title: "SIH 2026, Daikin Poster & Hackathons",
+        badge: "Competitions & Presentations",
         detail:
-          "Competed in 3 automation-focused hackathons under time constraints and delivered technical presentations in SAE student activities.",
+          "Led Team Sustainable in Smart India Hackathon (SIH) 2026, presented at Daikin Global Student Poster Competition 2026, and competed in 3 automation hackathons.",
       },
     ],
     photos: [] as MediaPhoto[],
@@ -416,32 +426,40 @@ export const portfolio = {
   leadership: {
     primaryRole: {
       title: "President-Elect",
-      organization: "ISHRAE Student Chapter, KBTCOE",
+      organization: "ISHRAE Student Chapter, KBTCOE (2026–27)",
       fullOrg: "Indian Society of Heating, Refrigerating and Air-Conditioning Engineers",
       summary:
-        "Elected to lead the ISHRAE Student Chapter at KBTCOE, advancing HVAC&R technical exposure, student engagement, and industry interaction.",
+        "Appointed President-Elect to lead the ISHRAE Student Chapter at KBTCOE Nashik, advancing HVAC&R technical exposure, workshops, student engagement, and industry interaction.",
       responsibilities: [
-        "Student chapter activities & annual technical planning",
-        "Organizing HVAC&R guest lectures and technical events",
-        "Driving student engagement and engineering awareness",
-        "Coordinating teams and networking with industry professionals",
+        "Leading chapter planning & HVAC&R technical workshops",
+        "Organizing guest lectures and engineering awareness events",
+        "Driving student participation in national competitions (REFCOLD / Daikin)",
+        "Coordinating teams and networking with HVAC&R industry professionals",
       ],
     },
     otherRoles: [
       {
-        role: "Secretary",
-        organization: "MESA | KBTCOE (Mechanical Engineering Students Association)",
-        period: "Student Leadership",
+        role: "Secretary (MESA)",
+        organization: "KBTCOE, Nashik (Mechanical Engineering Students Association)",
+        period: "Sep 2026 – Present",
         highlights: [
-          "Manage coordination and communication for association initiatives and departmental student events.",
+          "Coordinate communication, technical sessions, and student association initiatives.",
+        ],
+      },
+      {
+        role: "Operation & Logistic Lead",
+        organization: "Team Forge · KBTCOE",
+        period: "Jun 2026 – Oct 2026",
+        highlights: [
+          "Managed team operations, scheduling, and event logistics.",
         ],
       },
       {
         role: "Club Member",
-        organization: "SAE TIFAN | KBTCOE",
-        period: "Engineering Team",
+        organization: "SAE TIFAN & Team AGROWARRIORS · KBTCOE",
+        period: "Engineering Teams",
         highlights: [
-          "Collaborate on mechanical design and team-based innovation projects in automotive and agricultural engineering.",
+          "Collaborate on mechanical design and team innovation projects in automotive and agricultural engineering.",
         ],
       },
     ] as LeadershipRole[],
@@ -449,6 +467,111 @@ export const portfolio = {
   },
 
   certifications: [
+    {
+      id: "cfd-coursera",
+      title: "Computational Fluid Mechanics",
+      issuer: "Coursera",
+      category: "Mechanical & Fluid Systems",
+      date: "Jun 2026",
+      credentialId: "541ODAF6FDWO",
+      summary:
+        "Coursework covering computational fluid mechanics principles and engineering flow analysis.",
+      credentialUrl:
+        "https://www.coursera.org/account/accomplishments/records/541ODAF6FDWO",
+    },
+    {
+      id: "unstop-startup",
+      title: "eDC's Startup Clinic 4.0",
+      issuer: "Unstop",
+      category: "Entrepreneurship",
+      date: "Feb 2026",
+      credentialId: "bd5b3a9d-ef4c-4e56-9632-a39c25534b84",
+      summary:
+        "Certificate of Participation in eDC's Startup Clinic 4.0 focusing on innovation and startup problem-solving.",
+      credentialUrl:
+        "https://unstop.com/certificate-preview/bd5b3a9d-ef4c-4e56-9632-a39c25534b84",
+    },
+    {
+      id: "google-cloud-genai",
+      title: "Google Cloud Generative AI",
+      issuer: "Google Cloud",
+      category: "Generative AI",
+      summary:
+        "Verified completion in Introduction to Generative AI Studio and cloud-based AI models.",
+      credentialUrl: "https://g.dev/siddhi29patil",
+    },
+    {
+      id: "autocad-sourcecad",
+      title: "AutoCAD Essential Course for Complete Beginners",
+      issuer: "SourceCAD",
+      category: "CAD Drafting",
+      date: "Dec 2026",
+      summary:
+        "Foundational 2D CAD drawing, drafting tools, and mechanical geometry skills.",
+    },
+    {
+      id: "solar-heatspring",
+      title: "Solar Energy",
+      issuer: "HeatSpring",
+      category: "Renewable Energy",
+      date: "Dec 2026",
+      summary:
+        "Principles of solar PV energy conversion, installation fundamentals, and clean energy systems.",
+    },
+    {
+      id: "yali-renewable",
+      title: "Understanding Renewable Energy",
+      issuer: "YALI Network Abuja",
+      category: "Renewable Energy",
+      date: "Dec 2026",
+      summary:
+        "Sustainable energy systems and renewable power integration fundamentals.",
+    },
+    {
+      id: "matlab-onramp",
+      title: "MATLAB Onramp",
+      issuer: "MathWorks",
+      category: "Engineering Computing",
+      date: "Dec 2026",
+      summary:
+        "Hands-on MATLAB fundamentals for engineering computation, matrices, and data plotting.",
+    },
+    {
+      id: "genai-simplilearn",
+      title: "Generative AI Literacy",
+      issuer: "Simplilearn",
+      category: "Generative AI",
+      date: "Nov 2026",
+      summary:
+        "Core generative AI capabilities, prompting workflows, and real-world applications.",
+    },
+    {
+      id: "ishrae-membership",
+      title: "ISHRAE Nashik Chapter Student Membership",
+      issuer: "ISHRAE",
+      category: "Professional Membership",
+      date: "Aug 2026 – Aug 2027",
+      summary:
+        "Active student member of the Indian Society of Heating, Refrigerating and Air-Conditioning Engineers.",
+    },
+    {
+      id: "asme-membership",
+      title: "ASME Student Member",
+      issuer: "American Society of Mechanical Engineers",
+      category: "Professional Membership",
+      date: "Apr 2026 – Apr 2027",
+      summary:
+        "Member of the American Society of Mechanical Engineers (ASME).",
+    },
+    {
+      id: "python-iitb",
+      title: "Introduction to Programming Using Python",
+      issuer: "Indian Institute of Technology, Bombay",
+      category: "Programming",
+      date: "Mar 2026",
+      summary:
+        "Python programming foundations completed under IIT Bombay curriculum.",
+    },
     {
       id: "agentic-ai",
       title: "Foundation of Agentic AI",
@@ -458,21 +581,20 @@ export const portfolio = {
         "Foundational training covering agentic AI concepts, tool-using workflows, and modern AI developer practices.",
     },
     {
-      id: "google-cloud-genai",
-      title: "Google Cloud Generative AI",
-      issuer: "Google Cloud",
-      category: "Generative AI",
+      id: "deloitte-job-sim",
+      title: "Deloitte Cybersecurity & Data Analytics Job Simulations",
+      issuer: "Deloitte",
+      category: "Cybersecurity & Analytics",
       summary:
-        "Verified learning journey in Generative AI fundamentals and cloud-based AI models.",
-      credentialUrl: "https://g.dev/siddhi29patil",
+        "Practical Deloitte job simulations covering cybersecurity risk evaluation and data analytics workflows.",
     },
     {
-      id: "deloitte-cyber",
-      title: "Deloitte Cybersecurity Job Simulation",
-      issuer: "Deloitte",
-      category: "Cybersecurity",
+      id: "hp-life-ai",
+      title: "AI for Business Professionals",
+      issuer: "HP LIFE / HP Foundation",
+      category: "Applied AI",
       summary:
-        "Practical cybersecurity job simulation covering security awareness, risk evaluation, and response workflows.",
+        "Practical understanding of applying AI tools in professional and operational workflows.",
     },
     {
       id: "aws-sim",
@@ -490,44 +612,28 @@ export const portfolio = {
       summary:
         "Structured training covering ethical hacking principles, system vulnerabilities, and defensive security.",
     },
-    {
-      id: "c-cert",
-      title: "C Programming Language",
-      issuer: "Certificate of Completion",
-      category: "Programming",
-      summary:
-        "Core C programming fundamentals, control structures, functions, pointers, and problem-solving.",
-    },
-    {
-      id: "python-cert",
-      title: "Python Programming",
-      issuer: "Certificate of Completion",
-      category: "Programming",
-      summary:
-        "Python syntax, data structures, scripting, and foundational programming proficiency.",
-    },
   ] as CertificationItem[],
 
   education: [
     {
       degree: "B.Tech, Mechanical Engineering",
       institution:
-        "Karmaveer Baburao Ganpatrao Thakre College of Engineering (KBTCOE), Nashik",
+        "M. V. P's Karmaveer Adv. Baburao Ganpatrao Thakare College of Engineering (KBTCOE), Nashik",
       university: "Savitribai Phule Pune University (SPPU)",
-      period: "Second Year (Pursuing)",
-      score: "CGPA: 9.05 / 10 (First Year)",
+      period: "Aug 2025 – Jun 2029 (Second Year Pursuing)",
+      score: "CGPA: 9.05 / 10 (Sem I: 8.86 · Sem II: 9.23)",
       focus: [
-        "Mechanical Design",
-        "CAD / Engineering Graphics",
+        "Mechanical Design & AutoCAD",
         "Renewable Energy & EV Technology",
         "HVAC&R & Thermodynamics",
+        "ISHRAE President-Elect & Team AGROWARRIORS",
       ],
     },
     {
-      degree: "Higher Secondary Certificate (HSC – 12th)",
+      degree: "Higher Secondary Certificate (HSC – 12th, PCM & Electronics)",
       institution: "K.T.H.M. College, Nashik",
-      period: "Completed",
-      focus: ["Physics, Chemistry & Mathematics (Science Stream)"],
+      period: "Aug 2023 – Mar 2025",
+      focus: ["Physics, Chemistry, Mathematics & Electronics", "State-Level Cricket & Sports"],
     },
     {
       degree: "Secondary School Certificate (SSC – 10th)",
@@ -541,39 +647,47 @@ export const portfolio = {
     {
       title: "Prompt Engineering Intern",
       organization: "Future Interns",
-      period: "Dec 2026 (Tasks 01–03)",
-      type: "Prompt Engineering & AI Applications",
+      period: "Dec 2026 – Present",
+      type: "Internship · Remote",
       summary:
-        "Completed three applied prompt engineering tasks spanning SaaS copywriting, UGC ad generation, and local HVAC SEO strategy.",
+        "Developing applied prompt engineering systems across SaaS copywriting, UGC ad generation, and local HVAC SEO strategy.",
       points: [
         "Task 01: Built CopyCraft AI using React, TypeScript, React Three Fiber, and Google Gemini API.",
-        "Task 02: Designed UGC AdCraft AI campaign for boAt Airdopes 141 Gen 2 with Synthesia AI presenter workflow.",
-        "Task 03: Created SEO ContentCraft AI (Nashik ClimateCare) targeting HVAC&R content clustering and local SEO.",
+        "Task 02: Designed UGC AdCraft AI campaign for boAt Airdopes 141 Gen 2 with Synthesia AI workflow.",
+        "Task 03: Created SEO ContentCraft AI (Nashik ClimateCare) for HVAC&R content clustering and local SEO.",
+      ],
+    },
+    {
+      title: "AI Automation Intern",
+      organization: "TXON",
+      period: "Dec 2026 – Present",
+      type: "Internship · Remote",
+      summary:
+        "Working on AI-driven workflow automation and practical prompt/scripting tasks.",
+      points: [
+        "Designing automated AI workflows and structured prompt pipelines.",
+      ],
+    },
+    {
+      title: "C/C++ Intern",
+      organization: "Cognifyz Technologies",
+      period: "Dec 2025 – Mar 2026",
+      type: "Internship · Remote",
+      summary:
+        "Built foundational C and C++ programming projects focusing on structured logic and problem solving.",
+      points: [
+        "Completed core C/C++ development tasks and structured algorithmic exercises.",
       ],
     },
     {
       title: "Engineering & Tech Intern",
       organization: "Scaler School of Technology",
-      period: "10 Weeks",
-      type: "Internship",
+      period: "Jun 2025 – Jul 2025",
+      type: "Internship · Remote",
       summary:
-        "Completed a structured 10-week internship building technical problem-solving and modern software foundations.",
+        "Completed a structured summer program building technical problem-solving and modern software foundations.",
       points: [
-        "Completed a 10-week internship program at Scaler School of Technology.",
         "Applied structured engineering thinking across coding and technology projects.",
-      ],
-    },
-    {
-      title: "Hardware, CAD & Interdisciplinary Technical Development",
-      organization: "Academic & Student Club Exposure (KBTCOE)",
-      period: "Ongoing",
-      type: "Practical Engineering",
-      summary:
-        "Hands-on blending of mechanical hardware prototyping with modern software tools.",
-      points: [
-        "Built an Arduino-controlled rain-sensor automatic clothesline prototype using sensors and actuators.",
-        "Designing a Solar EV Battery Swapping System concept for 2W/3W electric vehicles.",
-        "Developing AutoCAD 2D/3D drafting skills alongside Python computer vision (OpenCV/MediaPipe) and Next.js web engineering.",
       ],
     },
   ] as ExperienceItem[],

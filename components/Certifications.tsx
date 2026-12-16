@@ -111,6 +111,11 @@ export default function Certifications() {
                       {cert.issuer}
                       {cert.date ? ` · ${cert.date}` : ""}
                     </p>
+                    {cert.credentialId && (
+                      <p className="text-[11px] font-mono text-[var(--text-secondary)]">
+                        ID: {cert.credentialId}
+                      </p>
+                    )}
                     <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                       {cert.summary}
                     </p>

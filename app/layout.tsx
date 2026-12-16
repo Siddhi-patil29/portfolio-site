@@ -4,9 +4,13 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://siddhipatilportfolio.vercel.app"),
   title: "Siddhi Dattatray Patil | B.Tech Mechanical Engineer",
   description:
     "Portfolio of Siddhi Dattatray Patil — B.Tech Mechanical Engineering student at KBTCOE, Nashik and President-Elect at ISHRAE Student Chapter. Focused on mechanical design, automotive engineering, HVAC&R, CAD/CAM, and AI technology.",
+  alternates: {
+    canonical: "https://siddhipatilportfolio.vercel.app/",
+  },
   keywords: [
     "Siddhi Dattatray Patil",
     "Siddhi Patil",
@@ -21,6 +25,7 @@ export const metadata: Metadata = {
     title: "Siddhi Dattatray Patil | B.Tech Mechanical Engineer",
     description:
       "Engineering Ideas Into Real-World Possibilities. Mechanical Engineering, Automotive R&D, HVAC&R, AI applications, and state-level cricket leadership.",
+    url: "https://siddhipatilportfolio.vercel.app/",
     type: "website",
   },
 };

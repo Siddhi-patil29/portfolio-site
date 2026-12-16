@@ -25,7 +25,7 @@ export default function Experience() {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {portfolio.experience.map((exp, idx) => (
             <motion.article
               key={exp.title}
