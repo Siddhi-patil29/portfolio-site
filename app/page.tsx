@@ -1,22 +1,28 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Achievements from "@/components/Achievements";
+import Leadership from "@/components/Leadership";
+import Certifications from "@/components/Certifications";
 import Education from "@/components/Education";
+import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="flex flex-col min-h-screen bg-[#07090d] text-slate-50">
       <main className="flex-1">
         <Hero />
         <About />
         <Skills />
-        <Experience />
         <Projects />
+        <Achievements />
+        <Leadership />
+        <Certifications />
         <Education />
+        <Experience />
         <Contact />
       </main>
       <Footer />

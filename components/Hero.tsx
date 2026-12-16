@@ -1,104 +1,145 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, MapPin, Download } from "lucide-react";
+import { ArrowRight, Download, Mail, Cpu, ShieldCheck } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
+import { HeroViewport } from "./three/DynamicViewports";
 
 export default function Hero() {
+  const { profile } = portfolio;
+
   return (
     <section
       id="hero"
-      className="flex flex-col items-center justify-center min-h-[88vh] bg-gradient-to-b from-primary/10 via-primary/5 to-transparent dark:from-blue-950/40 dark:via-gray-900 dark:to-gray-900 px-6 py-16 text-center"
+      className="relative min-h-[92vh] flex items-center py-16 px-6 bg-[#07090d] bg-blueprint-grid overflow-hidden"
     >
-      <motion.div
-        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-blue-900/40 text-primary dark:text-blue-200 text-sm font-medium mb-6"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <MapPin size={14} />
-        <span>{portfolio.location}</span>
-      </motion.div>
+      {/* Subtle radial studio spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-0 w-[620px] h-[620px] rounded-full bg-sky-500/10 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -left-20 w-[460px] h-[460px] rounded-full bg-[#3a6b9e]/15 blur-[110px]"
+      />
 
-      <motion.h1
-        className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary dark:text-white mb-4 tracking-tight"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        {portfolio.name}
-      </motion.h1>
-
-      <motion.h2
-        className="text-xl sm:text-2xl font-medium text-gray-700 dark:text-blue-200 mb-5"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        {portfolio.role}
-      </motion.h2>
-
-      <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl leading-relaxed">
-        {portfolio.tagline}
-      </p>
-
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        <a
-          href="#projects"
-          className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 dark:bg-blue-700 dark:hover:bg-blue-600 transition"
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center relative z-10">
+        {/* Left Column: Engineering Identity */}
+        <motion.div
+          className="lg:col-span-6 space-y-6 text-center lg:text-left"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65 }}
         >
-          View Projects <ArrowRight className="ml-2" size={18} />
-        </a>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111620] border border-sky-400/25 text-xs font-medium tracking-wider uppercase text-sky-300">
+            <Cpu size={14} className="text-sky-400" />
+            <span>Interactive 3D Mechanical Portfolio</span>
+          </div>
 
-        {portfolio.resumeUrl && (
-          <a
-            href={portfolio.resumeUrl}
-            download="Siddhi_Patil_Resume.pdf"
-            className="inline-flex items-center px-6 py-3 border border-primary text-primary dark:border-blue-400 dark:text-blue-300 rounded-full font-medium hover:bg-primary/10 dark:hover:bg-blue-900/30 transition"
-          >
-            <Download className="mr-2" size={18} /> Download Resume
-          </a>
-        )}
-        <a
-          href="#contact"
-          className="inline-flex items-center px-6 py-3 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-full font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-        >
-          <Mail className="mr-2" size={18} /> Contact Me
-        </a>
-      </div>
+          <div className="space-y-2">
+            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-white">
+              {profile.name}
+            </h1>
+            <p className="text-xl sm:text-2xl font-medium text-slate-200">
+              {profile.title}
+            </p>
+            <p className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-sky-300">
+              <ShieldCheck size={16} className="text-sky-400 shrink-0" />
+              <span>{profile.leadershipRole}</span>
+            </p>
+          </div>
 
-      <div className="flex gap-5 mt-8">
-        <a
-          href={portfolio.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          className="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+          <blockquote className="text-lg sm:text-xl font-medium italic text-slate-300 border-l-2 border-sky-400/60 pl-4 max-w-xl mx-auto lg:mx-0">
+            &ldquo;{profile.tagline}&rdquo;
+          </blockquote>
+
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            {profile.heroIntro}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-500 text-slate-950 font-semibold text-sm hover:bg-sky-400 transition shadow-lg shadow-sky-500/20"
+            >
+              Explore My Work <ArrowRight size={16} />
+            </a>
+
+            <a
+              href={profile.resumeUrl}
+              download="Siddhi_Patil_Resume.pdf"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-panel text-slate-100 font-medium text-sm hover:border-sky-400/50 transition"
+            >
+              <Download size={16} className="text-sky-400" />
+              Download Resume
+            </a>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-700 text-slate-200 font-medium text-sm hover:border-slate-500 hover:bg-slate-800/60 transition"
+            >
+              <Mail size={16} />
+              Contact Me
+            </a>
+          </div>
+
+          {/* Direct Verified Links */}
+          <div className="flex items-center justify-center lg:justify-start gap-4 pt-3 text-xs text-slate-400">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-sky-300 transition underline underline-offset-4 decoration-slate-700"
+            >
+              GitHub
+            </a>
+            <span>•</span>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-sky-300 transition underline underline-offset-4 decoration-slate-700"
+            >
+              LinkedIn
+            </a>
+            <span>•</span>
+            <a
+              href={profile.googleDev}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-sky-300 transition underline underline-offset-4 decoration-slate-700"
+            >
+              Google Developer
+            </a>
+            <span>•</span>
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                profile.email
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-sky-300 transition underline underline-offset-4 decoration-slate-700"
+            >
+              Gmail
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Right Column: 3D Mechanical Gear & Automotive Turbine */}
+        <motion.div
+          className="lg:col-span-6 h-[380px] sm:h-[460px] lg:h-[520px] relative rounded-3xl glass-panel overflow-hidden"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
         >
-          <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-            <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.45.11-3.03 0 0 .98-.31 3.2 1.18a11.13 11.13 0 012.91-.39c.99.01 1.99.13 2.91.39 2.22-1.49 3.2-1.18 3.2-1.18.64 1.58.24 2.74.12 3.03.75.81 1.2 1.84 1.2 3.1 0 4.42-2.68 5.4-5.24 5.68.42.36.8 1.09.8 2.2 0 1.59-.01 2.87-.01 3.26 0 .31.21.68.8.56A10.51 10.51 0 0023.5 12c0-6.27-5.23-11.5-11.5-11.5z" />
-          </svg>
-        </a>
-        <a
-          href={portfolio.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          className="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-        >
-          <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.024-3.037-1.851-3.037-1.853 0-2.136 1.445-2.136 2.938v5.668h-3.554V9h3.414v1.561h.05c.476-.9 1.637-1.848 3.368-1.848 3.601 0 4.267 2.37 4.267 5.452v6.287zM5.337 7.433c-1.144 0-2.067-.925-2.067-2.067 0-1.144.923-2.067 2.067-2.067 1.142 0 2.065.923 2.065 2.067 0 1.142-.923 2.067-2.065 2.067zM6.814 20.452H3.861V9h2.953v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.726v20.548C0 23.226.792 24 1.771 24h20.451C23.208 24 24 23.226 24 22.274V1.726C24 .774 23.208 0 22.225 0z" />
-          </svg>
-        </a>
-        <a
-          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(portfolio.email)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Email via Gmail"
-          title={`Email ${portfolio.email}`}
-          className="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-        >
-          <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-            <path d="M12 12.713l11.985-7.713H0L12 12.713zM12 14.713l-12-7.713V20c0 .552.447 1 1 1h22c.553 0 1-.448 1-1V7l-12 7.713z" />
-          </svg>
-        </a>
+          <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-[#07090d]/80 border border-slate-700/60 text-[11px] tracking-wider uppercase text-slate-300">
+            Turbine &amp; Spur Gear Assembly · Interactive 3D
+          </div>
+          <div className="absolute bottom-4 right-4 z-10 text-[11px] text-slate-400">
+            Move cursor or drag to inspect
+          </div>
+          <HeroViewport />
+        </motion.div>
       </div>
     </section>
   );
