@@ -1,117 +1,198 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Compass } from "lucide-react";
+import { motion } from "framer-motion";
+import { Expand } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { AboutViewport } from "./three/DynamicViewports";
+import ImageLightbox from "./ImageLightbox";
 
 export default function About() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [explosionFactor, setExplosionFactor] = useState(0.55);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const mapped = Math.min(1, Math.max(0.15, latest * 1.15));
-    setExplosionFactor(Number(mapped.toFixed(2)));
-  });
+  const [photoOpen, setPhotoOpen] = useState(false);
 
   return (
     <section
-      ref={sectionRef}
       id="about"
-      className="py-24 px-6 bg-[#0a0e16] border-t border-slate-800/70 relative overflow-hidden"
+      className="py-20 sm:py-24 px-4 sm:px-6 border-t border-[var(--border-hairline)]"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto space-y-12">
         <motion.div
-          className="mb-12"
-          initial={{ opacity: 0, y: 20 }}
+          className="max-w-2xl"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="text-xs uppercase tracking-[0.22em] text-sky-400 font-semibold mb-2">
-            01 · Engineering Identity
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+            01 · About Me
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white">
-            About Me &amp; Mechanical Blueprint
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+            Engineering Mindset &amp; Mechanical Foundation
           </h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
-          {/* Left: Interactive Exploded 3D Mechanical Assembly */}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {/* Left: Clean Blueprint Technical Illustration + Portrait */}
           <motion.div
-            className="lg:col-span-5 space-y-4"
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            className="lg:col-span-5 space-y-5"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="h-[360px] sm:h-[420px] rounded-3xl glass-panel relative overflow-hidden">
-              <div className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-1 rounded-full bg-[#07090d]/85 border border-slate-700/60 text-[11px] uppercase tracking-wider text-slate-300">
-                <Compass size={12} className="text-sky-400" />
-                Exploded Piston Assembly
+            <div className="studio-card rounded-3xl p-6 space-y-5">
+              <div className="flex items-center gap-5">
+                <button
+                  type="button"
+                  onClick={() => setPhotoOpen(true)}
+                  aria-label="Enlarge profile photo"
+                  className="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-white shrink-0"
+                >
+                  <Image
+                    src={portfolio.profile.profileImage}
+                    alt={portfolio.profile.name}
+                    fill
+                    sizes="112px"
+                    className="object-cover object-top group-hover:scale-105 transition duration-300"
+                  />
+                  <span className="absolute bottom-1.5 right-1.5 p-1 rounded-md bg-black/60 text-white opacity-0 group-hover:opacity-100 transition">
+                    <Expand size={12} />
+                  </span>
+                </button>
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                    KBTCOE, Nashik · SPPU
+                  </p>
+                  <h3 className="text-lg font-bold text-[var(--text-primary)]">
+                    {portfolio.profile.shortName}
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    First-Year CGPA: 9.05 / 10 · Mechanical Engineering
+                  </p>
+                </div>
               </div>
-              <AboutViewport explosionFactor={explosionFactor} />
-            </div>
 
-            <div className="glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
-              <span className="text-xs text-slate-300 font-medium">
-                Exploded View Separation
-              </span>
-              <input
-                type="range"
-                min={0.15}
-                max={1}
-                step={0.05}
-                value={explosionFactor}
-                onChange={(e) => setExplosionFactor(Number(e.target.value))}
-                aria-label="Adjust exploded mechanical assembly separation"
-                className="w-40 accent-sky-400 cursor-pointer"
-              />
+              {/* Clean Technical Exploded Piston Blueprint SVG */}
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)]/60 bg-engineering-grid p-5">
+                <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mb-3">
+                  <span>CAD Blueprint · Piston-Crank Schematic</span>
+                  <span>DWG-ME-01</span>
+                </div>
+                <svg
+                  viewBox="0 0 360 190"
+                  className="w-full h-auto text-[var(--accent)]"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  {/* Center axis line */}
+                  <line
+                    x1="180"
+                    y1="8"
+                    x2="180"
+                    y2="182"
+                    strokeOpacity="0.35"
+                    strokeDasharray="4 4"
+                    strokeWidth="1"
+                  />
+                  {/* Cylinder sleeve outline */}
+                  <rect
+                    x="120"
+                    y="16"
+                    width="120"
+                    height="82"
+                    rx="4"
+                    strokeOpacity="0.45"
+                    strokeDasharray="3 3"
+                    strokeWidth="1.2"
+                  />
+                  {/* Piston crown */}
+                  <rect
+                    x="136"
+                    y="28"
+                    width="88"
+                    height="42"
+                    rx="4"
+                    strokeWidth="1.8"
+                  />
+                  <line x1="136" y1="38" x2="224" y2="38" strokeWidth="1.2" />
+                  <line x1="136" y1="46" x2="224" y2="46" strokeWidth="1.2" />
+                  {/* Connecting rod */}
+                  <path
+                    d="M172 70 L166 132 L194 132 L188 70 Z"
+                    strokeWidth="1.5"
+                  />
+                  {/* Crank journal */}
+                  <circle cx="180" cy="148" r="24" strokeWidth="1.6" />
+                  <circle
+                    cx="180"
+                    cy="148"
+                    r="10"
+                    strokeWidth="1.4"
+                    strokeOpacity="0.7"
+                  />
+                  {/* Dimension callouts */}
+                  <line
+                    x1="60"
+                    y1="28"
+                    x2="128"
+                    y2="28"
+                    strokeOpacity="0.5"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x="16"
+                    y="32"
+                    fill="currentColor"
+                    stroke="none"
+                    fontSize="9"
+                    opacity="0.75"
+                  >
+                    PISTON CROWN
+                  </text>
+                  <line
+                    x1="204"
+                    y1="148"
+                    x2="262"
+                    y2="148"
+                    strokeOpacity="0.5"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x="266"
+                    y="151"
+                    fill="currentColor"
+                    stroke="none"
+                    fontSize="9"
+                    opacity="0.75"
+                  >
+                    CRANKSHAFT
+                  </text>
+                </svg>
+              </div>
             </div>
           </motion.div>
 
-          {/* Right: Profile & 6 Engineering Pillars */}
+          {/* Right: Summary & 6 Pillars */}
           <motion.div
             className="lg:col-span-7 space-y-6"
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-sky-400/35 bg-white shrink-0 shadow-lg">
-                <Image
-                  src={portfolio.profile.profileImage}
-                  alt={`${portfolio.profile.name} portrait`}
-                  fill
-                  sizes="128px"
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="text-center sm:text-left space-y-2">
-                <span className="inline-block text-xs font-semibold uppercase tracking-widest text-sky-400">
-                  KBTCOE, Nashik · CGPA 9.05 / 10 (First Year)
-                </span>
-                <p className="text-slate-200 leading-relaxed text-sm sm:text-base">
-                  {portfolio.about.summary}
-                </p>
-              </div>
+            <div className="studio-card rounded-3xl p-6 sm:p-8">
+              <p className="text-base sm:text-lg text-[var(--text-primary)] leading-relaxed">
+                {portfolio.about.summary}
+              </p>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               {portfolio.about.pillars.map((pillar) => (
                 <div
                   key={pillar.label}
-                  className="rounded-2xl bg-[#111620]/80 border border-slate-800 hover:border-sky-500/40 p-4 transition"
+                  className="studio-card rounded-2xl p-5 space-y-1.5"
                 >
-                  <h3 className="text-sm font-semibold text-white mb-1">
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                     {pillar.label}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                     {pillar.detail}
                   </p>
                 </div>
@@ -120,6 +201,21 @@ export default function About() {
           </motion.div>
         </div>
       </div>
+
+      <ImageLightbox
+        items={[
+          {
+            title: portfolio.profile.name,
+            subtitle: `${portfolio.profile.title} · KBTCOE, Nashik`,
+            src: portfolio.profile.profileImage,
+            kind: "image",
+            downloadName: "Siddhi_Patil_Portrait.jpg",
+          },
+        ]}
+        activeIndex={photoOpen ? 0 : null}
+        onClose={() => setPhotoOpen(false)}
+        onChangeIndex={() => {}}
+      />
     </section>
   );
 }

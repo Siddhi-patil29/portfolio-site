@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Siddhi Dattatray Patil | B.Tech Mechanical Engineer & 3D Portfolio",
+  title: "Siddhi Dattatray Patil | B.Tech Mechanical Engineer",
   description:
-    "Interactive 3D Mechanical Engineering portfolio of Siddhi Dattatray Patil — B.Tech Mechanical Engineering student at KBTCOE, Nashik & President-Elect at ISHRAE Student Chapter. Exploring automotive engineering, CAD/CAM, HVAC&R, renewable energy, AI, and leadership.",
+    "Portfolio of Siddhi Dattatray Patil — B.Tech Mechanical Engineering student at KBTCOE, Nashik and President-Elect at ISHRAE Student Chapter. Focused on mechanical design, automotive engineering, HVAC&R, CAD/CAM, and AI technology.",
   keywords: [
     "Siddhi Dattatray Patil",
     "Siddhi Patil",
@@ -13,18 +14,28 @@ export const metadata: Metadata = {
     "KBTCOE Nashik",
     "ISHRAE Student Chapter",
     "Solar EV Battery Swapping",
-    "CAD CAM",
-    "HVAC&R",
     "EngineerReady AI",
     "CopyCraft AI",
   ],
   openGraph: {
-    title: "Siddhi Dattatray Patil | Mechanical Engineering Portfolio",
+    title: "Siddhi Dattatray Patil | B.Tech Mechanical Engineer",
     description:
-      "Engineering Ideas Into Real-World Possibilities. Interactive 3D portfolio featuring mechanical design, HVAC&R, AI applications, leadership, and state-level cricket achievements.",
+      "Engineering Ideas Into Real-World Possibilities. Mechanical Engineering, Automotive R&D, HVAC&R, AI applications, and state-level cricket leadership.",
     type: "website",
   },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('portfolio-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var isDark = saved ? saved === 'dark' : prefersDark;
+    if (isDark) document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -32,10 +43,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark h-full antialiased bg-[#07090d] text-slate-50">
-      <body className="min-h-full flex flex-col bg-[#07090d] text-slate-50 selection:bg-sky-500/30 selection:text-sky-100">
-        <Navbar />
-        {children}
+    <html lang="en" suppressHydrationWarning className="h-full antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full flex flex-col selection:bg-[#1e4d7b]/20 dark:selection:bg-[#7aa2ce]/30">
+        <ThemeProvider>
+          <Navbar />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

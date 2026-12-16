@@ -3,77 +3,69 @@
 import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { ExperienceViewport } from "./three/DynamicViewports";
 
 export default function Experience() {
   return (
     <section
       id="experience"
-      className="py-24 px-6 bg-[#07090d] bg-blueprint-grid border-t border-slate-800/70"
+      className="py-20 sm:py-24 px-4 sm:px-6 border-t border-[var(--border-hairline)]"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto space-y-10">
         <motion.div
-          className="mb-12"
-          initial={{ opacity: 0, y: 20 }}
+          className="max-w-2xl"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="text-xs uppercase tracking-[0.22em] text-sky-400 font-semibold mb-2">
-            08 · Professional Development
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+            08 · Internships &amp; Technical Development
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white">
-            Experience &amp; Engineering Practice
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+            Experience &amp; Practice
           </h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-center">
-          {/* Left: 3D Industrial Workstation */}
-          <div className="lg:col-span-5 h-[340px] sm:h-[400px] rounded-3xl glass-panel overflow-hidden relative">
-            <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-[#07090d]/85 border border-slate-700/60 text-[11px] uppercase tracking-wider text-sky-300">
-              3D CAD &amp; Prompt Engineering Desk
-            </div>
-            <ExperienceViewport />
-          </div>
-
-          {/* Right: Verified Internship & Practice Cards */}
-          <div className="lg:col-span-7 space-y-5">
-            {portfolio.experience.map((exp, idx) => (
-              <motion.div
-                key={exp.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                className="glass-panel rounded-2xl p-6 space-y-3"
-              >
+        <div className="grid md:grid-cols-3 gap-6">
+          {portfolio.experience.map((exp, idx) => (
+            <motion.article
+              key={exp.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.05 }}
+              className="studio-card rounded-2xl p-6 flex flex-col justify-between space-y-4"
+            >
+              <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400">
-                    <Briefcase size={14} /> {exp.type}
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
+                    <Briefcase size={13} /> {exp.type}
                   </span>
-                  <span className="px-3 py-0.5 rounded-full text-xs font-medium bg-[#0b1018] text-slate-300 border border-slate-700">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-[var(--bg-muted)] border border-[var(--border-hairline)] text-[var(--text-secondary)]">
                     {exp.period}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-bold text-white">{exp.title}</h3>
-                  <p className="text-sm font-medium text-sky-300">
+                  <h3 className="text-lg font-bold text-[var(--text-primary)]">
+                    {exp.title}
+                  </h3>
+                  <p className="text-xs font-medium text-[var(--accent)] mt-0.5">
                     {exp.organization}
                   </p>
                 </div>
 
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                   {exp.summary}
                 </p>
 
-                <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-400">
+                <ul className="list-disc list-inside space-y-1.5 text-xs text-[var(--text-secondary)] pt-1">
                   {exp.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

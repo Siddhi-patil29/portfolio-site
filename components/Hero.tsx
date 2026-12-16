@@ -1,66 +1,69 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Mail, Cpu, ShieldCheck } from "lucide-react";
+import { ArrowRight, Download, Eye, Mail } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { HeroViewport } from "./three/DynamicViewports";
+import ImageLightbox from "./ImageLightbox";
+
+const HeroAutomotiveCutaway = dynamic(
+  () => import("./three/HeroAutomotiveCutaway"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-full flex items-center justify-center">
+        <div className="w-24 h-24 rounded-full border border-[var(--border-hairline)] animate-pulse" />
+      </div>
+    ),
+  }
+);
 
 export default function Hero() {
   const { profile } = portfolio;
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] flex items-center py-16 px-6 bg-[#07090d] bg-blueprint-grid overflow-hidden"
+      className="relative min-h-[86vh] flex items-center py-14 sm:py-20 px-4 sm:px-6 overflow-hidden"
     >
-      {/* Subtle radial studio spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 w-[620px] h-[620px] rounded-full bg-sky-500/10 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-20 w-[460px] h-[460px] rounded-full bg-[#3a6b9e]/15 blur-[110px]"
-      />
-
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center relative z-10">
-        {/* Left Column: Engineering Identity */}
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* Left Column: Editorial Identity */}
         <motion.div
           className="lg:col-span-6 space-y-6 text-center lg:text-left"
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.55 }}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111620] border border-sky-400/25 text-xs font-medium tracking-wider uppercase text-sky-300">
-            <Cpu size={14} className="text-sky-400" />
-            <span>Interactive 3D Mechanical Portfolio</span>
-          </div>
-
-          <div className="space-y-2">
-            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-white">
+          <div className="space-y-2.5">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+              {profile.location}
+            </p>
+            <h1 className="text-4xl sm:text-5xl xl:text-[3.4rem] font-bold tracking-tight leading-[1.08] text-[var(--text-primary)]">
               {profile.name}
             </h1>
-            <p className="text-xl sm:text-2xl font-medium text-slate-200">
+            <p className="text-xl sm:text-2xl font-medium text-[var(--text-primary)]/90">
               {profile.title}
             </p>
-            <p className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-sky-300">
-              <ShieldCheck size={16} className="text-sky-400 shrink-0" />
-              <span>{profile.leadershipRole}</span>
+            <p className="text-sm sm:text-base font-medium text-[var(--accent)]">
+              {profile.leadershipRole}
             </p>
           </div>
 
-          <blockquote className="text-lg sm:text-xl font-medium italic text-slate-300 border-l-2 border-sky-400/60 pl-4 max-w-xl mx-auto lg:mx-0">
+          <p className="text-lg sm:text-xl font-medium text-[var(--text-primary)] border-l-2 border-[var(--accent)] pl-4 max-w-xl mx-auto lg:mx-0">
             &ldquo;{profile.tagline}&rdquo;
-          </blockquote>
+          </p>
 
-          <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl mx-auto lg:mx-0">
             {profile.heroIntro}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          {/* Primary Actions */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-500 text-slate-950 font-semibold text-sm hover:bg-sky-400 transition shadow-lg shadow-sky-500/20"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--accent)] text-white text-sm font-medium hover:opacity-90 transition shadow-sm"
             >
               Explore My Work <ArrowRight size={16} />
             </a>
@@ -68,79 +71,99 @@ export default function Hero() {
             <a
               href={profile.resumeUrl}
               download="Siddhi_Patil_Resume.pdf"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-panel text-slate-100 font-medium text-sm hover:border-sky-400/50 transition"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full studio-card text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
             >
-              <Download size={16} className="text-sky-400" />
+              <Download size={16} />
               Download Resume
             </a>
 
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[var(--border-hairline)] text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+            >
+              <Eye size={15} />
+              View Resume
+            </button>
+
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-700 text-slate-200 font-medium text-sm hover:border-slate-500 hover:bg-slate-800/60 transition"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--border-hairline)] text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
             >
               <Mail size={16} />
               Contact Me
             </a>
           </div>
 
-          {/* Direct Verified Links */}
-          <div className="flex items-center justify-center lg:justify-start gap-4 pt-3 text-xs text-slate-400">
+          {/* Verified Links */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 pt-2 text-xs font-medium text-[var(--text-secondary)]">
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-sky-300 transition underline underline-offset-4 decoration-slate-700"
+              className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
             >
               GitHub
             </a>
-            <span>•</span>
+            <span>·</span>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-sky-300 transition underline underline-offset-4 decoration-slate-700"
+              className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
             >
               LinkedIn
             </a>
-            <span>•</span>
+            <span>·</span>
             <a
               href={profile.googleDev}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-sky-300 transition underline underline-offset-4 decoration-slate-700"
+              className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
             >
-              Google Developer
+              Google Developer Profile
             </a>
-            <span>•</span>
+            <span>·</span>
             <a
-              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-                profile.email
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-sky-300 transition underline underline-offset-4 decoration-slate-700"
+              href={`mailto:${profile.email}`}
+              className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
             >
-              Gmail
+              Email
             </a>
           </div>
         </motion.div>
 
-        {/* Right Column: 3D Mechanical Gear & Automotive Turbine */}
+        {/* Right Column: Studio Automotive Brake & Caliper Engineering Showcase */}
         <motion.div
-          className="lg:col-span-6 h-[380px] sm:h-[460px] lg:h-[520px] relative rounded-3xl glass-panel overflow-hidden"
-          initial={{ opacity: 0, scale: 0.96 }}
+          className="lg:col-span-6 h-[340px] sm:h-[430px] lg:h-[490px] relative"
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
         >
-          <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-[#07090d]/80 border border-slate-700/60 text-[11px] tracking-wider uppercase text-slate-300">
-            Turbine &amp; Spur Gear Assembly · Interactive 3D
+          <div className="w-full h-full rounded-3xl studio-card overflow-hidden relative bg-gradient-to-br from-black/[0.02] to-black/[0.06] dark:from-white/[0.02] dark:to-white/[0.05]">
+            <HeroAutomotiveCutaway />
+            <div className="pointer-events-none absolute bottom-4 left-5 right-5 flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
+              <span>Automotive Disc Rotor &amp; 6-Piston Caliper Assembly</span>
+              <span>Drag to rotate</span>
+            </div>
           </div>
-          <div className="absolute bottom-4 right-4 z-10 text-[11px] text-slate-400">
-            Move cursor or drag to inspect
-          </div>
-          <HeroViewport />
         </motion.div>
       </div>
+
+      <ImageLightbox
+        items={[
+          {
+            title: `${profile.shortName} – Resume`,
+            subtitle: `${profile.title} · KBTCOE, Nashik`,
+            src: profile.resumeUrl,
+            kind: "pdf",
+            downloadName: "Siddhi_Patil_Resume.pdf",
+          },
+        ]}
+        activeIndex={resumeOpen ? 0 : null}
+        onClose={() => setResumeOpen(false)}
+        onChangeIndex={() => {}}
+      />
     </section>
   );
 }

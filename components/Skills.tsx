@@ -2,149 +2,174 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Wrench } from "lucide-react";
-import { portfolio, type SkillLevel } from "@/data/portfolio";
-import { SkillViewport } from "./three/DynamicViewports";
+import {
+  BrainCircuit,
+  Cog,
+  Cpu,
+  DraftingCompass,
+  Layers,
+  Terminal,
+  Wind,
+} from "lucide-react";
+import { portfolio, type SkillLevel, type SkillSpecimen } from "@/data/portfolio";
 
-const levelStyle: Record<SkillLevel, string> = {
-  Beginner: "bg-slate-800 text-slate-300 border-slate-600/50",
-  Learning: "bg-sky-500/15 text-sky-300 border-sky-400/35",
-  Experienced: "bg-emerald-500/15 text-emerald-300 border-emerald-400/35",
+const levelClasses: Record<SkillLevel, string> = {
+  Beginner:
+    "bg-neutral-500/10 text-neutral-600 dark:text-neutral-300 border-neutral-500/25",
+  Learning:
+    "bg-[#1e4d7b]/10 dark:bg-[#7aa2ce]/15 text-[#1e4d7b] dark:text-[#93c5fd] border-[#1e4d7b]/25 dark:border-[#7aa2ce]/30",
+  Experienced:
+    "bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 border-emerald-600/25",
 };
 
+function SkillIcon({ id }: { id: SkillSpecimen["id"] }) {
+  const cls = "w-5 h-5 text-[var(--accent)]";
+  switch (id) {
+    case "autocad":
+      return <DraftingCompass className={cls} />;
+    case "cadcam":
+      return <Layers className={cls} />;
+    case "c-prog":
+      return <Cpu className={cls} />;
+    case "python":
+      return <Terminal className={cls} />;
+    case "genai":
+      return <BrainCircuit className={cls} />;
+    case "hvacr":
+      return <Wind className={cls} />;
+    case "mechanical":
+    default:
+      return <Cog className={cls} />;
+  }
+}
+
 export default function Skills() {
-  const [selectedId, setSelectedId] = useState(portfolio.skills[0].id);
+  const [activeId, setActiveId] = useState<SkillSpecimen["id"]>(
+    portfolio.skills[0].id
+  );
   const activeSkill =
-    portfolio.skills.find((s) => s.id === selectedId) ?? portfolio.skills[0];
+    portfolio.skills.find((s) => s.id === activeId) ?? portfolio.skills[0];
 
   return (
     <section
       id="skills"
-      className="py-24 px-6 bg-[#07090d] bg-blueprint-grid border-t border-slate-800/70"
+      className="py-20 sm:py-24 px-4 sm:px-6 border-t border-[var(--border-hairline)]"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto space-y-10">
         <motion.div
-          className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
-          initial={{ opacity: 0, y: 20 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-sky-400 font-semibold mb-2">
-              02 · 3D Engineering Workshop
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+              02 · Technical Capabilities
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">
-              Technical Skills &amp; Workshop Specimens
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+              Skills &amp; Engineering Toolkit
             </h2>
           </div>
-          <p className="text-sm text-slate-400 max-w-md">
-            Hover or select any skill module to inspect its dedicated 3D specimen, current proficiency level, tools, and practical application.
+          <p className="text-sm text-[var(--text-secondary)] max-w-md">
+            Select or hover any discipline to view what I have learned, the tools used, and practical applications — represented honestly at my current proficiency level.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Interactive Skill Selector Cards */}
-          <div className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
-            {portfolio.skills.map((skill) => {
-              const isActive = skill.id === activeSkill.id;
-              return (
-                <button
-                  key={skill.id}
-                  type="button"
-                  onClick={() => setSelectedId(skill.id)}
-                  onMouseEnter={() => setSelectedId(skill.id)}
-                  className={`text-left rounded-2xl p-4 transition border ${
-                    isActive
-                      ? "bg-[#141c2b] border-sky-400/60 shadow-lg shadow-sky-500/10"
-                      : "bg-[#0e131d]/85 border-slate-800 hover:border-slate-600"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-wider text-slate-400">
-                        {skill.category}
-                      </p>
-                      <h3 className="text-base font-semibold text-white">
-                        {skill.name}
-                      </h3>
-                    </div>
-                    <span
-                      className={`px-2.5 py-0.5 text-[11px] font-medium rounded-full border ${
-                        levelStyle[skill.level]
-                      }`}
-                    >
-                      {skill.level}
-                    </span>
+        {/* Clean 7-Skill Interactive Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {portfolio.skills.map((skill) => {
+            const isActive = skill.id === activeSkill.id;
+            return (
+              <button
+                key={skill.id}
+                type="button"
+                onClick={() => setActiveId(skill.id)}
+                onMouseEnter={() => setActiveId(skill.id)}
+                className={`text-left rounded-2xl p-5 transition border ${
+                  isActive
+                    ? "studio-card border-[var(--accent)] ring-1 ring-[var(--accent)]/30"
+                    : "studio-card hover:bg-[var(--bg-muted)]/60"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div className="p-2.5 rounded-xl bg-[var(--bg-muted)] border border-[var(--border-hairline)]">
+                    <SkillIcon id={skill.id} />
                   </div>
-                </button>
-              );
-            })}
+                  <span
+                    className={`px-2.5 py-0.5 text-[11px] font-medium rounded-full border ${
+                      levelClasses[skill.level]
+                    }`}
+                  >
+                    {skill.level}
+                  </span>
+                </div>
+                <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+                  {skill.category}
+                </p>
+                <h3 className="text-base font-semibold text-[var(--text-primary)] mt-0.5">
+                  {skill.name}
+                </h3>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Selected Skill Detail Panel */}
+        <div className="studio-card rounded-3xl p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-start">
+          <div className="md:col-span-4 space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-xl bg-[var(--bg-muted)] border border-[var(--border-hairline)]">
+                <SkillIcon id={activeSkill.id} />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-[var(--text-primary)]">
+                  {activeSkill.name}
+                </h3>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  {activeSkill.category}
+                </p>
+              </div>
+            </div>
+            <span
+              className={`inline-block px-3 py-1 text-xs font-medium rounded-full border ${
+                levelClasses[activeSkill.level]
+              }`}
+            >
+              Current Level: {activeSkill.level}
+            </span>
           </div>
 
-          {/* Right: 3D Specimen Viewport + Live Telemetry Details */}
-          <div className="lg:col-span-7 glass-panel rounded-3xl overflow-hidden">
-            <div className="h-[320px] sm:h-[380px] relative border-b border-slate-800/80">
-              <div className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-1 rounded-full bg-[#07090d]/85 border border-slate-700/60 text-xs text-slate-200">
-                <Wrench size={13} className="text-sky-400" />
-                <span>{activeSkill.name} · 3D Specimen</span>
-              </div>
-              <SkillViewport activeSkillId={activeSkill.id} />
+          <div className="md:col-span-8 grid sm:grid-cols-2 gap-4 text-sm">
+            <div className="rounded-2xl bg-[var(--bg-muted)]/70 border border-[var(--border-hairline)] p-4">
+              <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)] font-semibold mb-1.5">
+                What I Have Learned
+              </p>
+              <p className="text-[var(--text-primary)] leading-relaxed">
+                {activeSkill.learned}
+              </p>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="text-2xl font-bold text-white">
-                    {activeSkill.name}
-                  </h3>
-                  <p className="text-xs uppercase tracking-wider text-sky-400 mt-0.5">
-                    {activeSkill.category}
-                  </p>
-                </div>
+            <div className="rounded-2xl bg-[var(--bg-muted)]/70 border border-[var(--border-hairline)] p-4">
+              <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)] font-semibold mb-1.5">
+                Practical Application
+              </p>
+              <p className="text-[var(--text-primary)] leading-relaxed">
+                {activeSkill.application}
+              </p>
+            </div>
+
+            <div className="sm:col-span-2 flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-xs font-medium text-[var(--text-secondary)] mr-1">
+                Relevant Tools:
+              </span>
+              {activeSkill.tools.map((tool) => (
                 <span
-                  className={`px-3 py-1 text-xs font-semibold rounded-full border ${
-                    levelStyle[activeSkill.level]
-                  }`}
+                  key={tool}
+                  className="px-3 py-1 rounded-full text-xs font-medium bg-[var(--bg-muted)] border border-[var(--border-hairline)] text-[var(--text-primary)]"
                 >
-                  Honest Level: {activeSkill.level}
+                  {tool}
                 </span>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4 text-sm">
-                <div className="rounded-xl bg-[#0b1018] border border-slate-800 p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-400 mb-1.5">
-                    What I Have Learned
-                  </p>
-                  <p className="text-slate-200 leading-relaxed">
-                    {activeSkill.learned}
-                  </p>
-                </div>
-
-                <div className="rounded-xl bg-[#0b1018] border border-slate-800 p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-400 mb-1.5">
-                    Practical Application
-                  </p>
-                  <p className="text-slate-200 leading-relaxed">
-                    {activeSkill.application}
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400 mb-2">
-                  Relevant Tools &amp; Foundations
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {activeSkill.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-3 py-1 rounded-full text-xs font-medium bg-slate-800/90 text-slate-200 border border-slate-700"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
