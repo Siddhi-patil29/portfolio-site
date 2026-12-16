@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Award, Camera, CheckCircle2, Expand, Users } from "lucide-react";
+import { Award, CheckCircle2, Expand, Users } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import ImageLightbox, { type LightboxItem } from "./ImageLightbox";
 
@@ -102,7 +102,7 @@ export default function Leadership() {
               </div>
             ))}
 
-            {photos.length > 0 ? (
+            {photos.length > 0 && (
               <div className="grid gap-4">
                 {photos.map((photo, idx) => (
                   <div
@@ -130,20 +130,13 @@ export default function Leadership() {
                       <button
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--accent)] text-white hover:opacity-90 transition shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--btn-primary-bg)] text-white hover:opacity-90 transition shrink-0"
                       >
                         <Expand size={12} /> View Photo
                       </button>
                     </div>
                   </div>
                 ))}
-              </div>
-            ) : (
-              <div className="studio-card rounded-2xl p-4 flex items-center gap-3 text-xs sm:text-sm text-[var(--text-secondary)]">
-                <Camera size={18} className="text-[var(--accent)] shrink-0" />
-                <span>
-                  ISHRAE &amp; MESA event photos can be added anytime — once shared, they display here with full lightbox viewing.
-                </span>
               </div>
             )}
           </div>

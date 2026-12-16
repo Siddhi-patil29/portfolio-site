@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Camera, Expand, Trophy } from "lucide-react";
+import { Expand, Trophy } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import ImageLightbox, { type LightboxItem } from "./ImageLightbox";
 
@@ -41,14 +41,14 @@ export default function Achievements() {
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Clean Cricket Stadium Pitch Tactical Visual */}
+          {/* Left: Clean Cricket Stadium Pitch Visual */}
           <motion.div
             className="lg:col-span-5 studio-card rounded-3xl overflow-hidden"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="p-6 bg-gradient-to-br from-emerald-900 to-emerald-950 text-white space-y-4">
+            <div className="p-6 bg-gradient-to-br from-[#0f2744] to-[#0b3a2e] text-white space-y-4">
               <div className="flex items-center justify-between text-xs uppercase tracking-wider text-emerald-200">
                 <span className="inline-flex items-center gap-1.5 font-semibold">
                   <Trophy size={14} /> State-Level Honors
@@ -56,7 +56,6 @@ export default function Achievements() {
                 <span>2024 Season</span>
               </div>
 
-              {/* Clean Architectural Stadium Outfield & Pitch SVG */}
               <svg
                 viewBox="0 0 320 200"
                 className="w-full h-44 text-emerald-200"
@@ -90,22 +89,20 @@ export default function Achievements() {
                   stroke="#e7cba9"
                   strokeWidth="1.2"
                 />
-                {/* Crease lines */}
                 <line x1="140" y1="80" x2="180" y2="80" stroke="#f8fafc" strokeWidth="1.2" />
                 <line x1="140" y1="130" x2="180" y2="130" stroke="#f8fafc" strokeWidth="1.2" />
-                {/* Cricket ball */}
                 <circle cx="230" cy="64" r="12" fill="#991b1b" stroke="#fca5a5" strokeWidth="1.2" />
                 <path d="M222 56 Q230 64 238 72" stroke="#f8fafc" strokeWidth="1.1" />
               </svg>
 
-              <div className="pt-2 border-t border-emerald-700/60 flex items-center justify-between text-xs text-emerald-100">
+              <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100">
                 <span>U-19 Girls State Cricket</span>
                 <span className="font-semibold">State 2nd Place · DSO Captain</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Right: Achievement Cards & Photo Gallery */}
+          {/* Right: Achievement Cards & Verified Photos (only if available) */}
           <div className="lg:col-span-7 space-y-5">
             <div className="grid sm:grid-cols-2 gap-4">
               {portfolio.cricket.highlights.map((item) => (
@@ -126,7 +123,7 @@ export default function Achievements() {
               ))}
             </div>
 
-            {portfolio.cricket.photos.length > 0 ? (
+            {portfolio.cricket.photos.length > 0 && (
               <div className="grid sm:grid-cols-2 gap-4">
                 {portfolio.cricket.photos.map((photo, idx) => (
                   <div
@@ -154,20 +151,13 @@ export default function Achievements() {
                       <button
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--accent)] text-white hover:opacity-90 transition shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--btn-primary-bg)] text-white hover:opacity-90 transition shrink-0"
                       >
                         <Expand size={12} /> View Photo
                       </button>
                     </div>
                   </div>
                 ))}
-              </div>
-            ) : (
-              <div className="studio-card rounded-2xl p-4 flex items-center gap-3 text-xs sm:text-sm text-[var(--text-secondary)]">
-                <Camera size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>
-                  Cricket match &amp; trophy photos are not uploaded yet. Once shared, they will appear here with an interactive lightbox viewer.
-                </span>
               </div>
             )}
           </div>

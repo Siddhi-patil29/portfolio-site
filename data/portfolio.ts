@@ -2,13 +2,15 @@ export type SkillLevel = "Beginner" | "Learning" | "Experienced";
 
 export interface SkillSpecimen {
   id:
-    | "autocad"
+    | "mechanical"
+    | "automotive"
     | "cadcam"
+    | "autocad"
+    | "hvacr"
     | "c-prog"
     | "python"
     | "genai"
-    | "hvacr"
-    | "mechanical";
+    | "prompt-eng";
   name: string;
   level: SkillLevel;
   category: string;
@@ -19,8 +21,8 @@ export interface SkillSpecimen {
 
 export interface FeaturedProject {
   id:
-    | "solar-ev-station"
     | "engineerready-ai"
+    | "solar-ev-station"
     | "copycraft-ai"
     | "nashik-climatecare";
   title: string;
@@ -51,6 +53,7 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   category: string;
+  date?: string;
   summary: string;
   credentialUrl?: string;
   fileUrl?: string;
@@ -96,7 +99,7 @@ export const portfolio = {
     leadershipRole: "President-Elect | ISHRAE Student Chapter, KBTCOE",
     tagline: "Engineering Ideas Into Real-World Possibilities.",
     heroIntro:
-      "Second-year Mechanical Engineering student at KBTCOE, Nashik bridging mechanical design, automotive engineering, HVAC&R systems, CAD/CAM, and emerging AI technologies with disciplined leadership.",
+      "Second-year Mechanical Engineering student at KBTCOE, Nashik, bridging mechanical design, automotive engineering, HVAC&R systems, CAD/CAM and emerging AI technologies with disciplined leadership.",
     email: "patilsiddhi168@gmail.com",
     phone: "+91 81800 92764",
     location: "Nashik, Maharashtra, India",
@@ -118,44 +121,55 @@ export const portfolio = {
           "Strong grounding in thermodynamics, engineering mechanics, and manufacturing fundamentals at KBTCOE, Nashik.",
       },
       {
-        label: "Automotive & R&D",
+        label: "Automotive Engineering & R&D",
         detail:
-          "Active SAE TIFAN club member interested in vehicle systems, solar EV charging/swapping infrastructure, and practical engineering innovation.",
+          "Active SAE TIFAN club member interested in vehicle systems, solar EV battery swapping infrastructure, and mechanical innovation.",
       },
       {
-        label: "CAD/CAM & Design",
+        label: "CAD/CAM & AutoCAD",
         detail:
-          "Developing engineering graphics and AutoCAD drafting workflows toward precision component modeling and manufacturing readiness.",
+          "Developing AutoCAD 2D & 3D engineering graphics skills toward precision component modeling and manufacturing readiness.",
       },
       {
         label: "HVAC&R Leadership",
         detail:
-          "Elected President-Elect of the ISHRAE Student Chapter at KBTCOE, engaging with thermal systems, lectures, and industry networking.",
+          "President-Elect of the ISHRAE Student Chapter at KBTCOE, engaging with thermal comfort systems, technical talks, and industry networking.",
       },
       {
-        label: "Coding & AI Exposure",
+        label: "Programming & AI Exposure",
         detail:
-          "Certified in C and Python, building full-stack and prompt-engineered AI applications on GitHub using Next.js, TypeScript, and Gemini.",
+          "Certified in C and Python, building web and prompt-engineered AI applications on GitHub using Next.js, TypeScript, and Gemini.",
       },
       {
         label: "Teamwork & Discipline",
         detail:
-          "Shaped by serving as MESA Secretary, organizing student events, and competing in state-level U-19 cricket as DSO Captain.",
+          "Shaped by serving as MESA Secretary, coordinating technical student events, and competing in state-level U-19 cricket as DSO Captain.",
       },
     ],
   },
 
   skills: [
     {
-      id: "autocad",
-      name: "AutoCAD",
+      id: "mechanical",
+      name: "Mechanical Engineering",
       level: "Learning",
-      category: "Engineering Drafting",
+      category: "Core Engineering",
       learned:
-        "2D orthographic views, geometric dimensioning, mechanical part layouts, and foundational 3D wireframe workflows.",
-      tools: ["AutoCAD", "Engineering Graphics", "2D Drafting"],
+        "Thermodynamics, engineering mechanics, manufacturing fundamentals, solar PV fundamentals, and EV battery energy storage.",
+      tools: ["Thermodynamics", "Engineering Mechanics", "Arduino IDE", "Solar PV Concepts"],
       application:
-        "Creating structured technical drawings and mechanical component layouts during coursework and design practice.",
+        "Designing the Solar EV Battery Swapping System concept and Arduino-actuated hardware prototypes.",
+    },
+    {
+      id: "automotive",
+      name: "Automotive Engineering",
+      level: "Learning",
+      category: "Mobility & Vehicle Systems",
+      learned:
+        "Vehicle subsystem fundamentals, EV 2W/3W energy management concepts, and team-based automotive design workflows.",
+      tools: ["SAE TIFAN", "EV Battery Concepts", "Mechanical Subsystems"],
+      application:
+        "Contributing to mechanical design and innovation projects in SAE TIFAN and EV charging/swapping architecture.",
     },
     {
       id: "cadcam",
@@ -163,10 +177,32 @@ export const portfolio = {
       level: "Learning",
       category: "Design & Manufacturing",
       learned:
-        "Engineering design principles, tolerancing concepts, and aligning geometry with manufacturing processes.",
-      tools: ["CAD Concepts", "Engineering Drawing", "Manufacturing Fundamentals"],
+        "Engineering design principles, tolerances, orthographic layouts, and aligning part geometry with manufacturing processes.",
+      tools: ["CAD Fundamentals", "Engineering Graphics", "Manufacturing Fundamentals"],
       application:
-        "Supporting team mechanical design explorations in SAE TIFAN and academic workshops.",
+        "Applying mechanical drawing and part-design standards in coursework and SAE team projects.",
+    },
+    {
+      id: "autocad",
+      name: "AutoCAD 2D & 3D",
+      level: "Learning",
+      category: "Engineering Drafting",
+      learned:
+        "2D technical drafting, dimensioning, orthographic projections, and foundational 3D mechanical wireframe modeling.",
+      tools: ["AutoCAD", "Engineering Drawing", "2D/3D Drafting"],
+      application:
+        "Drafting clean mechanical part layouts and building 3D geometric visualization skills.",
+    },
+    {
+      id: "hvacr",
+      name: "HVAC&R",
+      level: "Learning",
+      category: "Thermal & Refrigeration",
+      learned:
+        "Heating, ventilation, air-conditioning, refrigeration cycle basics, and energy-conscious thermal design.",
+      tools: ["Thermodynamics", "ISHRAE Technical Sessions", "HVAC Content Strategy"],
+      application:
+        "Leading ISHRAE KBTCOE Student Chapter initiatives and authoring the Nashik ClimateCare HVAC SEO strategy pack.",
     },
     {
       id: "c-prog",
@@ -174,10 +210,10 @@ export const portfolio = {
       level: "Experienced",
       category: "Core Programming",
       learned:
-        "Structured programming, functions, arrays, pointers, logic building, and embedded syntax foundations.",
+        "Structured programming, control flow, arrays, pointers, functions, and embedded C/C++ logic.",
       tools: ["C", "C++", "Arduino IDE"],
       application:
-        "Completed C Programming certification and programmed Arduino microcontroller logic for sensor-driven automation.",
+        "Completed C Programming certification and programmed microcontroller logic for rain-sensor hardware automation.",
     },
     {
       id: "python",
@@ -185,7 +221,7 @@ export const portfolio = {
       level: "Experienced",
       category: "Programming & Vision",
       learned:
-        "Modular Python scripting, data handling, computer vision pipelines, and automation.",
+        "Modular Python scripting, algorithmic problem solving, and webcam computer-vision pipelines.",
       tools: ["Python", "OpenCV", "MediaPipe", "GitHub"],
       application:
         "Completed Python certification and built OpenCV + MediaPipe hand-gesture and eye-blink Windows control.",
@@ -194,64 +230,27 @@ export const portfolio = {
       id: "genai",
       name: "Generative AI",
       level: "Learning",
-      category: "AI & Prompt Engineering",
+      category: "AI Technology",
       learned:
-        "Structured prompt engineering, agentic AI foundations, LLM API integration, and SEO/content generation workflows.",
-      tools: ["Google Gemini API", "Prompt Engineering", "Agentic AI Foundations"],
+        "Agentic AI foundations, LLM API integration, Google Cloud Generative AI concepts, and AI SaaS workflows.",
+      tools: ["Google Gemini API", "Google Cloud GenAI", "Agentic AI Foundations"],
       application:
-        "Built EngineerReady AI, CopyCraft AI, UGC AdCraft AI, and Nashik ClimateCare SEO systems.",
+        "Integrated Gemini AI into CopyCraft AI and designed student career intelligence features in EngineerReady AI.",
     },
     {
-      id: "hvacr",
-      name: "HVAC&R",
-      level: "Learning",
-      category: "Thermal & Refrigeration",
+      id: "prompt-eng",
+      name: "Prompt Engineering",
+      level: "Experienced",
+      category: "Applied AI Systems",
       learned:
-        "Fundamentals of heating, ventilation, air conditioning, refrigeration cycles, and energy-conscious building systems.",
-      tools: ["Thermodynamics", "ISHRAE Technical Sessions", "HVAC Content Strategy"],
+        "Structured system prompts, multi-stage content generation, UGC ad scripting, and SEO keyword clustering.",
+      tools: ["Prompt Frameworks", "Synthesia AI", "SEO Content Systems"],
       application:
-        "President-Elect at ISHRAE KBTCOE Student Chapter and author of the Nashik ClimateCare HVAC SEO strategy pack.",
-    },
-    {
-      id: "mechanical",
-      name: "Mechanical Engineering",
-      level: "Learning",
-      category: "Core Domain",
-      learned:
-        "Thermodynamics, engineering mechanics, energy systems, solar PV fundamentals, and EV battery energy storage.",
-      tools: ["Thermodynamics", "Engineering Mechanics", "Solar PV", "EV Systems"],
-      application:
-        "Designing a Solar-Powered EV Charging / Battery Swapping Station concept and Arduino-actuated hardware prototypes.",
+        "Delivered three complete Future Interns projects: CopyCraft AI, UGC AdCraft AI, and Nashik ClimateCare SEO.",
     },
   ] as SkillSpecimen[],
 
   featuredProjects: [
-    {
-      id: "solar-ev-station",
-      title: "Solar EV Battery Swapping Station",
-      subtitle: "Renewable Energy & EV Infrastructure Design",
-      badge: "Ongoing Engineering Project",
-      objective:
-        "Design a solar-assisted EV charging and battery swapping station tailored for electric two-wheelers and three-wheelers.",
-      problemStatement:
-        "Electric two- and three-wheeler riders face long charging wait times and heavy reliance on grid electricity, creating bottlenecks in daily urban and semi-urban mobility.",
-      proposedSolution:
-        "Combine rooftop solar PV generation with modular battery energy storage and dedicated swapping compartments so depleted packs can be exchanged rapidly while standby packs recharge from clean solar energy.",
-      highlights: [
-        "Tilted solar PV array paired with local battery energy storage",
-        "Modular battery swapping bays for 2W/3W EV packs",
-        "Grid-independence & charging-efficiency focused energy management concept",
-      ],
-      technologies: [
-        "Solar PV Fundamentals",
-        "Battery Energy Storage",
-        "EV Charging Systems",
-        "Mechanical Layout Design",
-      ],
-      contribution:
-        "System conceptualization, solar-storage integration design, and mechanical station architecture.",
-      note: "Academic & engineering concept project (ongoing).",
-    },
     {
       id: "engineerready-ai",
       title: "EngineerReady AI",
@@ -268,20 +267,46 @@ export const portfolio = {
       ],
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
       contribution:
-        "Built the full-stack Next.js application with Supabase authentication, `student_profiles` persistence, and interactive student readiness workflows.",
+        "Built the full-stack Next.js platform with Supabase authentication, student profile persistence, and interactive readiness modules.",
       liveUrl: "https://engineerready-ai.vercel.app/",
       repoUrl: "https://github.com/Siddhi-patil29/EngineerReady-AI",
     },
     {
+      id: "solar-ev-station",
+      title: "Solar EV Battery Swapping System",
+      subtitle: "Renewable Energy & EV Infrastructure Design",
+      badge: "Ongoing Engineering Project",
+      objective:
+        "Design a solar-assisted EV charging and battery swapping station tailored for electric two-wheelers and three-wheelers.",
+      problemStatement:
+        "Electric two- and three-wheeler riders face long charging wait times and heavy reliance on grid electricity, creating bottlenecks in daily mobility.",
+      proposedSolution:
+        "Combine solar PV generation with modular battery energy storage and dedicated swapping compartments so depleted packs can be exchanged rapidly while standby packs recharge from solar power.",
+      highlights: [
+        "Tilted solar PV array paired with local battery energy storage",
+        "Modular battery swapping bays for 2W/3W EV packs",
+        "Grid-independence & charging-efficiency focused energy management concept",
+      ],
+      technologies: [
+        "Solar PV Fundamentals",
+        "Battery Energy Storage",
+        "EV Charging Systems",
+        "Mechanical Layout Design",
+      ],
+      contribution:
+        "System conceptualization, solar-storage integration design, and mechanical station architecture.",
+      note: "Academic & engineering concept project (ongoing).",
+    },
+    {
       id: "copycraft-ai",
       title: "CopyCraft AI",
-      subtitle: "AI Website Copywriting SaaS (Future Interns Task 01)",
-      badge: "Live 3D SaaS App",
+      subtitle: "Future Interns Prompt Engineering Task 01",
+      badge: "Live SaaS Application",
       objective:
-        "Generate tailored website copy, headlines, and brand messaging from structured business prompts through a responsive interactive studio.",
+        "Generate tailored website copy, headlines, and brand messaging from structured business prompts in a modern interactive studio.",
       highlights: [
-        "Brand-voice & business copy generation powered by Google Gemini",
-        "Interactive 3D canvas built with React Three Fiber & Drei",
+        "Brand-voice & website copy generation via Google Gemini API",
+        "Interactive 3D scene built with React Three Fiber & Drei",
         "Serverless backend routes deployed on Vercel",
       ],
       technologies: [
@@ -290,21 +315,20 @@ export const portfolio = {
         "Vite",
         "Tailwind CSS",
         "Three.js / R3F",
-        "Framer Motion",
         "Google Gemini API",
       ],
       contribution:
-        "Developed during the Future Interns Prompt Engineering Internship (`FUTURE_PE_01`) integrating Gemini AI serverless endpoints with an interactive frontend.",
+        "Built during the Future Interns Prompt Engineering Internship (`FUTURE_PE_01`), integrating Gemini AI serverless functions with a responsive TypeScript frontend.",
       liveUrl: "https://future-pe-01-sepia.vercel.app/",
       repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_01",
     },
     {
       id: "nashik-climatecare",
       title: "Nashik ClimateCare SEO Project",
-      subtitle: "HVAC&R Content Strategy & SEO Pack (Future Interns Task 03)",
-      badge: "Prompt Engineering & HVAC Domain",
+      subtitle: "Future Interns Prompt Engineering Task 03 · HVAC&R Domain",
+      badge: "Prompt Engineering & HVAC SEO",
       objective:
-        "Build a reusable prompt-engineering system for planning and producing SEO-focused blog clusters for an HVAC & Air Conditioning service concept in Nashik.",
+        "Reusable prompt-engineering system for planning and producing SEO-focused blog clusters for an HVAC & Air Conditioning service concept in Nashik.",
       highlights: [
         "HVAC service content strategy",
         "Local SEO targeting Nashik, Maharashtra",
@@ -318,13 +342,21 @@ export const portfolio = {
         "HVAC&R Domain Knowledge",
       ],
       contribution:
-        "Authored reusable prompt workflows and complete HVAC content cluster documentation combining mechanical HVAC&R awareness with digital SEO planning.",
+        "Authored reusable prompt workflows and complete HVAC content cluster documentation combining mechanical HVAC&R awareness with local SEO strategy.",
       repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_03",
-      note: "Concept business demonstration repository (not a commercial business website).",
+      note: "Concept demonstration repository for Future Interns Task 03.",
     },
   ] as FeaturedProject[],
 
   additionalProjects: [
+    {
+      title: "UGC AdCraft AI – boAt Airdopes 141 Gen 2",
+      tag: "Future Interns Task 02",
+      description:
+        "AI-powered UGC advertising campaign featuring ad hooks, video scripts, Instagram captions, CTAs, hashtag sets, and an AI-presenter video created with Synthesia.",
+      technologies: ["Prompt Engineering", "Synthesia AI", "Campaign Copywriting"],
+      repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_02",
+    },
     {
       title: "Rain-Sensor Based Automatic Clothesline System",
       tag: "Arduino Hardware Automation",
@@ -333,18 +365,10 @@ export const portfolio = {
       technologies: ["Arduino", "C++", "Rain Sensor", "Linear Actuator"],
     },
     {
-      title: "UGC AdCraft AI – boAt Airdopes 141 Gen 2",
-      tag: "Future Interns Task 02",
-      description:
-        "AI-powered UGC advertising campaign including ad hooks, video scripts, Instagram captions, CTAs, hashtag sets, and an AI-presenter video created with Synthesia.",
-      technologies: ["Prompt Engineering", "Synthesia AI", "Campaign Copywriting"],
-      repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_02",
-    },
-    {
       title: "OpenCV + MediaPipe Gesture Control",
       tag: "Computer Vision (Python)",
       description:
-        "Webcam-based Windows computer controller tracking hands and facial landmarks: right hand adjusts brightness, left hand moves cursor, and eye blinks toggle Windows Magnifier Zoom.",
+        "Webcam-based Windows computer controller tracking hands and facial landmarks: right hand adjusts brightness, left hand moves cursor, and eye blinks toggle Magnifier Zoom.",
       technologies: ["Python", "OpenCV", "MediaPipe"],
       repoUrl: "https://github.com/Siddhi-patil29/Gesture_Control",
     },
@@ -352,38 +376,38 @@ export const portfolio = {
       title: "Energy Guard",
       tag: "Sustainability Web Tool",
       description:
-        "Smart web-based energy monitoring tool that analyzes 12 months of electricity usage to spot wastage, identify idle load, and suggest solar panel adoption.",
+        "Smart web-based energy monitoring tool that analyzes 12 months of electricity usage to detect wastage, identify idle load, and suggest solar panel adoption.",
       technologies: ["HTML", "CSS", "JavaScript", "Energy Analytics"],
       repoUrl: "https://github.com/Siddhi-patil29/Energy-Guard",
     },
   ] as RepoProject[],
 
   cricket: {
-    heading: "STATE-LEVEL CRICKET ACHIEVEMENT",
+    heading: "State-Level Cricket & Sports Achievements",
     highlights: [
       {
-        title: "U-19 Girls State-Level Cricket",
-        badge: "State 2nd Place – 2024",
+        title: "U-19 State-Level Girls Cricket",
+        badge: "State Runner-Up (2nd Place) · 2024",
         detail:
           "Represented the state in Under-19 Girls Cricket competition, finishing as State Runners-Up (2nd Place) in 2024.",
       },
       {
-        title: "District Sports Organization (DSO) Captain",
-        badge: "Team Leadership",
+        title: "DSO Cricket Captain",
+        badge: "District Sports Organization",
         detail:
-          "Served as DSO Captain, leading strategy, field coordination, team morale, and match discipline under high pressure.",
+          "Served as District Sports Organization (DSO) Cricket Captain, leading match strategy, field coordination, and team discipline.",
       },
       {
         title: "Division-Level Athletics Participant",
         badge: "Track & Field",
         detail:
-          "Competed at the division level in athletics alongside competitive team cricket.",
+          "Competed at the division level in athletics alongside competitive state-level cricket.",
       },
       {
         title: "Hackathons & Technical Presentations",
-        badge: "3 Hackathons + SAE",
+        badge: "3 Hackathons · SAE",
         detail:
-          "Participated in 3 automation-focused hackathons under strict time limits and delivered technical presentations in SAE activities.",
+          "Competed in 3 automation-focused hackathons under time constraints and delivered technical presentations in SAE student activities.",
       },
     ],
     photos: [] as MediaPhoto[],
@@ -444,11 +468,11 @@ export const portfolio = {
     },
     {
       id: "deloitte-cyber",
-      title: "Deloitte Cybersecurity",
-      issuer: "Deloitte (Job Simulation)",
+      title: "Deloitte Cybersecurity Job Simulation",
+      issuer: "Deloitte",
       category: "Cybersecurity",
       summary:
-        "Practical cybersecurity job simulation exploring security awareness, risk evaluation, and response workflows.",
+        "Practical cybersecurity job simulation covering security awareness, risk evaluation, and response workflows.",
     },
     {
       id: "aws-sim",
@@ -461,10 +485,10 @@ export const portfolio = {
     {
       id: "ethical-hacking",
       title: "Ethical Hacking Training",
-      issuer: "Security Training",
+      issuer: "Cybersecurity Training",
       category: "Cybersecurity",
       summary:
-        "Structured training covering ethical hacking principles, system vulnerabilities, and defensive thinking.",
+        "Structured training covering ethical hacking principles, system vulnerabilities, and defensive security.",
     },
     {
       id: "c-cert",
@@ -509,7 +533,7 @@ export const portfolio = {
       degree: "Secondary School Certificate (SSC – 10th)",
       institution: "Shining Star Academy, Nashik",
       period: "Completed",
-      focus: ["Strong academic & sports foundation"],
+      focus: ["Academic & competitive sports foundation"],
     },
   ] as EducationItem[],
 
@@ -548,8 +572,8 @@ export const portfolio = {
         "Hands-on blending of mechanical hardware prototyping with modern software tools.",
       points: [
         "Built an Arduino-controlled rain-sensor automatic clothesline prototype using sensors and actuators.",
-        "Designing a Solar-Powered EV Charging & Battery Swapping Station concept for 2W/3W electric vehicles.",
-        "Developing AutoCAD drafting skills alongside Python computer vision (OpenCV/MediaPipe) and Next.js web engineering.",
+        "Designing a Solar EV Battery Swapping System concept for 2W/3W electric vehicles.",
+        "Developing AutoCAD 2D/3D drafting skills alongside Python computer vision (OpenCV/MediaPipe) and Next.js web engineering.",
       ],
     },
   ] as ExperienceItem[],

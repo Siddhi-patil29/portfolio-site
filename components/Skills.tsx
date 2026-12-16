@@ -4,10 +4,12 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   BrainCircuit,
+  Car,
   Cog,
   Cpu,
   DraftingCompass,
   Layers,
+  MessageSquareCode,
   Terminal,
   Wind,
 } from "lucide-react";
@@ -17,7 +19,7 @@ const levelClasses: Record<SkillLevel, string> = {
   Beginner:
     "bg-neutral-500/10 text-neutral-600 dark:text-neutral-300 border-neutral-500/25",
   Learning:
-    "bg-[#1e4d7b]/10 dark:bg-[#7aa2ce]/15 text-[#1e4d7b] dark:text-[#93c5fd] border-[#1e4d7b]/25 dark:border-[#7aa2ce]/30",
+    "bg-[#0f2744]/10 dark:bg-[#7ba6d6]/15 text-[#0f2744] dark:text-[#93c5fd] border-[#0f2744]/25 dark:border-[#7ba6d6]/30",
   Experienced:
     "bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 border-emerald-600/25",
 };
@@ -25,6 +27,8 @@ const levelClasses: Record<SkillLevel, string> = {
 function SkillIcon({ id }: { id: SkillSpecimen["id"] }) {
   const cls = "w-5 h-5 text-[var(--accent)]";
   switch (id) {
+    case "automotive":
+      return <Car className={cls} />;
     case "autocad":
       return <DraftingCompass className={cls} />;
     case "cadcam":
@@ -35,6 +39,8 @@ function SkillIcon({ id }: { id: SkillSpecimen["id"] }) {
       return <Terminal className={cls} />;
     case "genai":
       return <BrainCircuit className={cls} />;
+    case "prompt-eng":
+      return <MessageSquareCode className={cls} />;
     case "hvacr":
       return <Wind className={cls} />;
     case "mechanical":
@@ -71,12 +77,12 @@ export default function Skills() {
             </h2>
           </div>
           <p className="text-sm text-[var(--text-secondary)] max-w-md">
-            Select or hover any discipline to view what I have learned, the tools used, and practical applications — represented honestly at my current proficiency level.
+            Select or hover any skill to review what I have learned, tools used, and practical applications.
           </p>
         </motion.div>
 
-        {/* Clean 7-Skill Interactive Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Clean 9-Skill Responsive Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {portfolio.skills.map((skill) => {
             const isActive = skill.id === activeSkill.id;
             return (
@@ -91,7 +97,7 @@ export default function Skills() {
                     : "studio-card hover:bg-[var(--bg-muted)]/60"
                 }`}
               >
-                <div className="flex items-start justify-between gap-3 mb-4">
+                <div className="flex items-start justify-between gap-3 mb-3.5">
                   <div className="p-2.5 rounded-xl bg-[var(--bg-muted)] border border-[var(--border-hairline)]">
                     <SkillIcon id={skill.id} />
                   </div>
@@ -135,7 +141,7 @@ export default function Skills() {
                 levelClasses[activeSkill.level]
               }`}
             >
-              Current Level: {activeSkill.level}
+              Proficiency Status: {activeSkill.level}
             </span>
           </div>
 
@@ -160,7 +166,7 @@ export default function Skills() {
 
             <div className="sm:col-span-2 flex flex-wrap items-center gap-2 pt-1">
               <span className="text-xs font-medium text-[var(--text-secondary)] mr-1">
-                Relevant Tools:
+                Tools &amp; Foundations:
               </span>
               {activeSkill.tools.map((tool) => (
                 <span

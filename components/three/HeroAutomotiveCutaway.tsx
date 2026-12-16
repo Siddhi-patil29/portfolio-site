@@ -47,7 +47,7 @@ function AutomotiveBrakeRotorAssembly({ isDark }: { isDark: boolean }) {
 
   const rotorMetal = isDark ? "#b8c2d0" : "#c9d0da";
   const hubMetal = isDark ? "#232a36" : "#2b3442";
-  const caliperColor = isDark ? "#2a5584" : "#1e4d7b";
+  const caliperColor = isDark ? "#25588a" : "#0f2744";
 
   return (
     <group ref={assemblyRef} rotation={[-0.18, 0.35, 0]}>

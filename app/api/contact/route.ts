@@ -47,14 +47,14 @@ export async function POST(req: NextRequest) {
     const honeypot = (body.website ?? "").trim();
     const loadedAt = typeof body.loadedAt === "number" ? body.loadedAt : 0;
 
-    // Silent drop for spam bots triggering honeypot
+    // Silent drop for automated spam bots triggering honeypot
     if (honeypot.length > 0) {
       return NextResponse.json({ ok: true });
     }
 
     if (loadedAt > 0 && Date.now() - loadedAt < 1200) {
       return NextResponse.json(
-        { error: "Submission was too fast. Please wait a moment and try again." },
+        { error: "Please wait a moment before sending your message." },
         { status: 400 }
       );
     }
@@ -103,16 +103,17 @@ export async function POST(req: NextRequest) {
       });
 
       if (!res.ok) {
-        const errText = await res.text().catch(() => "");
         return NextResponse.json(
           {
-            error: `Email delivery provider returned an error (${res.status}). ${errText ? "Please try emailing directly." : ""}`.trim(),
+            fallbackRequired: true,
+            error:
+              "Direct message delivery could not be completed right now. You can send your pre-filled message directly via email below.",
           },
           { status: 502 }
         );
       }
 
-      return NextResponse.json({ ok: true, provider: "resend" });
+      return NextResponse.json({ ok: true });
     }
 
     // Option 2: Formspree endpoint
@@ -135,12 +136,16 @@ export async function POST(req: NextRequest) {
 
       if (!res.ok) {
         return NextResponse.json(
-          { error: `Formspree rejected the submission (${res.status}).` },
+          {
+            fallbackRequired: true,
+            error:
+              "Direct message delivery could not be completed right now. You can send your pre-filled message directly via email below.",
+          },
           { status: 502 }
         );
       }
 
-      return NextResponse.json({ ok: true, provider: "formspree" });
+      return NextResponse.json({ ok: true });
     }
 
     // Option 3: Web3Forms Access Key
@@ -162,25 +167,33 @@ export async function POST(req: NextRequest) {
       const data = (await res.json().catch(() => ({}))) as { success?: boolean };
       if (!res.ok || !data.success) {
         return NextResponse.json(
-          { error: "Web3Forms failed to deliver your message." },
+          {
+            fallbackRequired: true,
+            error:
+              "Direct message delivery could not be completed right now. You can send your pre-filled message directly via email below.",
+          },
           { status: 502 }
         );
       }
-      return NextResponse.json({ ok: true, provider: "web3forms" });
+      return NextResponse.json({ ok: true });
     }
 
-    // Honest 503 when no server email provider credentials are configured yet
+    // Graceful fallback notice without exposing env vars or internal configuration
     return NextResponse.json(
       {
+        fallbackRequired: true,
         error:
-          "Server email delivery is not configured yet (missing RESEND_API_KEY, FORMSPREE_ENDPOINT, or WEB3FORMS_ACCESS_KEY). Please use the direct email link below.",
-        unconfigured: true,
+          "Direct web delivery is temporarily unavailable. Click below to send your pre-filled message directly via Gmail or your email app.",
       },
       { status: 503 }
     );
   } catch {
     return NextResponse.json(
-      { error: "Invalid request or server error while sending message." },
+      {
+        fallbackRequired: true,
+        error:
+          "Something went wrong while preparing your message. Please use the direct email options below.",
+      },
       { status: 500 }
     );
   }

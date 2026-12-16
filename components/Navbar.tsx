@@ -86,7 +86,7 @@ export default function Navbar() {
                 href={link.href}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   isActive
-                    ? "bg-[var(--accent)] text-white"
+                    ? "bg-[var(--btn-primary-bg)] text-white"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
                 }`}
               >
@@ -123,7 +123,7 @@ export default function Navbar() {
           <a
             href={portfolio.profile.resumeUrl}
             download="Siddhi_Patil_Resume.pdf"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--accent)] text-white hover:opacity-90 transition"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--btn-primary-bg)] text-white hover:opacity-90 transition"
           >
             <Download size={13} />
             <span>Resume PDF</span>
@@ -153,7 +153,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className={`px-3 py-2 rounded-lg text-xs font-medium transition ${
                 activeId === link.id
-                  ? "bg-[var(--accent)] text-white"
+                  ? "bg-[var(--btn-primary-bg)] text-white"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
               }`}
             >
@@ -164,7 +164,7 @@ export default function Navbar() {
             href={portfolio.profile.resumeUrl}
             download="Siddhi_Patil_Resume.pdf"
             onClick={() => setMenuOpen(false)}
-            className="sm:hidden col-span-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[var(--accent)] text-white"
+            className="sm:hidden col-span-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[var(--btn-primary-bg)] text-white"
           >
             <Download size={14} /> Download Resume PDF
           </a>

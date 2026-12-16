@@ -63,28 +63,28 @@ export default function Hero() {
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--accent)] text-white text-sm font-medium hover:opacity-90 transition shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--btn-primary-bg)] text-white text-sm font-medium hover:opacity-90 transition shadow-sm"
             >
               Explore My Work <ArrowRight size={16} />
-            </a>
-
-            <a
-              href={profile.resumeUrl}
-              download="Siddhi_Patil_Resume.pdf"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full studio-card text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
-            >
-              <Download size={16} />
-              Download Resume
             </a>
 
             <button
               type="button"
               onClick={() => setResumeOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[var(--border-hairline)] text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full studio-card text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
             >
-              <Eye size={15} />
+              <Eye size={16} />
               View Resume
             </button>
+
+            <a
+              href={profile.resumeUrl}
+              download="Siddhi_Patil_Resume.pdf"
+              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[var(--border-hairline)] text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+            >
+              <Download size={15} />
+              Download PDF
+            </a>
 
             <a
               href="#contact"

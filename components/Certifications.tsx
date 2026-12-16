@@ -8,15 +8,11 @@ import {
   ExternalLink,
   Eye,
   FileText,
-  X,
 } from "lucide-react";
 import { portfolio, type CertificationItem } from "@/data/portfolio";
 import ImageLightbox, { type LightboxItem } from "./ImageLightbox";
 
 export default function Certifications() {
-  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(
-    null
-  );
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const certsWithFiles = portfolio.certifications.filter((c) => Boolean(c.fileUrl));
@@ -76,7 +72,6 @@ export default function Certifications() {
                 className="studio-card rounded-2xl overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  {/* Certificate Thumbnail Preview or Clean Credential Seal */}
                   {hasFile ? (
                     <button
                       type="button"
@@ -114,6 +109,7 @@ export default function Certifications() {
                     </h3>
                     <p className="text-xs font-medium text-[var(--text-secondary)]">
                       {cert.issuer}
+                      {cert.date ? ` · ${cert.date}` : ""}
                     </p>
                     <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                       {cert.summary}
@@ -121,102 +117,48 @@ export default function Certifications() {
                   </div>
                 </div>
 
-                <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-2">
-                  {hasFile && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => openFilePreview(cert)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--accent)] text-white text-xs font-medium hover:opacity-90 transition"
-                      >
-                        <Eye size={13} /> View Certificate
-                      </button>
+                {(hasFile || hasUrl) && (
+                  <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-2">
+                    {hasFile && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openFilePreview(cert)}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--btn-primary-bg)] text-white text-xs font-medium hover:opacity-90 transition"
+                        >
+                          <Eye size={13} /> View Certificate
+                        </button>
+                        <a
+                          href={cert.fileUrl}
+                          download
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[var(--border-hairline)] text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+                        >
+                          <Download size={13} /> Download
+                        </a>
+                      </>
+                    )}
+
+                    {hasUrl && (
                       <a
-                        href={cert.fileUrl}
-                        download
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[var(--border-hairline)] text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+                        href={cert.credentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+                          hasFile
+                            ? "border border-[var(--border-hairline)] text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
+                            : "bg-[var(--btn-primary-bg)] text-white hover:opacity-90"
+                        }`}
                       >
-                        <Download size={13} /> Download
+                        View Credential <ExternalLink size={12} />
                       </a>
-                    </>
-                  )}
-
-                  {hasUrl && (
-                    <a
-                      href={cert.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
-                        hasFile
-                          ? "border border-[var(--border-hairline)] text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
-                          : "bg-[var(--accent)] text-white hover:opacity-90"
-                      }`}
-                    >
-                      Verify Credential <ExternalLink size={12} />
-                    </a>
-                  )}
-
-                  {!hasFile && !hasUrl && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCert(cert)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
-                    >
-                      <Eye size={13} /> Credential Details
-                    </button>
-                  )}
-                </div>
+                    )}
+                  </div>
+                )}
               </motion.article>
             );
           })}
         </div>
       </div>
-
-      {/* Details Modal for certificates awaiting original file/URL upload */}
-      {selectedCert && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedCert.title}
-          onClick={() => setSelectedCert(null)}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-w-lg w-full studio-card rounded-3xl p-6 sm:p-8 space-y-4"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                  {selectedCert.category}
-                </p>
-                <h3 className="text-xl font-bold text-[var(--text-primary)] mt-1">
-                  {selectedCert.title}
-                </h3>
-                <p className="text-sm text-[var(--text-secondary)]">
-                  Issued by {selectedCert.issuer}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedCert(null)}
-                aria-label="Close certificate details"
-                className="p-1.5 rounded-lg hover:bg-[var(--bg-muted)] transition"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-              {selectedCert.summary}
-            </p>
-
-            <div className="rounded-xl bg-[var(--bg-muted)]/80 border border-[var(--border-hairline)] p-3.5 text-xs text-[var(--text-secondary)]">
-              Original certificate image/PDF or LinkedIn credential link can be attached here once provided — no placeholder certificate image is shown.
-            </div>
-          </div>
-        </div>
-      )}
 
       <ImageLightbox
         items={lightboxItems}

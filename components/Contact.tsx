@@ -35,13 +35,22 @@ export default function Contact() {
   const [status, setStatus] = useState<{
     type: "idle" | "success" | "error";
     text?: string;
-    unconfigured?: boolean;
+    fallbackRequired?: boolean;
   }>({ type: "idle" });
   const [copied, setCopied] = useState(false);
 
   const gmailBaseUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     profile.email
   )}`;
+
+  const prefilledSubject = encodeURIComponent(
+    `Portfolio Inquiry from ${name.trim() || "Visitor"}`
+  );
+  const prefilledBody = encodeURIComponent(
+    `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`
+  );
+  const prefilledMailto = `mailto:${profile.email}?subject=${prefilledSubject}&body=${prefilledBody}`;
+  const prefilledGmail = `${gmailBaseUrl}&su=${prefilledSubject}&body=${prefilledBody}`;
 
   const handleCopyEmail = async () => {
     try {
@@ -102,7 +111,7 @@ export default function Contact() {
       const data = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
         error?: string;
-        unconfigured?: boolean;
+        fallbackRequired?: boolean;
       };
 
       if (!response.ok || !data.ok) {
@@ -110,15 +119,15 @@ export default function Contact() {
           type: "error",
           text:
             data.error ||
-            "Unable to send message right now. Please try emailing directly.",
-          unconfigured: Boolean(data.unconfigured),
+            "Unable to send message right now. Please use the direct email options below.",
+          fallbackRequired: Boolean(data.fallbackRequired),
         });
         return;
       }
 
       setStatus({
         type: "success",
-        text: "Your message has been delivered successfully. Thank you for reaching out!",
+        text: "Your message has been sent successfully. Thank you for reaching out!",
       });
       setName("");
       setEmail("");
@@ -127,7 +136,8 @@ export default function Contact() {
     } catch {
       setStatus({
         type: "error",
-        text: "Network error while sending message. Please check your connection or email directly.",
+        text: "Network error while sending message. You can send your pre-filled message directly via Gmail or your email app below.",
+        fallbackRequired: true,
       });
     } finally {
       setSubmitting(false);
@@ -177,7 +187,7 @@ export default function Contact() {
                     href={gmailBaseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full bg-[var(--accent)] text-white hover:opacity-90 transition"
+                    className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full bg-[var(--btn-primary-bg)] text-white hover:opacity-90 transition"
                   >
                     Open in Gmail <ExternalLink size={12} />
                   </a>
@@ -247,20 +257,20 @@ export default function Contact() {
               <a
                 href={profile.resumeUrl}
                 download="Siddhi_Patil_Resume.pdf"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--accent)] text-white hover:opacity-90 transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--btn-primary-bg)] text-white hover:opacity-90 transition"
               >
                 <Download size={12} /> Resume PDF
               </a>
             </div>
           </div>
 
-          {/* Real Serverless Contact Form */}
+          {/* Contact Form */}
           <form
             onSubmit={handleSubmit}
             noValidate
             className="lg:col-span-7 studio-card rounded-3xl p-6 sm:p-8 grid gap-5"
           >
-            {/* Spam honeypot (hidden from users) */}
+            {/* Spam honeypot */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="contact-website">Website</label>
               <input
@@ -337,7 +347,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[var(--accent)] text-white text-sm font-medium hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[var(--btn-primary-bg)] text-white text-sm font-medium hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <>
@@ -364,32 +374,32 @@ export default function Contact() {
             {status.type === "error" && (
               <div
                 role="alert"
-                className="rounded-2xl bg-red-600/10 border border-red-600/30 p-4 space-y-2 text-sm text-red-800 dark:text-red-300"
+                className="rounded-2xl bg-[var(--bg-muted)] border border-[var(--border-hairline)] p-4 space-y-3 text-sm text-[var(--text-primary)]"
               >
                 <div className="flex items-start gap-2.5">
-                  <AlertCircle size={18} className="shrink-0 mt-0.5" />
+                  <AlertCircle
+                    size={18}
+                    className="shrink-0 mt-0.5 text-[var(--accent)]"
+                  />
                   <span>{status.text}</span>
                 </div>
-                {status.unconfigured && (
-                  <p className="text-xs pl-7">
-                    Direct fallback:{" "}
+                {status.fallbackRequired && (
+                  <div className="flex flex-wrap gap-2 pl-7">
                     <a
-                      href={gmailBaseUrl}
+                      href={prefilledGmail}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline font-medium"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--btn-primary-bg)] text-white text-xs font-medium hover:opacity-90 transition"
                     >
-                      Compose in Gmail
-                    </a>{" "}
-                    or email{" "}
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="underline font-medium"
-                    >
-                      {profile.email}
+                      Send via Gmail <ExternalLink size={12} />
                     </a>
-                    .
-                  </p>
+                    <a
+                      href={prefilledMailto}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--border-hairline)] text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition"
+                    >
+                      Open Email App <Mail size={12} />
+                    </a>
+                  </div>
                 )}
               </div>
             )}
