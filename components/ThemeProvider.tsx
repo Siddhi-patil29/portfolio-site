@@ -2,12 +2,11 @@
 
 import React, { createContext, useContext, useSyncExternalStore } from "react";
 
-export type ThemeMode = "light" | "dark";
+export type ThemeMode = "pure" | "warm" | "dark";
 
 interface ThemeContextValue {
   theme: ThemeMode;
   mounted: boolean;
-  toggleTheme: () => void;
   setTheme: (mode: ThemeMode) => void;
 }
 
@@ -15,9 +14,8 @@ const STORAGE_KEY = "portfolio-theme";
 const THEME_EVENT = "portfolio-theme-change";
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
+  theme: "pure",
   mounted: false,
-  toggleTheme: () => {},
   setTheme: () => {},
 });
 
@@ -31,12 +29,14 @@ function subscribeTheme(callback: () => void) {
 }
 
 function getThemeSnapshot(): ThemeMode {
-  if (typeof document === "undefined") return "light";
-  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+  if (typeof document === "undefined") return "pure";
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr === "warm" || attr === "dark" || attr === "pure") return attr;
+  return document.documentElement.classList.contains("dark") ? "dark" : "pure";
 }
 
 function getServerThemeSnapshot(): ThemeMode {
-  return "light";
+  return "pure";
 }
 
 const emptySubscribe = () => () => {};
@@ -54,9 +54,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     () => false
   );
 
-  const applyTheme = (next: ThemeMode) => {
+  const setTheme = (next: ThemeMode) => {
     if (typeof document === "undefined") return;
-    document.documentElement.classList.toggle("dark", next === "dark");
+    const root = document.documentElement;
+    root.setAttribute("data-theme", next);
+    root.classList.toggle("dark", next === "dark");
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -65,14 +67,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     window.dispatchEvent(new Event(THEME_EVENT));
   };
 
-  const toggleTheme = () => {
-    applyTheme(theme === "dark" ? "light" : "dark");
-  };
-
   return (
-    <ThemeContext.Provider
-      value={{ theme, mounted, toggleTheme, setTheme: applyTheme }}
-    >
+    <ThemeContext.Provider value={{ theme, mounted, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -28,6 +28,8 @@ export interface FeaturedProject {
   title: string;
   subtitle: string;
   badge: string;
+  image?: string;
+  imageAlt?: string;
   objective: string;
   problemStatement?: string;
   proposedSolution?: string;
@@ -258,6 +260,8 @@ export const portfolio = {
       title: "EngineerReady AI",
       subtitle: "AI Career & Placement Readiness Platform",
       badge: "Live Web Application",
+      image: "/images/projects/engineerready-ai.png",
+      imageAlt: "EngineerReady AI live web application landing page screenshot",
       objective:
         "Empower engineering students across Mechanical, CSE/IT, AI & DS, ECE, Electrical, Civil, and Chemical branches to prepare systematically for placements.",
       highlights: [
@@ -278,6 +282,8 @@ export const portfolio = {
       title: "Solar EV Battery Swapping System",
       subtitle: "Smart India Hackathon (SIH) 2026 · Team Sustainable",
       badge: "SIH 2026 Team Leader Project",
+      image: "/images/projects/solar-ev-swapping.jpg",
+      imageAlt: "Solar-powered EV battery swapping station architectural concept render",
       objective:
         "Design a solar-assisted EV charging and battery swapping station tailored for electric two-wheelers and three-wheelers.",
       problemStatement:
@@ -305,6 +311,8 @@ export const portfolio = {
       title: "CopyCraft AI",
       subtitle: "Future Interns Prompt Engineering Task 01",
       badge: "Live SaaS Application",
+      image: "/images/projects/copycraft-ai.png",
+      imageAlt: "CopyCraft AI live deployed application screenshot",
       objective:
         "Generate tailored website copy, headlines, and brand messaging from structured business prompts in a modern interactive studio.",
       highlights: [
@@ -420,7 +428,23 @@ export const portfolio = {
           "Led Team Sustainable in Smart India Hackathon (SIH) 2026, presented at Daikin Global Student Poster Competition 2026, and competed in 3 automation hackathons.",
       },
     ],
-    photos: [] as MediaPhoto[],
+    photos: [
+      {
+        title: "Anchoring | ISHRAE Nashik Chapter",
+        caption: "Representing ISHRAE Nashik Chapter at KBTCOE technical seminar",
+        src: "/images/events/ishrae-anchoring.png",
+      },
+      {
+        title: "ISHRAE Nashik Chapter Seminar",
+        caption: "Chapter members, faculty & HVAC&R industry guests in Nashik",
+        src: "/images/events/ishrae-event.png",
+      },
+      {
+        title: "Team Sustainable | Smart India Hackathon 2026",
+        caption: "Team Leader with Team Sustainable for Solar EV Battery Swapping Station",
+        src: "/images/events/sih-team-sustainable.png",
+      },
+    ] as MediaPhoto[],
   },
 
   leadership: {
@@ -463,42 +487,51 @@ export const portfolio = {
         ],
       },
     ] as LeadershipRole[],
-    photos: [] as MediaPhoto[],
+    photos: [
+      {
+        title: "Anchoring | ISHRAE Nashik Chapter",
+        caption: "Representing ISHRAE Nashik Chapter at KBTCOE technical seminar",
+        src: "/images/events/ishrae-anchoring.png",
+      },
+      {
+        title: "ISHRAE Nashik Chapter Seminar",
+        caption: "Chapter members, faculty & HVAC&R industry guests in Nashik",
+        src: "/images/events/ishrae-event.png",
+      },
+      {
+        title: "Team Sustainable | Smart India Hackathon 2026",
+        caption: "Team Leader with Team Sustainable for Solar EV Battery Swapping Station",
+        src: "/images/events/sih-team-sustainable.png",
+      },
+    ] as MediaPhoto[],
   },
 
   certifications: [
     {
       id: "cfd-coursera",
-      title: "Computational Fluid Mechanics",
+      title: "Computational Fluid Mechanics – Airflow Around a Spoiler",
       issuer: "Coursera",
       category: "Mechanical & Fluid Systems",
       date: "Jun 2026",
       credentialId: "541ODAF6FDWO",
       summary:
-        "Coursework covering computational fluid mechanics principles and engineering flow analysis.",
+        "Coursework covering computational fluid mechanics and aerodynamic airflow analysis around a spoiler.",
+      fileUrl: "/certificates/coursera-cfd.png",
       credentialUrl:
-        "https://www.coursera.org/account/accomplishments/records/541ODAF6FDWO",
+        "https://www.coursera.org/account/accomplishments/verify/541ODAF6FDWO",
     },
     {
       id: "unstop-startup",
       title: "eDC's Startup Clinic 4.0",
-      issuer: "Unstop",
+      issuer: "Unstop · IIT Delhi",
       category: "Entrepreneurship",
       date: "Feb 2026",
       credentialId: "bd5b3a9d-ef4c-4e56-9632-a39c25534b84",
       summary:
-        "Certificate of Participation in eDC's Startup Clinic 4.0 focusing on innovation and startup problem-solving.",
+        "Certificate of Participation in eDC's Startup Clinic 4.0 organised by IIT Delhi.",
+      fileUrl: "/certificates/unstop-startup.png",
       credentialUrl:
         "https://unstop.com/certificate-preview/bd5b3a9d-ef4c-4e56-9632-a39c25534b84",
-    },
-    {
-      id: "google-cloud-genai",
-      title: "Google Cloud Generative AI",
-      issuer: "Google Cloud",
-      category: "Generative AI",
-      summary:
-        "Verified completion in Introduction to Generative AI Studio and cloud-based AI models.",
-      credentialUrl: "https://g.dev/siddhi29patil",
     },
     {
       id: "autocad-sourcecad",
@@ -508,6 +541,27 @@ export const portfolio = {
       date: "Dec 2026",
       summary:
         "Foundational 2D CAD drawing, drafting tools, and mechanical geometry skills.",
+      fileUrl: "/certificates/sourcecad-autocad.png",
+    },
+    {
+      id: "ishrae-membership",
+      title: "ISHRAE Nashik Chapter Student Membership",
+      issuer: "ISHRAE",
+      category: "Professional Membership",
+      date: "Aug 2026 – Aug 2027",
+      credentialId: "140487",
+      summary:
+        "Active student member of the Indian Society of Heating, Refrigerating and Air-Conditioning Engineers.",
+      fileUrl: "/certificates/ishrae-membership.png",
+    },
+    {
+      id: "google-cloud-genai",
+      title: "Google Cloud Generative AI",
+      issuer: "Google Cloud",
+      category: "Generative AI",
+      summary:
+        "Verified completion in Introduction to Generative AI Studio and cloud-based AI models.",
+      credentialUrl: "https://g.dev/siddhi29patil",
     },
     {
       id: "solar-heatspring",
@@ -544,15 +598,6 @@ export const portfolio = {
       date: "Nov 2026",
       summary:
         "Core generative AI capabilities, prompting workflows, and real-world applications.",
-    },
-    {
-      id: "ishrae-membership",
-      title: "ISHRAE Nashik Chapter Student Membership",
-      issuer: "ISHRAE",
-      category: "Professional Membership",
-      date: "Aug 2026 – Aug 2027",
-      summary:
-        "Active student member of the Indian Society of Heating, Refrigerating and Air-Conditioning Engineers.",
     },
     {
       id: "asme-membership",

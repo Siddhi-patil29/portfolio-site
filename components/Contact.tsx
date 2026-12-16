@@ -119,7 +119,7 @@ export default function Contact() {
           type: "error",
           text:
             data.error ||
-            "Unable to send message right now. Please use the direct email options below.",
+            "Please click below to send your pre-filled message directly via Gmail or your email app.",
           fallbackRequired: Boolean(data.fallbackRequired),
         });
         return;

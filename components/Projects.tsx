@@ -1,128 +1,72 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  Expand,
+  FileCode2,
   FolderGit2,
   Info,
   Sparkles,
   X,
 } from "lucide-react";
 import { portfolio, type FeaturedProject } from "@/data/portfolio";
+import ImageLightbox, { type LightboxItem } from "./ImageLightbox";
 
-function ProjectSchematicPreview({ id }: { id: FeaturedProject["id"] }) {
-  switch (id) {
-    case "solar-ev-station":
-      return (
-        <svg
-          viewBox="0 0 360 150"
-          className="w-full h-36 text-[var(--accent)]"
-          fill="none"
-          stroke="currentColor"
-        >
-          {/* Tilted solar PV canopy */}
-          <path d="M55 36 L225 18 L245 48 L75 66 Z" strokeWidth="1.6" />
-          <line x1="110" y1="30" x2="130" y2="60" strokeOpacity="0.45" />
-          <line x1="168" y1="24" x2="188" y2="54" strokeOpacity="0.45" />
-          {/* Support column */}
-          <line x1="145" y1="59" x2="145" y2="128" strokeWidth="1.8" />
-          {/* Swapping cabinet & 3 battery modules */}
-          <rect x="190" y="64" width="110" height="64" rx="6" strokeWidth="1.6" />
-          <rect x="204" y="76" width="24" height="40" rx="3" strokeOpacity="0.8" />
-          <rect x="234" y="76" width="24" height="40" rx="3" strokeOpacity="0.8" />
-          <rect x="264" y="76" width="24" height="40" rx="3" strokeOpacity="0.8" />
-          <line x1="40" y1="128" x2="320" y2="128" strokeOpacity="0.35" />
-          <text x="48" y="143" fill="currentColor" stroke="none" fontSize="9" opacity="0.75">
-            SOLAR PV + 2W/3W BATTERY SWAPPING ARCHITECTURE
-          </text>
-        </svg>
-      );
-    case "engineerready-ai":
-      return (
-        <svg
-          viewBox="0 0 360 150"
-          className="w-full h-36 text-[var(--accent)]"
-          fill="none"
-          stroke="currentColor"
-        >
-          <rect x="30" y="28" width="84" height="42" rx="6" strokeWidth="1.4" />
-          <rect x="138" y="28" width="84" height="42" rx="6" strokeWidth="1.4" />
-          <rect x="246" y="28" width="84" height="42" rx="6" strokeWidth="1.4" />
-          <line x1="114" y1="49" x2="138" y2="49" strokeWidth="1.4" />
-          <line x1="222" y1="49" x2="246" y2="49" strokeWidth="1.4" />
-          <rect x="85" y="90" width="190" height="32" rx="6" strokeWidth="1.4" strokeOpacity="0.7" />
-          <line x1="180" y1="70" x2="180" y2="90" strokeOpacity="0.6" />
-          <text x="42" y="53" fill="currentColor" stroke="none" fontSize="9">
-            RESUME AI
-          </text>
-          <text x="151" y="53" fill="currentColor" stroke="none" fontSize="9">
-            MOCK PREP
-          </text>
-          <text x="257" y="53" fill="currentColor" stroke="none" fontSize="9">
-            ROADMAP
-          </text>
-          <text x="113" y="110" fill="currentColor" stroke="none" fontSize="9" opacity="0.8">
-            SUPABASE STUDENT PROFILE ENGINE
-          </text>
-        </svg>
-      );
-    case "copycraft-ai":
-      return (
-        <svg
-          viewBox="0 0 360 150"
-          className="w-full h-36 text-[var(--accent)]"
-          fill="none"
-          stroke="currentColor"
-        >
-          <rect x="36" y="24" width="120" height="92" rx="8" strokeWidth="1.5" />
-          <line x1="52" y1="46" x2="136" y2="46" strokeOpacity="0.7" strokeWidth="1.6" />
-          <line x1="52" y1="62" x2="120" y2="62" strokeOpacity="0.45" />
-          <line x1="52" y1="76" x2="128" y2="76" strokeOpacity="0.45" />
-          <path d="M162 70 L204 70" strokeWidth="1.5" strokeDasharray="3 3" />
-          <rect x="210" y="24" width="114" height="92" rx="8" strokeWidth="1.5" />
-          <circle cx="267" cy="56" r="16" strokeWidth="1.4" />
-          <line x1="230" y1="92" x2="304" y2="92" strokeOpacity="0.6" />
-          <text x="225" y="140" fill="currentColor" stroke="none" fontSize="9" opacity="0.75">
-            GEMINI AI COPY PIPELINE
-          </text>
-        </svg>
-      );
-    case "nashik-climatecare":
-    default:
-      return (
-        <svg
-          viewBox="0 0 360 150"
-          className="w-full h-36 text-[var(--accent)]"
-          fill="none"
-          stroke="currentColor"
-        >
-          {/* HVAC unit */}
-          <rect x="40" y="34" width="96" height="80" rx="6" strokeWidth="1.6" />
-          <circle cx="80" cy="74" r="24" strokeWidth="1.4" />
-          <circle cx="80" cy="74" r="6" strokeWidth="1.2" />
-          {/* Airflow lines */}
-          <path d="M148 56 Q168 48 188 56" strokeOpacity="0.65" strokeWidth="1.4" />
-          <path d="M148 74 Q168 66 188 74" strokeOpacity="0.65" strokeWidth="1.4" />
-          <path d="M148 92 Q168 84 188 92" strokeOpacity="0.65" strokeWidth="1.4" />
-          {/* SEO cluster bars */}
-          <rect x="205" y="34" width="115" height="80" rx="6" strokeWidth="1.4" />
-          <rect x="224" y="84" width="14" height="18" strokeWidth="1.3" />
-          <rect x="246" y="70" width="14" height="32" strokeWidth="1.3" />
-          <rect x="268" y="56" width="14" height="46" strokeWidth="1.3" />
-          <rect x="290" y="46" width="14" height="56" strokeWidth="1.3" />
-          <text x="58" y="136" fill="currentColor" stroke="none" fontSize="9" opacity="0.75">
-            HVAC&amp;R DOMAIN + LOCAL SEO KEYWORD CLUSTERS
-          </text>
-        </svg>
-      );
-  }
+function SEOCodePreview() {
+  return (
+    <div className="w-full h-full p-5 flex flex-col justify-between bg-[var(--bg-muted)] text-[var(--text-primary)] font-mono text-xs">
+      <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
+        <span className="inline-flex items-center gap-1.5 font-sans font-semibold text-[var(--accent)]">
+          <FileCode2 size={14} /> SEO Content Cluster Architecture
+        </span>
+        <span>FUTURE_PE_03</span>
+      </div>
+      <div className="grid grid-cols-2 gap-2.5 my-2 font-sans">
+        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3">
+          <p className="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+            Target Domain
+          </p>
+          <p className="font-semibold mt-0.5">HVAC&amp;R · Nashik</p>
+        </div>
+        <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3">
+          <p className="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+            Workflow
+          </p>
+          <p className="font-semibold mt-0.5">Keyword Clustering</p>
+        </div>
+      </div>
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-3 py-2 text-[11px] text-[var(--text-secondary)] truncate">
+        prompts/ → local-seo-strategy.md · hvac-blog-clusters.md
+      </div>
+    </div>
+  );
 }
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(
     null
   );
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const projectsWithImages = portfolio.featuredProjects.filter((p) =>
+    Boolean(p.image)
+  );
+  const lightboxItems: LightboxItem[] = projectsWithImages.map((p) => ({
+    title: p.title,
+    subtitle: p.subtitle,
+    src: p.image!,
+    kind: "image",
+    externalUrl: p.liveUrl || p.repoUrl,
+  }));
+
+  const openImagePreview = (project: FeaturedProject) => {
+    if (!project.image) return;
+    const idx = projectsWithImages.findIndex((p) => p.id === project.id);
+    if (idx !== -1) setLightboxIndex(idx);
+  };
 
   return (
     <section
@@ -139,11 +83,11 @@ export default function Projects() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
             03 · Selected Engineering &amp; Software Work
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-2">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-heading)] mb-2">
             Projects &amp; Technical Implementations
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            Combining mechanical design concepts, EV infrastructure, HVAC&amp;R domain knowledge, and deployed full-stack AI applications.
+            Real deployed AI platforms, Smart India Hackathon EV concept architecture, HVAC&amp;R systems, and GitHub software repositories.
           </p>
         </motion.div>
 
@@ -159,17 +103,33 @@ export default function Projects() {
               className="studio-card rounded-3xl overflow-hidden flex flex-col justify-between"
             >
               <div>
-                {/* Tailored Engineering Schematic Preview */}
-                <div className="px-6 pt-5 pb-3 bg-[var(--bg-muted)]/60 bg-engineering-grid border-b border-[var(--border-hairline)]">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                      {project.badge}
-                    </span>
-                    <span className="text-[11px] text-[var(--text-secondary)]">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <ProjectSchematicPreview id={project.id} />
+                {/* Project Screenshot / Concept Visual */}
+                <div className="relative aspect-[16/10] w-full bg-[var(--bg-muted)] border-b border-[var(--border-hairline)] overflow-hidden group">
+                  {project.image ? (
+                    <>
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt || project.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 600px"
+                        className="object-cover object-top group-hover:scale-[1.02] transition duration-300"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => openImagePreview(project)}
+                        aria-label={`Inspect ${project.title} preview`}
+                        className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs font-medium hover:bg-black/85 transition"
+                      >
+                        <Expand size={12} /> View Image
+                      </button>
+                    </>
+                  ) : (
+                    <SEOCodePreview />
+                  )}
+
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+                    {project.badge}
+                  </span>
                 </div>
 
                 <div className="p-6 space-y-4">
@@ -177,7 +137,7 @@ export default function Projects() {
                     <p className="text-xs text-[var(--text-secondary)] font-medium">
                       {project.subtitle}
                     </p>
-                    <h3 className="text-xl font-bold text-[var(--text-primary)] mt-0.5">
+                    <h3 className="text-xl font-bold text-[var(--text-heading)] mt-0.5">
                       {project.title}
                     </h3>
                   </div>
@@ -217,7 +177,7 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--btn-primary-bg)] text-white text-xs font-medium hover:opacity-90 transition"
                   >
-                    View Live Project <ArrowUpRight size={14} />
+                    View Project <ArrowUpRight size={14} />
                   </a>
                 ) : (
                   <button
@@ -258,8 +218,8 @@ export default function Projects() {
         {/* Additional Hardware & GitHub Repositories */}
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xl font-bold text-[var(--text-primary)]">
-              Additional Hardware &amp; GitHub Repositories
+            <h3 className="text-xl font-bold text-[var(--text-heading)]">
+              Additional Engineering, Poster &amp; GitHub Repositories
             </h3>
             <a
               href={portfolio.profile.github}
@@ -271,7 +231,7 @@ export default function Projects() {
             </a>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {portfolio.additionalProjects.map((repo) => (
               <div
                 key={repo.title}
@@ -287,13 +247,13 @@ export default function Projects() {
                         href={repo.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition shrink-0"
                       >
                         GitHub <ArrowUpRight size={13} />
                       </a>
                     )}
                   </div>
-                  <h4 className="text-base font-bold text-[var(--text-primary)]">
+                  <h4 className="text-base font-bold text-[var(--text-heading)]">
                     {repo.title}
                   </h4>
                   <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -324,7 +284,7 @@ export default function Projects() {
           aria-modal="true"
           aria-label={selectedProject.title}
           onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -335,7 +295,7 @@ export default function Projects() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                   {selectedProject.badge}
                 </p>
-                <h3 className="text-2xl font-bold text-[var(--text-primary)] mt-1">
+                <h3 className="text-2xl font-bold text-[var(--text-heading)] mt-1">
                   {selectedProject.title}
                 </h3>
                 <p className="text-sm text-[var(--text-secondary)]">
@@ -351,6 +311,18 @@ export default function Projects() {
                 <X size={18} />
               </button>
             </div>
+
+            {selectedProject.image && (
+              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)]">
+                <Image
+                  src={selectedProject.image}
+                  alt={selectedProject.imageAlt || selectedProject.title}
+                  fill
+                  sizes="640px"
+                  className="object-cover object-top"
+                />
+              </div>
+            )}
 
             <div className="rounded-2xl bg-[var(--bg-muted)]/70 border border-[var(--border-hairline)] p-4">
               <p className="text-[11px] uppercase tracking-wider font-semibold text-[var(--text-secondary)] mb-1">
@@ -439,6 +411,13 @@ export default function Projects() {
           </div>
         </div>
       )}
+
+      <ImageLightbox
+        items={lightboxItems}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
     </section>
   );
 }

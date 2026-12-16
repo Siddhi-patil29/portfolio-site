@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Siddhi Dattatray Patil | B.Tech Mechanical Engineer",
     description:
-      "Engineering Ideas Into Real-World Possibilities. Mechanical Engineering, Automotive R&D, HVAC&R, AI applications, and state-level cricket leadership.",
+      "Engineering Ideas Into Real-World Possibilities. Mechanical Engineering, Automotive R&D, HVAC&R, AI applications, and state-level cricket.",
     url: "https://siddhipatilportfolio.vercel.app/",
     type: "website",
   },
@@ -34,9 +34,9 @@ const themeInitScript = `
 (function() {
   try {
     var saved = localStorage.getItem('portfolio-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var isDark = saved ? saved === 'dark' : prefersDark;
-    if (isDark) document.documentElement.classList.add('dark');
+    var mode = (saved === 'pure' || saved === 'warm' || saved === 'dark') ? saved : 'pure';
+    document.documentElement.setAttribute('data-theme', mode);
+    if (mode === 'dark') document.documentElement.classList.add('dark');
     else document.documentElement.classList.remove('dark');
   } catch (e) {}
 })();
@@ -48,11 +48,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full antialiased">
+    <html
+      lang="en"
+      data-theme="pure"
+      suppressHydrationWarning
+      className="h-full antialiased"
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col selection:bg-[#1e4d7b]/20 dark:selection:bg-[#7aa2ce]/30">
+      <body className="min-h-full flex flex-col selection:bg-[#0f2744]/15 dark:selection:bg-[#7ba6d6]/30">
         <ThemeProvider>
           <Navbar />
           {children}

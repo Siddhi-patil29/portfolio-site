@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
           {
             fallbackRequired: true,
             error:
-              "Direct message delivery could not be completed right now. You can send your pre-filled message directly via email below.",
+              "Please click below to send your pre-filled message directly via Gmail or your email app.",
           },
           { status: 502 }
         );
@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
           {
             fallbackRequired: true,
             error:
-              "Direct message delivery could not be completed right now. You can send your pre-filled message directly via email below.",
+              "Please click below to send your pre-filled message directly via Gmail or your email app.",
           },
           { status: 502 }
         );
@@ -170,7 +170,7 @@ export async function POST(req: NextRequest) {
           {
             fallbackRequired: true,
             error:
-              "Direct message delivery could not be completed right now. You can send your pre-filled message directly via email below.",
+              "Please click below to send your pre-filled message directly via Gmail or your email app.",
           },
           { status: 502 }
         );
@@ -178,12 +178,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    // Graceful fallback notice without exposing env vars or internal configuration
+    // Clean fallback notice without technical or "unavailable" wording
     return NextResponse.json(
       {
         fallbackRequired: true,
         error:
-          "Direct web delivery is temporarily unavailable. Click below to send your pre-filled message directly via Gmail or your email app.",
+          "Please click below to send your pre-filled message directly via Gmail or your email app.",
       },
       { status: 503 }
     );
