@@ -61,7 +61,7 @@ export default function Certifications() {
         </motion.div>
 
         {/* Visual Certificate Cards (with actual certificate images) */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {certsWithFiles.map((cert) => (
             <motion.article
               key={cert.id}

@@ -430,19 +430,19 @@ export const portfolio = {
     ],
     photos: [
       {
-        title: "Anchoring | ISHRAE Nashik Chapter",
-        caption: "Representing ISHRAE Nashik Chapter at KBTCOE technical seminar",
-        src: "/images/events/ishrae-anchoring.png",
+        title: "U-19 State Cricket Team & Trophy | KTHM College",
+        caption: "Representing KTHM College Nashik with the State Runner-Up Trophy & faculty",
+        src: "/images/achievements/u19-cricket-team-trophy.png",
       },
       {
-        title: "ISHRAE Nashik Chapter Seminar",
-        caption: "Chapter members, faculty & HVAC&R industry guests in Nashik",
-        src: "/images/events/ishrae-event.png",
+        title: "Maharashtra State-Level Cricket Certificate & Silver Medal",
+        caption: "Under-19 Girls State School Cricket Competition 2024–25 · Runner-Up (Wardha)",
+        src: "/images/achievements/u19-cricket-certificate-medal.png",
       },
       {
-        title: "Team Sustainable | Smart India Hackathon 2026",
-        caption: "Team Leader with Team Sustainable for Solar EV Battery Swapping Station",
-        src: "/images/events/sih-team-sustainable.png",
+        title: "Felicitation by Hon. General Secretary Adv. Nitin Baburao Thakare",
+        caption: "Awarded on stage by MVP Samaj leadership (Feb 2025) for state-level achievement",
+        src: "/images/achievements/mvp-felicitation-award.png",
       },
     ] as MediaPhoto[],
   },
@@ -553,6 +553,17 @@ export const portfolio = {
       summary:
         "Active student member of the Indian Society of Heating, Refrigerating and Air-Conditioning Engineers.",
       fileUrl: "/certificates/ishrae-membership.png",
+    },
+    {
+      id: "kthm-chemiad-quiz",
+      title: "Chemiad Quiz Competition (Stood Second)",
+      issuer: "KTHM College, Department of Chemistry (Jr.)",
+      category: "Academic Competition",
+      date: "2024 – 2025",
+      credentialId: "12177",
+      summary:
+        "Secured Second Place in the college-level Chemiad Quiz Competition organized by the Department of Junior Chemistry, KTHM College, Nashik.",
+      fileUrl: "/certificates/kthm-chemiad-quiz.png",
     },
     {
       id: "google-cloud-genai",
