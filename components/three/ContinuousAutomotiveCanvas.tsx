@@ -63,50 +63,74 @@ function AutomotiveStudioEnvironment({ mode }: { mode: ThemeMode }) {
   });
 
   const isDark = mode === "dark";
-  const gridMain = isDark ? "#233044" : "#d8dee8";
-  const gridSub = isDark ? "#17202e" : "#eef2f7";
-  const particleColor = isDark ? "#5c85b5" : "#8ba3be";
+  const fogColor =
+    mode === "dark" ? "#0c1017" : mode === "warm" ? "#f7f4ed" : "#ffffff";
+  const gridMain = isDark ? "#26364d" : mode === "warm" ? "#dfd8cb" : "#e2e8f0";
+  const gridSub = isDark ? "#192333" : mode === "warm" ? "#ece6da" : "#f1f5f9";
+  const ringColor = isDark ? "#3b577c" : mode === "warm" ? "#cbd5e1" : "#dbe3ee";
+  const particleColor = isDark ? "#6b93c4" : "#94a3b8";
+
+  const gridHelper = useMemo(() => {
+    const helper = new THREE.GridHelper(26, 26, gridMain, gridSub);
+    const mats = Array.isArray(helper.material)
+      ? helper.material
+      : [helper.material];
+    mats.forEach((mat) => {
+      mat.transparent = true;
+      mat.opacity = isDark ? 0.42 : 0.48;
+      mat.depthWrite = false;
+    });
+    return helper;
+  }, [gridMain, gridSub, isDark]);
 
   return (
-    <group>
-      {/* Subtle architectural wind-tunnel studio floor grid */}
-      <group ref={stageRef} position={[0, -1.65, -3.5]}>
-        <gridHelper args={[22, 24, gridMain, gridSub]} />
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
-          <planeGeometry args={[24, 24]} />
-          <meshStandardMaterial
-            color={
-              mode === "dark"
-                ? "#0c1017"
-                : mode === "warm"
-                  ? "#f7f4ed"
-                  : "#ffffff"
-            }
-            metalness={0.2}
-            roughness={0.9}
-            transparent
-            opacity={0.75}
-          />
-        </mesh>
-      </group>
+    <>
+      <fog attach="fog" args={[fogColor, 5.5, 16]} />
+      <group>
+        {/* Subtle studio perspective grid fading seamlessly into background fog */}
+        <group ref={stageRef} position={[0, -2.05, -4.2]}>
+          <primitive object={gridHelper} />
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
+            <ringGeometry args={[3.4, 3.43, 64]} />
+            <meshBasicMaterial
+              color={ringColor}
+              transparent
+              opacity={isDark ? 0.35 : 0.5}
+              side={THREE.DoubleSide}
+              depthWrite={false}
+            />
+          </mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
+            <ringGeometry args={[5.8, 5.83, 72]} />
+            <meshBasicMaterial
+              color={ringColor}
+              transparent
+              opacity={isDark ? 0.22 : 0.32}
+              side={THREE.DoubleSide}
+              depthWrite={false}
+            />
+          </mesh>
+        </group>
 
-      {/* Ultra-subtle laminar studio dust / aerodynamic reference points */}
-      <points ref={particlesRef}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[particlePositions, 3]}
+        {/* Ultra-subtle laminar studio dust / aerodynamic reference points */}
+        <points ref={particlesRef}>
+          <bufferGeometry>
+            <bufferAttribute
+              attach="attributes-position"
+              args={[particlePositions, 3]}
+            />
+          </bufferGeometry>
+          <pointsMaterial
+            color={particleColor}
+            size={0.028}
+            transparent
+            opacity={isDark ? 0.35 : 0.32}
+            sizeAttenuation
+            depthWrite={false}
           />
-        </bufferGeometry>
-        <pointsMaterial
-          color={particleColor}
-          size={0.032}
-          transparent
-          opacity={isDark ? 0.38 : 0.45}
-          sizeAttenuation
-        />
-      </points>
-    </group>
+        </points>
+      </group>
+    </>
   );
 }
 

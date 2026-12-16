@@ -161,7 +161,7 @@ export default function Hero() {
                 type="button"
                 onClick={() => setCarOpen(true)}
                 aria-label="Inspect automotive studio render full screen"
-                className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 text-white text-xs font-medium backdrop-blur-sm opacity-90 hover:opacity-100 transition"
+                className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-surface)]/90 border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs font-medium shadow-sm backdrop-blur-sm opacity-90 hover:opacity-100 transition"
               >
                 <Expand size={12} /> Inspect Studio View
               </button>
