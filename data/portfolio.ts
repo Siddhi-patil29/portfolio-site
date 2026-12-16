@@ -576,12 +576,13 @@ export const portfolio = {
     },
     {
       id: "solar-heatspring",
-      title: "Solar Energy",
+      title: "Introduction to Solar PV Design, Installation & Code",
       issuer: "HeatSpring",
       category: "Renewable Energy",
       date: "Dec 2026",
       summary:
         "Principles of solar PV energy conversion, installation fundamentals, and clean energy systems.",
+      fileUrl: "/certificates/heatspring-solar.png",
     },
     {
       id: "yali-renewable",
@@ -591,6 +592,7 @@ export const portfolio = {
       date: "Dec 2026",
       summary:
         "Sustainable energy systems and renewable power integration fundamentals.",
+      fileUrl: "/certificates/yali-renewable.png",
     },
     {
       id: "matlab-onramp",
@@ -600,6 +602,7 @@ export const portfolio = {
       date: "Dec 2026",
       summary:
         "Hands-on MATLAB fundamentals for engineering computation, matrices, and data plotting.",
+      fileUrl: "/certificates/mathworks-matlab.png",
     },
     {
       id: "genai-simplilearn",
@@ -607,8 +610,10 @@ export const portfolio = {
       issuer: "Simplilearn",
       category: "Generative AI",
       date: "Nov 2026",
+      credentialId: "56497769",
       summary:
         "Core generative AI capabilities, prompting workflows, and real-world applications.",
+      fileUrl: "/certificates/simplilearn-genai.png",
     },
     {
       id: "asme-membership",
@@ -618,6 +623,7 @@ export const portfolio = {
       date: "Apr 2026 – Apr 2027",
       summary:
         "Member of the American Society of Mechanical Engineers (ASME).",
+      fileUrl: "/certificates/asme-membership.png",
     },
     {
       id: "python-iitb",
