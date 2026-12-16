@@ -96,111 +96,116 @@ export async function POST(req: NextRequest) {
     const destinationEmail =
       process.env.CONTACT_TO_EMAIL || "patilsiddhi168@gmail.com";
 
-    // Option 1: Resend API (uses existing Vercel RESEND_API_KEY & CONTACT_TO_EMAIL)
-    if (process.env.RESEND_API_KEY) {
-      const fromAddress =
-        process.env.RESEND_FROM_EMAIL || "Siddhi Patil Portfolio <onboarding@resend.dev>";
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromAddress,
-          to: [destinationEmail],
-          reply_to: email,
-          subject: emailSubject,
-          text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "(Not specified)"}\n\nMessage:\n${message}`,
-        }),
-      });
+    let attemptedProvider = false;
 
-      if (!res.ok) {
+    // Option 1: Resend API (uses existing Vercel RESEND_API_KEY & CONTACT_TO_EMAIL)
+    const resendKey = process.env.RESEND_API_KEY?.trim();
+    if (resendKey) {
+      attemptedProvider = true;
+      const fromAddress =
+        process.env.RESEND_FROM_EMAIL ||
+        "Siddhi Patil Portfolio <onboarding@resend.dev>";
+      try {
+        const res = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: fromAddress,
+            to: [destinationEmail],
+            reply_to: email,
+            subject: emailSubject,
+            text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "(Not specified)"}\n\nMessage:\n${message}`,
+          }),
+        });
+
+        if (res.ok) {
+          return NextResponse.json({ ok: true });
+        }
         const errText = await res.text().catch(() => "");
         console.error(`Resend API failure (${res.status}):`, errText);
-        return NextResponse.json(
-          {
-            fallbackRequired: true,
-            error:
-              "We could not complete automated email delivery right now. Please try again or use the direct email button below.",
-          },
-          { status: 502 }
-        );
+      } catch (err) {
+        console.error("Resend request error:", err);
       }
-
-      return NextResponse.json({ ok: true });
     }
 
-    // Option 2: Formspree endpoint
-    const formspreeUrl =
-      process.env.FORMSPREE_ENDPOINT || process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
-    if (formspreeUrl) {
-      const res = await fetch(formspreeUrl, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _subject: `Portfolio Inquiry from ${name}`,
-        }),
-      });
-
-      if (!res.ok) {
-        return NextResponse.json(
-          {
-            fallbackRequired: true,
-            error:
-              "Please click below to send your pre-filled message directly via Gmail or your email app.",
+    // Option 2: Formspree endpoint (cascades cleanly if Resend failed)
+    const formspreeUrl = (
+      process.env.FORMSPREE_ENDPOINT ||
+      process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ||
+      ""
+    ).trim();
+    if (/^https?:\/\//i.test(formspreeUrl)) {
+      attemptedProvider = true;
+      try {
+        const res = await fetch(formspreeUrl, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
           },
-          { status: 502 }
-        );
-      }
+          body: JSON.stringify({
+            name,
+            email,
+            subject: subject || "Portfolio Inquiry",
+            message,
+            _subject: emailSubject,
+          }),
+        });
 
-      return NextResponse.json({ ok: true });
+        if (res.ok) {
+          return NextResponse.json({ ok: true });
+        }
+        const errText = await res.text().catch(() => "");
+        console.error(`Formspree failure (${res.status}):`, errText);
+      } catch (err) {
+        console.error("Formspree request error:", err);
+      }
     }
 
-    // Option 3: Web3Forms Access Key
-    if (process.env.WEB3FORMS_ACCESS_KEY) {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: process.env.WEB3FORMS_ACCESS_KEY,
-          name,
-          email,
-          message,
-          subject: `Portfolio Inquiry from ${name}`,
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { success?: boolean };
-      if (!res.ok || !data.success) {
-        return NextResponse.json(
-          {
-            fallbackRequired: true,
-            error:
-              "Please click below to send your pre-filled message directly via Gmail or your email app.",
+    // Option 3: Web3Forms Access Key (cascades cleanly if prior providers failed)
+    const web3Key = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+    if (web3Key) {
+      attemptedProvider = true;
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
           },
-          { status: 502 }
-        );
+          body: JSON.stringify({
+            access_key: web3Key,
+            name,
+            email,
+            subject: emailSubject,
+            message,
+          }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          success?: boolean;
+          message?: string;
+        };
+        if (res.ok && data.success) {
+          return NextResponse.json({ ok: true });
+        }
+        console.error(`Web3Forms failure (${res.status}):`, data.message || "");
+      } catch (err) {
+        console.error("Web3Forms request error:", err);
       }
-      return NextResponse.json({ ok: true });
     }
 
     // Clean fallback notice without technical or "unavailable" wording
     return NextResponse.json(
       {
         fallbackRequired: true,
-        error:
-          "Please click below to send your pre-filled message directly via Gmail or your email app.",
+        error: attemptedProvider
+          ? "We could not complete automated email delivery right now. Please try again or use the direct email button below."
+          : "Please click below to send your pre-filled message directly via Gmail or your email app.",
       },
-      { status: 503 }
+      { status: attemptedProvider ? 502 : 503 }
     );
   } catch {
     return NextResponse.json(
