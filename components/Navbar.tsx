@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Download, Menu, Moon, Sparkles, Sun, X } from "lucide-react";
+import { Download, Menu, Moon, Sparkles, Sun, Waves, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { useTheme, type ThemeMode } from "./ThemeProvider";
 import ImageLightbox from "./ImageLightbox";
@@ -12,7 +12,7 @@ const navLinks = [
   { id: "hero", href: "#hero", label: "Home" },
   { id: "about", href: "#about", label: "About" },
   { id: "skills", href: "#skills", label: "Skills" },
-  { id: "projects", href: "#projects", label: "Projects" },
+  { id: "projects", href: "#projects", label: "Work" },
   { id: "achievements", href: "#achievements", label: "Achievements" },
   { id: "leadership", href: "#leadership", label: "Leadership" },
   { id: "certifications", href: "#certifications", label: "Certifications" },
@@ -27,7 +27,7 @@ const themeOptions: { id: ThemeMode; label: string; icon: typeof Sun }[] = [
 ];
 
 export default function Navbar() {
-  const { theme, mounted, setTheme } = useTheme();
+  const { theme, mounted, setTheme, motionEnabled, setMotionEnabled } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("hero");
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -107,8 +107,19 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right: 3-Option Theme Selector + View Resume + Mobile Toggle */}
+          {/* Right: Motion Toggle + 3-Option Theme Selector + View Resume + Mobile Toggle */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMotionEnabled(!motionEnabled)}
+              aria-pressed={motionEnabled}
+              title="Toggle 3D gear rotation & motion"
+              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
+            >
+              <Waves size={11} className={motionEnabled ? "text-cyan-600 dark:text-cyan-400" : ""} />
+              <span>{motionEnabled ? "Motion On" : "Motion Off"}</span>
+            </button>
+
             <div
               role="group"
               aria-label="Color theme selector"

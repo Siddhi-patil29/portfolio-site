@@ -8,15 +8,21 @@ interface ThemeContextValue {
   theme: ThemeMode;
   mounted: boolean;
   setTheme: (mode: ThemeMode) => void;
+  motionEnabled: boolean;
+  setMotionEnabled: (enabled: boolean) => void;
 }
 
 const STORAGE_KEY = "portfolio-theme";
+const MOTION_KEY = "portfolio-motion";
 const THEME_EVENT = "portfolio-theme-change";
+const MOTION_EVENT = "portfolio-motion-change";
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: "pure",
   mounted: false,
   setTheme: () => {},
+  motionEnabled: true,
+  setMotionEnabled: () => {},
 });
 
 function subscribeTheme(callback: () => void) {
@@ -26,6 +32,27 @@ function subscribeTheme(callback: () => void) {
     window.removeEventListener(THEME_EVENT, callback);
     window.removeEventListener("storage", callback);
   };
+}
+
+function subscribeMotion(callback: () => void) {
+  window.addEventListener(MOTION_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(MOTION_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getMotionSnapshot(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    const saved = window.localStorage.getItem(MOTION_KEY);
+    if (saved === "off") return false;
+    if (saved === "on") return true;
+  } catch {
+    // ignore storage errors
+  }
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function getThemeSnapshot(): ThemeMode {
@@ -48,6 +75,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     getServerThemeSnapshot
   );
 
+  const motionEnabled = useSyncExternalStore(
+    subscribeMotion,
+    getMotionSnapshot,
+    () => true
+  );
+
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -67,8 +100,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     window.dispatchEvent(new Event(THEME_EVENT));
   };
 
+  const setMotionEnabled = (enabled: boolean) => {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(MOTION_KEY, enabled ? "on" : "off");
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(new Event(MOTION_EVENT));
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, mounted, setTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, mounted, setTheme, motionEnabled, setMotionEnabled }}
+    >
       {children}
     </ThemeContext.Provider>
   );

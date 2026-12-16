@@ -29,6 +29,7 @@ export default function Contact() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
   const [submitting, setSubmitting] = useState(false);
@@ -44,10 +45,10 @@ export default function Contact() {
   )}`;
 
   const prefilledSubject = encodeURIComponent(
-    `Portfolio Inquiry from ${name.trim() || "Visitor"}`
+    subject.trim() || `Portfolio Inquiry from ${name.trim() || "Visitor"}`
   );
   const prefilledBody = encodeURIComponent(
-    `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`
+    `Name: ${name.trim()}\nEmail: ${email.trim()}\nSubject: ${subject.trim()}\n\nMessage:\n${message.trim()}`
   );
   const prefilledMailto = `mailto:${profile.email}?subject=${prefilledSubject}&body=${prefilledBody}`;
   const prefilledGmail = `${gmailBaseUrl}&su=${prefilledSubject}&body=${prefilledBody}`;
@@ -68,6 +69,7 @@ export default function Contact() {
 
     const cleanName = name.trim();
     const cleanEmail = email.trim();
+    const cleanSubject = subject.trim();
     const cleanMessage = message.trim();
 
     if (cleanName.length < 2) {
@@ -81,6 +83,13 @@ export default function Contact() {
       setStatus({
         type: "error",
         text: "Please enter a valid email address.",
+      });
+      return;
+    }
+    if (cleanSubject.length < 2) {
+      setStatus({
+        type: "error",
+        text: "Please enter a subject (at least 2 characters).",
       });
       return;
     }
@@ -102,6 +111,7 @@ export default function Contact() {
         body: JSON.stringify({
           name: cleanName,
           email: cleanEmail,
+          subject: cleanSubject,
           message: cleanMessage,
           website,
           loadedAt: loadedAtRef.current,
@@ -119,7 +129,7 @@ export default function Contact() {
           type: "error",
           text:
             data.error ||
-            "Please click below to send your pre-filled message directly via Gmail or your email app.",
+            "We could not complete email delivery right now. Please try again or use the direct email option below.",
           fallbackRequired: Boolean(data.fallbackRequired),
         });
         return;
@@ -131,6 +141,7 @@ export default function Contact() {
       });
       setName("");
       setEmail("");
+      setSubject("");
       setMessage("");
       loadedAtRef.current = Date.now();
     } catch {
@@ -159,7 +170,7 @@ export default function Contact() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
             09 · Contact
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
             Have an Engineering Idea? Let&apos;s Build Something Meaningful.
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2">
@@ -320,6 +331,26 @@ export default function Contact() {
                 required
                 disabled={submitting}
                 placeholder="name@company.com"
+                className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] disabled:opacity-60"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-subject"
+                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5"
+              >
+                Subject
+              </label>
+              <input
+                type="text"
+                id="contact-subject"
+                name="subject"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                required
+                disabled={submitting}
+                placeholder="Internship Inquiry, Engineering Project, or Collaboration"
                 className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] disabled:opacity-60"
               />
             </div>

@@ -20,7 +20,7 @@ export default function Education() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
             07 · Academic Foundation
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
             Education
           </h2>
         </motion.div>

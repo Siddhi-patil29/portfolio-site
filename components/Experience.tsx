@@ -20,7 +20,7 @@ export default function Experience() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
             08 · Internships &amp; Technical Development
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
             Experience &amp; Practice
           </h2>
         </motion.div>

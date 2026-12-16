@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 interface ContactPayload {
   name?: string;
   email?: string;
+  subject?: string;
   message?: string;
   website?: string; // honeypot
   loadedAt?: number;
@@ -41,8 +42,9 @@ export async function POST(req: NextRequest) {
     }
 
     const body = (await req.json()) as ContactPayload;
-    const name = (body.name ?? "").trim();
+    const name = (body.name ?? "").replace(/[\r\n]+/g, " ").trim();
     const email = (body.email ?? "").trim();
+    const subject = (body.subject ?? "").replace(/[\r\n]+/g, " ").trim();
     const message = (body.message ?? "").trim();
     const honeypot = (body.website ?? "").trim();
     const loadedAt = typeof body.loadedAt === "number" ? body.loadedAt : 0;
@@ -73,6 +75,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (subject.length > 160) {
+      return NextResponse.json(
+        { error: "Please keep the subject under 160 characters." },
+        { status: 400 }
+      );
+    }
+
     if (message.length < 10 || message.length > 3000) {
       return NextResponse.json(
         { error: "Please enter a message of at least 10 characters." },
@@ -80,13 +89,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const emailSubject = subject
+      ? `${subject} — Portfolio Inquiry from ${name}`
+      : `Portfolio Inquiry from ${name}`;
+
     const destinationEmail =
       process.env.CONTACT_TO_EMAIL || "patilsiddhi168@gmail.com";
 
-    // Option 1: Resend API
+    // Option 1: Resend API (uses existing Vercel RESEND_API_KEY & CONTACT_TO_EMAIL)
     if (process.env.RESEND_API_KEY) {
       const fromAddress =
-        process.env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
+        process.env.RESEND_FROM_EMAIL || "Siddhi Patil Portfolio <onboarding@resend.dev>";
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -97,17 +110,19 @@ export async function POST(req: NextRequest) {
           from: fromAddress,
           to: [destinationEmail],
           reply_to: email,
-          subject: `Portfolio Inquiry from ${name}`,
-          text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+          subject: emailSubject,
+          text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "(Not specified)"}\n\nMessage:\n${message}`,
         }),
       });
 
       if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.error(`Resend API failure (${res.status}):`, errText);
         return NextResponse.json(
           {
             fallbackRequired: true,
             error:
-              "Please click below to send your pre-filled message directly via Gmail or your email app.",
+              "We could not complete automated email delivery right now. Please try again or use the direct email button below.",
           },
           { status: 502 }
         );

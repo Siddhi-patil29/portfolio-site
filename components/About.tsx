@@ -25,7 +25,7 @@ export default function About() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
             01 · About Me
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-heading)]">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-heading)]">
             Mechanical Engineering Foundation &amp; Vision
           </h2>
         </motion.div>

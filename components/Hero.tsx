@@ -1,46 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Expand, Eye, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, Cog, Download, Eye, Mail } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import ImageLightbox from "./ImageLightbox";
 
 export default function Hero() {
   const { profile } = portfolio;
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [carOpen, setCarOpen] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rx: Number((-py * 6).toFixed(2)),
-      ry: Number((px * 8).toFixed(2)),
-    });
-  };
 
   return (
     <section
       id="hero"
-      className="relative min-h-[84vh] flex items-center py-12 sm:py-18 px-4 sm:px-6 overflow-hidden"
+      className="relative min-h-[88vh] flex items-center py-16 sm:py-24 px-4 sm:px-6 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        {/* Left Column: Editorial Identity */}
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-end">
+        {/* Left & Center-Left Column: Editorial Mechanical Identity over Integrated 3D Gear Background */}
         <motion.div
-          className="lg:col-span-6 space-y-6 text-center lg:text-left"
+          className="lg:col-span-8 space-y-6"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.55 }}
         >
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-              {profile.location}
-            </p>
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.35rem] font-bold tracking-tight leading-[1.08] text-[var(--text-heading)]">
+          <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.22em] text-[var(--accent)]">
+            <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
+            <span>{profile.location}</span>
+          </div>
+
+          <div className="space-y-2.5">
+            <h1 className="text-4xl sm:text-6xl xl:text-[4.25rem] font-bold tracking-tight leading-[1.03] text-[var(--text-heading)]">
               {profile.name}
             </h1>
             <p className="text-xl sm:text-2xl font-medium text-[var(--text-primary)]">
@@ -51,21 +40,21 @@ export default function Hero() {
             </p>
           </div>
 
-          <p className="text-lg sm:text-xl font-medium text-[var(--text-primary)] border-l-2 border-[var(--accent)] pl-4 max-w-xl mx-auto lg:mx-0">
+          <p className="font-editorial italic text-2xl sm:text-3xl text-[var(--text-primary)] border-l-2 border-cyan-600 dark:border-cyan-400 pl-4 max-w-2xl">
             &ldquo;{profile.tagline}&rdquo;
           </p>
 
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl mx-auto lg:mx-0">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl bg-[var(--bg-page)]/60 backdrop-blur-[2px] rounded-xl py-1">
             {profile.heroIntro}
           </p>
 
           {/* Primary Actions */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
-              href="#projects"
+              href="#work"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--btn-primary-bg)] text-white text-sm font-medium hover:opacity-90 transition shadow-sm"
             >
-              Explore Projects <ArrowRight size={16} />
+              Explore My Work <ArrowRight size={16} />
             </a>
 
             <button
@@ -80,15 +69,15 @@ export default function Hero() {
             <a
               href={profile.resumeUrl}
               download="Siddhi_Patil_Resume.pdf"
-              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[var(--border-hairline)] text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
             >
               <Download size={15} />
-              Download PDF
+              Download Resume
             </a>
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--border-hairline)] text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
             >
               <Mail size={16} />
               Contact Me
@@ -96,16 +85,7 @@ export default function Hero() {
           </div>
 
           {/* Verified Profile Links */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 pt-2 text-xs font-medium text-[var(--text-secondary)]">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
-            >
-              GitHub
-            </a>
-            <span>·</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 text-xs font-medium text-[var(--text-secondary)]">
             <a
               href={profile.linkedin}
               target="_blank"
@@ -113,6 +93,15 @@ export default function Hero() {
               className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
             >
               LinkedIn
+            </a>
+            <span>·</span>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
+            >
+              GitHub
             </a>
             <span>·</span>
             <a
@@ -133,40 +122,29 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column: Photorealistic Automotive Engineering Studio Render */}
+        {/* Right Margin Telemetry Note framing the Live 3D Precision Gear Background */}
         <motion.div
-          className="lg:col-span-6"
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65 }}
+          className="lg:col-span-4 hidden lg:flex flex-col items-end justify-end space-y-3 pb-2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.25 }}
         >
-          <div
-            onMouseMove={handleMouseMove}
-            onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-            style={{
-              transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-            }}
-            className="studio-card rounded-3xl overflow-hidden transition-transform duration-300 ease-out relative group"
-          >
-            <div className="relative aspect-[16/10] w-full bg-[var(--bg-muted)]">
-              <Image
-                src="/images/hero-sports-car.jpg"
-                alt="Luxury metallic sports coupe automotive engineering studio render"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 640px"
-                className="object-cover dark:brightness-90 dark:contrast-105 transition duration-500 group-hover:scale-[1.02]"
-              />
-              <button
-                type="button"
-                onClick={() => setCarOpen(true)}
-                aria-label="Inspect automotive studio render full screen"
-                className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-surface)]/90 border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs font-medium shadow-sm backdrop-blur-sm opacity-90 hover:opacity-100 transition"
-              >
-                <Expand size={12} /> Inspect Studio View
-              </button>
-            </div>
+          <div className="studio-card/85 backdrop-blur-md rounded-2xl px-4 py-3 border border-[var(--border-hairline)] bg-[var(--bg-surface)]/75 text-right space-y-1 max-w-xs">
+            <p className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
+              <Cog size={12} className="animate-spin [animation-duration:12s]" />
+              Precision Drivetrain Stage
+            </p>
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              20T Spur &amp; 12T Pinion Machined Alloy Assembly · Interactive Scroll &amp; Pointer Response
+            </p>
           </div>
+
+          <a
+            href="#about"
+            className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition pt-2"
+          >
+            Scroll to explore <ArrowDown size={13} />
+          </a>
         </motion.div>
       </div>
 
@@ -182,21 +160,6 @@ export default function Hero() {
         ]}
         activeIndex={resumeOpen ? 0 : null}
         onClose={() => setResumeOpen(false)}
-        onChangeIndex={() => {}}
-      />
-
-      <ImageLightbox
-        items={[
-          {
-            title: "Automotive Engineering Studio Concept",
-            subtitle: "Aerodynamic coupe surface & precision chassis design aesthetic",
-            src: "/images/hero-sports-car.jpg",
-            kind: "image",
-            downloadName: "automotive-studio-render.jpg",
-          },
-        ]}
-        activeIndex={carOpen ? 0 : null}
-        onClose={() => setCarOpen(false)}
         onChangeIndex={() => {}}
       />
     </section>

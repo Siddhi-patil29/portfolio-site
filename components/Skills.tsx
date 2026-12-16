@@ -72,7 +72,7 @@ export default function Skills() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
               02 · Technical Capabilities
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+            <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
               Skills &amp; Engineering Toolkit
             </h2>
           </div>

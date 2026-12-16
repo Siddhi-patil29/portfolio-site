@@ -51,7 +51,7 @@ export default function Certifications() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
               06 · Verified Learning &amp; Credentials
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-heading)]">
+            <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-heading)]">
               Certifications
             </h2>
           </div>

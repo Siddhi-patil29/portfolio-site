@@ -32,7 +32,7 @@ export default function Achievements() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400 mb-2">
             04 · Sports &amp; Competitive Discipline
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
             {portfolio.cricket.heading}
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2">

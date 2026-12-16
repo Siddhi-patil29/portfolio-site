@@ -24,18 +24,26 @@ export interface FeaturedProject {
     | "engineerready-ai"
     | "solar-ev-station"
     | "copycraft-ai"
-    | "nashik-climatecare";
+    | "nashik-climatecare"
+    | "ugc-adcraft-ai"
+    | "gesture-control"
+    | "arduino-clothesline"
+    | "energy-guard";
+  indexLabel: string;
+  category: string;
   title: string;
   subtitle: string;
   badge: string;
   image?: string;
   imageAlt?: string;
+  previewKind?: "seo" | "ugc" | "vision" | "arduino" | "energy";
   objective: string;
-  problemStatement?: string;
+  problemStatement: string;
   proposedSolution?: string;
   highlights: string[];
   technologies: string[];
   contribution: string;
+  keyLearning: string;
   liveUrl?: string;
   repoUrl?: string;
   note?: string;
@@ -257,6 +265,8 @@ export const portfolio = {
   featuredProjects: [
     {
       id: "engineerready-ai",
+      indexLabel: "01",
+      category: "LIVE PLATFORM · CAREER & PLACEMENT AI",
       title: "EngineerReady AI",
       subtitle: "AI Career & Placement Readiness Platform",
       badge: "Live Web Application",
@@ -264,6 +274,8 @@ export const portfolio = {
       imageAlt: "EngineerReady AI live web application landing page screenshot",
       objective:
         "Empower engineering students across Mechanical, CSE/IT, AI & DS, ECE, Electrical, Civil, and Chemical branches to prepare systematically for placements.",
+      problemStatement:
+        "Engineering students across core and software branches struggle to track branch-specific technical readiness, resume gaps, and mock interview practice in one place.",
       highlights: [
         "AI Resume Analyzer",
         "Mock Interview Preparation",
@@ -273,13 +285,17 @@ export const portfolio = {
       ],
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
       contribution:
-        "Built the full-stack Next.js platform with Supabase authentication, student profile persistence, and interactive readiness modules.",
+        "Architected and deployed the full-stack Next.js application with Supabase authentication, student profile persistence, and interactive placement-readiness workflows.",
+      keyLearning:
+        "Structuring multi-branch full-stack state with Supabase Auth and deploying responsive TypeScript applications under production build checks.",
       liveUrl: "https://engineerready-ai.vercel.app/",
       repoUrl: "https://github.com/Siddhi-patil29/EngineerReady-AI",
     },
     {
       id: "solar-ev-station",
-      title: "Solar EV Battery Swapping System",
+      indexLabel: "02",
+      category: "SIH 2026 · CLEAN MOBILITY & MECHANICAL LAYOUT",
+      title: "Solar EV Battery Swapping System — SIH 2026",
       subtitle: "Smart India Hackathon (SIH) 2026 · Team Sustainable",
       badge: "SIH 2026 Team Leader Project",
       image: "/images/projects/solar-ev-swapping.jpg",
@@ -303,11 +319,15 @@ export const portfolio = {
         "Mechanical Layout Design",
       ],
       contribution:
-        "Team Leader (Siddhi Patil) driving system conceptualization, solar-storage integration, and mechanical station architecture with Team Sustainable.",
+        "Team Leader (Siddhi Patil) driving system conceptualization, solar-storage sizing, and modular station mechanical architecture with Team Sustainable.",
+      keyLearning:
+        "Integrating clean solar power conversion with practical mechanical bay ergonomics and battery thermal/swapping workflow constraints.",
       note: "Smart India Hackathon (SIH) 2026 engineering concept project.",
     },
     {
       id: "copycraft-ai",
+      indexLabel: "03",
+      category: "LIVE SAAS · PROMPT ENGINEERING & R3F",
       title: "CopyCraft AI",
       subtitle: "Future Interns Prompt Engineering Task 01",
       badge: "Live SaaS Application",
@@ -315,6 +335,8 @@ export const portfolio = {
       imageAlt: "CopyCraft AI live deployed application screenshot",
       objective:
         "Generate tailored website copy, headlines, and brand messaging from structured business prompts in a modern interactive studio.",
+      problemStatement:
+        "Early-stage founders and teams spend hours drafting consistent landing-page copy and positioning statements across multiple brand formats.",
       highlights: [
         "Brand-voice & website copy generation via Google Gemini API",
         "Interactive 3D scene built with React Three Fiber & Drei",
@@ -330,16 +352,23 @@ export const portfolio = {
       ],
       contribution:
         "Built during the Future Interns Prompt Engineering Internship (`FUTURE_PE_01`), integrating Gemini AI serverless functions with a responsive TypeScript frontend.",
+      keyLearning:
+        "Combining structured prompt templates with interactive Three.js visuals and low-latency serverless API endpoints.",
       liveUrl: "https://future-pe-01-sepia.vercel.app/",
       repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_01",
     },
     {
       id: "nashik-climatecare",
+      indexLabel: "04",
+      category: "HVAC&R DOMAIN · LOCAL SEO ARCHITECTURE",
       title: "Nashik ClimateCare SEO Project",
       subtitle: "Future Interns Prompt Engineering Task 03 · HVAC&R Domain",
       badge: "Prompt Engineering & HVAC SEO",
+      previewKind: "seo",
       objective:
         "Reusable prompt-engineering system for planning and producing SEO-focused blog clusters for an HVAC & Air Conditioning service concept in Nashik.",
+      problemStatement:
+        "Regional HVAC&R service businesses lack structured technical content clusters connecting cooling maintenance pain points with local search intent.",
       highlights: [
         "HVAC service content strategy",
         "Local SEO targeting Nashik, Maharashtra",
@@ -354,8 +383,109 @@ export const portfolio = {
       ],
       contribution:
         "Authored reusable prompt workflows and complete HVAC content cluster documentation combining mechanical HVAC&R awareness with local SEO strategy.",
+      keyLearning:
+        "Bridging real HVAC&R technical terminology (chiller maintenance, IAQ, seasonal servicing) with repeatable AI editorial systems.",
       repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_03",
       note: "Concept demonstration repository for Future Interns Task 03.",
+    },
+    {
+      id: "ugc-adcraft-ai",
+      indexLabel: "05",
+      category: "AI CAMPAIGN PIPELINE · SYNTHESIA WORKFLOW",
+      title: "UGC AdCraft AI",
+      subtitle: "Future Interns Task 02 · boAt Airdopes 141 Gen 2",
+      badge: "Prompt Engineering Campaign",
+      previewKind: "ugc",
+      objective:
+        "AI-powered UGC advertising pipeline producing ad hooks, video scripts, Instagram captions, CTAs, hashtag clusters, and an AI-presenter video.",
+      problemStatement:
+        "Consumer electronics campaigns require rapid iteration across multiple ad hooks, scripts, and platform-native formats while maintaining product accuracy.",
+      highlights: [
+        "Structured multi-variant hook & script generation",
+        "AI-presenter video production using Synthesia workflow",
+        "Audience CTA & Instagram SEO asset kit",
+      ],
+      technologies: [
+        "Prompt Engineering",
+        "Synthesia AI",
+        "Campaign Copywriting",
+      ],
+      contribution:
+        "Designed the complete prompt architecture, script deliverables, and AI presenter campaign pipeline in `FUTURE_PE_02`.",
+      keyLearning:
+        "Controlling tone, pacing, and product spec adherence across chained generative text and AI-video tools.",
+      repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_02",
+    },
+    {
+      id: "gesture-control",
+      indexLabel: "06",
+      category: "COMPUTER VISION · HUMAN-MACHINE INTERFACE",
+      title: "OpenCV + MediaPipe Gesture Control",
+      subtitle: "Real-Time Touchless Windows Input Controller",
+      badge: "Python & Vision Project",
+      previewKind: "vision",
+      objective:
+        "Webcam-based touchless controller tracking hand and facial landmarks for cursor movement, display brightness adjustment, and eye-blink magnifier toggle.",
+      problemStatement:
+        "Hands-busy lab or workshop environments make physical keyboard and mouse interaction inconvenient when quick OS adjustments are needed.",
+      highlights: [
+        "Dual-hand tracking (cursor control + brightness control)",
+        "Facial eye-blink detection for accessibility zoom toggle",
+        "Low-latency webcam landmark pipeline",
+      ],
+      technologies: ["Python", "OpenCV", "MediaPipe", "PyAutoGUI"],
+      contribution:
+        "Developed the Python computer-vision tracking loop mapping normalized hand distances and eye-aspect ratios directly to Windows OS actions.",
+      keyLearning:
+        "Filtering noisy landmark coordinates into smooth, debounced physical actuation thresholds.",
+      repoUrl: "https://github.com/Siddhi-patil29/Gesture_Control",
+    },
+    {
+      id: "arduino-clothesline",
+      indexLabel: "07",
+      category: "MECHATRONICS · EMBEDDED AUTOMATION",
+      title: "Arduino Automatic Clothesline System",
+      subtitle: "Rain-Sensing Embedded Hardware Prototype",
+      badge: "Mechatronics Prototype",
+      previewKind: "arduino",
+      objective:
+        "Arduino-controlled mechatronic assembly using a rain-drop sensor module and linear actuator to retract outdoor clotheslines under shelter automatically.",
+      problemStatement:
+        "Sudden monsoon showers damage drying laundry when households are away, requiring an autonomous mechanical retraction response.",
+      highlights: [
+        "Analog/digital rain-sensor threshold monitoring",
+        "Bidirectional motor/actuator control with limit safety",
+        "Low-power embedded C++ control loop",
+      ],
+      technologies: ["Arduino", "C++", "Rain Sensor", "Linear Actuator"],
+      contribution:
+        "Designed the embedded C++ state logic, sensor debouncing thresholds, and electro-mechanical actuation sequence.",
+      keyLearning:
+        "Pairing environmental sensors with deterministic actuator travel limits and reliable embedded state transitions.",
+    },
+    {
+      id: "energy-guard",
+      indexLabel: "08",
+      category: "SUSTAINABILITY · CONSUMPTION ANALYTICS",
+      title: "Energy Guard",
+      subtitle: "12-Month Electricity Wastage & Solar Advisory Tool",
+      badge: "Clean Energy Web Tool",
+      previewKind: "energy",
+      objective:
+        "Web-based energy monitoring tool that analyzes 12 months of electricity billing/usage to detect wastage, idle baseload, and solar PV transition viability.",
+      problemStatement:
+        "Domestic and small-facility electricity users rarely see seasonal wastage spikes or clear payback triggers for rooftop solar adoption.",
+      highlights: [
+        "12-month usage trend & wastage diagnostics",
+        "Idle-load anomaly flagging",
+        "Solar PV adoption recommendation logic",
+      ],
+      technologies: ["HTML", "CSS", "JavaScript", "Energy Analytics"],
+      contribution:
+        "Implemented the frontend analytics interface, monthly load comparison logic, and solar feasibility recommendations.",
+      keyLearning:
+        "Translating raw kilowatt-hour trends into actionable energy-conservation and solar sizing insights.",
+      repoUrl: "https://github.com/Siddhi-patil29/Energy-Guard",
     },
   ] as FeaturedProject[],
 
@@ -366,37 +496,6 @@ export const portfolio = {
       description:
         "Presented \"Ozone-Safe Smart Refrigeration: Cooling the World, Protecting Its Shield\" at the Daikin Global Student Poster Competition 2026.",
       technologies: ["HVAC&R", "Low-GWP Refrigerants", "Thermal Engineering"],
-    },
-    {
-      title: "UGC AdCraft AI – boAt Airdopes 141 Gen 2",
-      tag: "Future Interns Task 02",
-      description:
-        "AI-powered UGC advertising campaign featuring ad hooks, video scripts, Instagram captions, CTAs, hashtag sets, and an AI-presenter video created with Synthesia.",
-      technologies: ["Prompt Engineering", "Synthesia AI", "Campaign Copywriting"],
-      repoUrl: "https://github.com/Siddhi-patil29/FUTURE_PE_02",
-    },
-    {
-      title: "OpenCV + MediaPipe Gesture Control",
-      tag: "Computer Vision (Python)",
-      description:
-        "Webcam-based Windows computer controller tracking hands and facial landmarks: right hand adjusts brightness, left hand moves cursor, and eye blinks toggle Magnifier Zoom.",
-      technologies: ["Python", "OpenCV", "MediaPipe", "PyAutoGUI"],
-      repoUrl: "https://github.com/Siddhi-patil29/Gesture_Control",
-    },
-    {
-      title: "Rain-Sensor Based Automatic Clothesline System",
-      tag: "Arduino Hardware Automation",
-      description:
-        "Built an Arduino-controlled mechatronic system using a rain sensor and actuator to automatically retract clothes under cover when rainfall is detected.",
-      technologies: ["Arduino", "C++", "Rain Sensor", "Linear Actuator"],
-    },
-    {
-      title: "Energy Guard",
-      tag: "Sustainability Web Tool",
-      description:
-        "Smart web-based energy monitoring tool that analyzes 12 months of electricity usage to detect wastage, identify idle load, and suggest solar panel adoption.",
-      technologies: ["HTML", "CSS", "JavaScript", "Energy Analytics"],
-      repoUrl: "https://github.com/Siddhi-patil29/Energy-Guard",
     },
   ] as RepoProject[],
 
@@ -476,6 +575,14 @@ export const portfolio = {
         period: "Jun 2026 – Oct 2026",
         highlights: [
           "Managed team operations, scheduling, and event logistics.",
+        ],
+      },
+      {
+        role: "Team Leader — Team Sustainable (SIH 2026)",
+        organization: "Smart India Hackathon 2026 · KBTCOE",
+        period: "2026",
+        highlights: [
+          "Led cross-disciplinary engineering ideation and architecture for the Solar EV Battery Swapping System.",
         ],
       },
       {
