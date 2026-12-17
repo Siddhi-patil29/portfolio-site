@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useSyncExternalStore } from "react";
+import { MotionConfig } from "framer-motion";
 
 export type ThemeMode = "pure" | "warm" | "dark";
 
@@ -114,7 +115,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     <ThemeContext.Provider
       value={{ theme, mounted, setTheme, motionEnabled, setMotionEnabled }}
     >
-      {children}
+      <MotionConfig reducedMotion={motionEnabled ? "user" : "always"}>
+        {children}
+      </MotionConfig>
     </ThemeContext.Provider>
   );
 }

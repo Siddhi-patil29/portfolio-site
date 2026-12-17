@@ -91,9 +91,13 @@ export default function Achievements() {
           {/* Right: Achievement Cards & Verified Cricket/Award Photos */}
           <div className="lg:col-span-7 space-y-5">
             <div className="grid sm:grid-cols-2 gap-4">
-              {portfolio.cricket.highlights.map((item) => (
-                <div
+              {portfolio.cricket.highlights.map((item, idx) => (
+                <motion.div
                   key={item.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: idx * 0.04 }}
                   className="studio-card rounded-2xl p-5 space-y-2"
                 >
                   <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 border border-emerald-600/25">
@@ -105,7 +109,7 @@ export default function Achievements() {
                   <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                     {item.detail}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
@@ -114,8 +118,12 @@ export default function Achievements() {
                 {portfolio.cricket.photos.slice(1).map((photo, offsetIdx) => {
                   const idx = offsetIdx + 1;
                   return (
-                    <div
+                    <motion.div
                       key={photo.src}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ delay: offsetIdx * 0.06 }}
                       className="studio-card rounded-2xl overflow-hidden"
                     >
                       <button
@@ -148,7 +156,7 @@ export default function Achievements() {
                           <Expand size={12} /> View Photo
                         </button>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>

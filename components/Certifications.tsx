@@ -96,12 +96,13 @@ export default function Certifications() {
 
         {/* 5 Core Engineering Certificate Cards (Uniform aspect-[16/10] thumbnails) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {featuredCerts.map((cert) => (
+          {featuredCerts.map((cert, idx) => (
             <motion.article
               key={cert.id}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ delay: idx * 0.05 }}
               className="studio-card rounded-2xl overflow-hidden flex flex-col justify-between"
             >
               <div>

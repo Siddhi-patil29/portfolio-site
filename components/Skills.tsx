@@ -74,12 +74,16 @@ export default function Skills() {
 
         {/* Clean 9-Skill Responsive Grid (no proficiency badges) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {portfolio.skills.map((skill) => {
+          {portfolio.skills.map((skill, idx) => {
             const isActive = skill.id === activeSkill.id;
             return (
-              <button
+              <motion.button
                 key={skill.id}
                 type="button"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: idx * 0.035 }}
                 onClick={() => setActiveId(skill.id)}
                 onMouseEnter={() => setActiveId(skill.id)}
                 className={`text-left rounded-2xl p-5 transition border ${
@@ -99,7 +103,7 @@ export default function Skills() {
                 <h3 className="text-base font-semibold text-[var(--text-primary)]">
                   {skill.name}
                 </h3>
-              </button>
+              </motion.button>
             );
           })}
         </div>

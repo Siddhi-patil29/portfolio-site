@@ -318,7 +318,12 @@ export default function Projects() {
 
         {/* Compact More Projects List */}
         {portfolio.additionalProjects.length > 0 && (
-          <div className="pt-2 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="pt-2 space-y-4"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
                 More Projects
@@ -378,7 +383,7 @@ export default function Projects() {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         )}
       </div>
 

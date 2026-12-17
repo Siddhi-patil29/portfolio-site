@@ -180,7 +180,12 @@ export default function Contact() {
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Direct Contact Card */}
-          <div className="lg:col-span-5 studio-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="lg:col-span-5 studio-card rounded-3xl p-6 sm:p-8 space-y-5"
+          >
             <div className="flex items-start gap-3">
               <Mail className="w-5 h-5 text-[var(--accent)] mt-0.5 shrink-0" />
               <div className="min-w-0 flex-1">
@@ -273,10 +278,14 @@ export default function Contact() {
                 <Download size={12} /> Resume PDF
               </a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Contact Form */}
-          <form
+          <motion.form
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ delay: 0.08 }}
             onSubmit={handleSubmit}
             noValidate
             className="lg:col-span-7 studio-card rounded-3xl p-6 sm:p-8 grid gap-5"
@@ -434,7 +443,7 @@ export default function Contact() {
                 )}
               </div>
             )}
-          </form>
+          </motion.form>
         </div>
       </div>
     </section>

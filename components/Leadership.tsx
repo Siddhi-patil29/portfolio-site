@@ -80,9 +80,13 @@ export default function Leadership() {
 
           {/* MESA, Team Forge & SAE Roles */}
           <div className="lg:col-span-5 space-y-4">
-            {otherRoles.map((role) => (
-              <div
+            {otherRoles.map((role, idx) => (
+              <motion.div
                 key={role.organization}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: idx * 0.05 }}
                 className="studio-card rounded-2xl p-5 space-y-1.5"
               >
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
@@ -99,7 +103,7 @@ export default function Leadership() {
                     <li key={h}>{h}</li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -112,8 +116,12 @@ export default function Leadership() {
             </h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {photos.map((photo, idx) => (
-                <div
+                <motion.div
                   key={photo.src}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: idx * 0.05 }}
                   className="studio-card rounded-2xl overflow-hidden flex flex-col justify-between"
                 >
                   <button
@@ -146,7 +154,7 @@ export default function Leadership() {
                       <Expand size={12} /> View Photo
                     </button>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

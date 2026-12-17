@@ -85,9 +85,13 @@ export default function About() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
-              {portfolio.about.pillars.map((pillar) => (
-                <div
+              {portfolio.about.pillars.map((pillar, idx) => (
+                <motion.div
                   key={pillar.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: idx * 0.04 }}
                   className="studio-card rounded-2xl p-5 space-y-1.5"
                 >
                   <h3 className="text-sm font-semibold text-[var(--text-heading)]">
@@ -96,7 +100,7 @@ export default function About() {
                   <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                     {pillar.detail}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
