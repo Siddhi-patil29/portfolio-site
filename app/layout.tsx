@@ -38,6 +38,12 @@ const themeInitScript = `
     document.documentElement.setAttribute('data-theme', mode);
     if (mode === 'dark') document.documentElement.classList.add('dark');
     else document.documentElement.classList.remove('dark');
+    var played = sessionStorage.getItem('portfolio-intro-played') === '1';
+    var motionOff = localStorage.getItem('portfolio-motion') === 'off';
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!played && !motionOff && !reduced) {
+      document.documentElement.setAttribute('data-intro-pending', '1');
+    }
   } catch (e) {}
 })();
 `;

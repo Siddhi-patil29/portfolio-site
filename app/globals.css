@@ -70,6 +70,18 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+html[data-intro-pending="1"] {
+  overflow: hidden;
+}
+
+html[data-intro-pending="1"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background-color: #06090f;
+}
+
 .studio-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);

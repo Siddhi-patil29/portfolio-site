@@ -1,3 +1,4 @@
+import CinematicIntroOverlay from "@/components/intro/CinematicIntroOverlay";
 import StudioBackdrop from "@/components/StudioBackdrop";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -15,6 +16,7 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="relative flex flex-col min-h-screen">
+      <CinematicIntroOverlay />
       <StudioBackdrop />
       <main className="flex-1">
         <Hero />
