@@ -215,10 +215,10 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
     const pullback = easeInOutCubic((t - 8.9) / 1.1);
 
     if (keyLightRef.current) {
-      keyLightRef.current.intensity = 0.2 + awaken * 2.1;
+      keyLightRef.current.intensity = 1.15 + awaken * 1.65;
     }
     if (rimLightRef.current) {
-      rimLightRef.current.intensity = 0.15 + awaken * 2.2;
+      rimLightRef.current.intensity = 0.9 + awaken * 2.1;
     }
 
     if (centralGearRef.current && pinionOneRef.current && pinionTwoRef.current) {
@@ -263,20 +263,20 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
   return (
     <>
       <color attach="background" args={["#06090f"]} />
-      <fog attach="fog" args={["#06090f", 5.5, 18.5]} />
+      <fog attach="fog" args={["#06090f", 9.5, 24.0]} />
 
       <Environment resolution={256}>
         <group rotation={[-Math.PI / 4, 0, 0]}>
           <Lightformer
             form="rect"
-            intensity={2.6}
+            intensity={2.8}
             position={[2, 5, 5]}
             scale={[10, 3.5, 1]}
             color="#ffffff"
           />
           <Lightformer
             form="rect"
-            intensity={1.8}
+            intensity={2.1}
             position={[-6, 2, 4]}
             rotation={[0, Math.PI / 3, 0]}
             scale={[8, 3, 1]}
@@ -284,7 +284,7 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
           />
           <Lightformer
             form="rect"
-            intensity={1.7}
+            intensity={1.9}
             position={[6, -3, 3]}
             rotation={[0, -Math.PI / 2.2, 0]}
             scale={[7, 3, 1]}
@@ -293,18 +293,18 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         </group>
       </Environment>
 
-      <ambientLight intensity={0.28} />
+      <ambientLight intensity={0.62} />
       <directionalLight
         ref={keyLightRef}
         position={[5, 6, 6]}
-        intensity={0.4}
+        intensity={1.2}
         color="#ffffff"
         castShadow
       />
       <pointLight
         ref={rimLightRef}
         position={[-4, 2, 4]}
-        intensity={0.3}
+        intensity={0.95}
         color="#7dd3fc"
       />
 
@@ -313,10 +313,10 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         <group ref={centralGearRef}>
           <mesh geometry={centralGeo} castShadow receiveShadow>
             <meshStandardMaterial
-              color="#9ba8b8"
-              metalness={0.89}
+              color="#b9c6d6"
+              metalness={0.86}
               roughness={0.22}
-              envMapIntensity={1.35}
+              envMapIntensity={1.45}
             />
           </mesh>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
@@ -354,10 +354,10 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         <group ref={pinionOneRef} position={[p1X, p1Y, -0.02]}>
           <mesh geometry={pinionOneGeo} castShadow receiveShadow>
             <meshStandardMaterial
-              color="#7f8ea3"
-              metalness={0.88}
+              color="#9aa8bc"
+              metalness={0.85}
               roughness={0.24}
-              envMapIntensity={1.25}
+              envMapIntensity={1.35}
             />
           </mesh>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
@@ -373,10 +373,10 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         <group ref={pinionTwoRef} position={[p2X, p2Y, -0.03]}>
           <mesh geometry={pinionTwoGeo} castShadow receiveShadow>
             <meshStandardMaterial
-              color="#7f8ea3"
-              metalness={0.88}
+              color="#9aa8bc"
+              metalness={0.85}
               roughness={0.25}
-              envMapIntensity={1.2}
+              envMapIntensity={1.3}
             />
           </mesh>
           <mesh rotation={[Math.PI / 2, 0, 0]}>

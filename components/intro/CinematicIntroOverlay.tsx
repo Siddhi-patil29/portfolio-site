@@ -1,13 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-
-const IntroStage3D = dynamic(() => import("./IntroStage3D"), { ssr: false });
+import IntroStage3D from "./IntroStage3D";
 
 const INTRO_SESSION_KEY = "portfolio-intro-played";
 const TOTAL_DURATION_SEC = 10.0;
@@ -103,7 +101,8 @@ export default function CinematicIntroOverlay() {
     let rafId = 0;
     let lastPhase = 0;
 
-    const tick = (now: number) => {
+    // Fallback interval + rAF ensures smooth timer updates even under headless timer throttling
+    const advanceAt = (now: number) => {
       const elapsed = Math.min(TOTAL_DURATION_SEC, (now - startTime) / 1000);
       elapsedRef.current = elapsed;
 
@@ -140,16 +139,25 @@ export default function CinematicIntroOverlay() {
 
       if (elapsed >= TOTAL_DURATION_SEC) {
         completeIntro();
-        return;
+        return false;
       }
+      return true;
+    };
 
-      rafId = window.requestAnimationFrame(tick);
+    const tick = (now: number) => {
+      if (advanceAt(now)) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     rafId = window.requestAnimationFrame(tick);
+    const intervalId = window.setInterval(() => {
+      advanceAt(performance.now());
+    }, 100);
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.clearInterval(intervalId);
       window.removeEventListener("resize", updateViewport);
       window.removeEventListener("keydown", onKeyDown);
     };
