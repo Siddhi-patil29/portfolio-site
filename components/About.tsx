@@ -57,12 +57,12 @@ export default function About() {
                 </span>
               </button>
 
-              <div className="p-6 space-y-2 border-t border-[var(--border-hairline)]">
+              <div className="p-6 space-y-1.5 border-t border-[var(--border-hairline)]">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                  KBTCOE, Nashik · SPPU (2025–2029)
+                  Academic Profile
                 </p>
-                <h3 className="text-lg font-bold text-[var(--text-heading)]">
-                  {portfolio.profile.name}
+                <h3 className="text-base font-bold text-[var(--text-heading)]">
+                  KBTCOE, Nashik · SPPU (2025–2029)
                 </h3>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
                   First-Year CGPA: <strong className="text-[var(--text-primary)]">9.05 / 10</strong> (Sem I: 8.86 · Sem II: 9.23)

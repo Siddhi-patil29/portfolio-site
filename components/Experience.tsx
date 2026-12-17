@@ -40,9 +40,20 @@ export default function Experience() {
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
                     <Briefcase size={13} /> {exp.type}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-[var(--bg-muted)] border border-[var(--border-hairline)] text-[var(--text-secondary)]">
-                    {exp.period}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                        exp.status === "Ongoing"
+                          ? "bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 border-emerald-600/25"
+                          : "bg-[var(--bg-muted)] text-[var(--text-secondary)] border-[var(--border-hairline)]"
+                      }`}
+                    >
+                      {exp.status}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-[var(--bg-muted)] border border-[var(--border-hairline)] text-[var(--text-secondary)]">
+                      {exp.period}
+                    </span>
+                  </div>
                 </div>
 
                 <div>

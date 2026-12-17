@@ -1,6 +1,7 @@
 import StudioBackdrop from "@/components/StudioBackdrop";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import TechnicalInterests from "@/components/TechnicalInterests";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Achievements from "@/components/Achievements";
@@ -18,6 +19,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <About />
+        <TechnicalInterests />
         <Skills />
         <Projects />
         <Achievements />

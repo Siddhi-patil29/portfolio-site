@@ -90,6 +90,7 @@ export interface ExperienceItem {
   title: string;
   organization: string;
   period: string;
+  status: "Ongoing" | "Completed";
   type: string;
   summary: string;
   points: string[];
@@ -721,6 +722,7 @@ export const portfolio = {
       title: "Prompt Engineering Intern",
       organization: "Future Interns",
       period: "Dec 2026 – Present",
+      status: "Ongoing",
       type: "Internship · Remote",
       summary:
         "Developing applied prompt engineering systems across SaaS copywriting, UGC ad generation, and local HVAC SEO strategy.",
@@ -734,6 +736,7 @@ export const portfolio = {
       title: "AI Automation Intern",
       organization: "TXON",
       period: "Dec 2026 – Present",
+      status: "Ongoing",
       type: "Internship · Remote",
       summary:
         "Working on AI-driven workflow automation and practical prompt/scripting tasks.",
@@ -745,6 +748,7 @@ export const portfolio = {
       title: "C/C++ Intern",
       organization: "Cognifyz Technologies",
       period: "Dec 2025 – Mar 2026",
+      status: "Completed",
       type: "Internship · Remote",
       summary:
         "Built foundational C and C++ programming projects focusing on structured logic and problem solving.",
@@ -756,6 +760,7 @@ export const portfolio = {
       title: "Engineering & Tech Intern",
       organization: "Scaler School of Technology",
       period: "Jun 2025 – Jul 2025 (10 Weeks)",
+      status: "Completed",
       type: "Internship · Remote",
       summary:
         "Completed a 10-week summer program building technical problem-solving and modern software foundations.",

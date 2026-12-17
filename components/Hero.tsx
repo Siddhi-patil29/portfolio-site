@@ -85,8 +85,36 @@ export default function Hero() {
               </a>
             </div>
 
+            {/* Primary Highlights for Recruiter Clarity */}
+            <div className="grid grid-cols-3 gap-3 max-w-lg pt-1">
+              <div className="rounded-2xl bg-[var(--bg-surface)]/85 border border-[var(--border-hairline)] px-4 py-3 backdrop-blur-xs">
+                <p className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
+                  9.05
+                </p>
+                <p className="text-[11px] text-[var(--text-secondary)]">
+                  First-year CGPA
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[var(--bg-surface)]/85 border border-[var(--border-hairline)] px-4 py-3 backdrop-blur-xs">
+                <p className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
+                  2nd
+                </p>
+                <p className="text-[11px] text-[var(--text-secondary)]">
+                  State-level cricket
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[var(--bg-surface)]/85 border border-[var(--border-hairline)] px-4 py-3 backdrop-blur-xs">
+                <p className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
+                  2026–27
+                </p>
+                <p className="text-[11px] text-[var(--text-secondary)]">
+                  ISHRAE leadership
+                </p>
+              </div>
+            </div>
+
             {/* Verified Profile Links */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-medium text-[var(--text-secondary)]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs font-medium text-[var(--text-secondary)]">
               <a
                 href={profile.linkedin}
                 target="_blank"

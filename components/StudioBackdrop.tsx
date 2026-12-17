@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic";
 
-const PrecisionGearCanvas = dynamic(
-  () => import("./three/PrecisionGearCanvas"),
+const MechanicalGearScene = dynamic(
+  () => import("./three/MechanicalGearScene"),
   { ssr: false }
 );
 
 export default function StudioBackdrop() {
-  return <PrecisionGearCanvas />;
+  return <MechanicalGearScene />;
 }

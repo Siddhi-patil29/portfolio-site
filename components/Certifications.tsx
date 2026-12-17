@@ -12,8 +12,32 @@ import {
 import { portfolio, type CertificationItem } from "@/data/portfolio";
 import ImageLightbox, { type LightboxItem } from "./ImageLightbox";
 
+const categoryGroups: { label: string; ids: string[] }[] = [
+  {
+    label: "Mechanical & Academic",
+    ids: ["asme-membership", "kthm-chemiad-quiz"],
+  },
+  {
+    label: "Renewable Energy",
+    ids: ["yali-renewable"],
+  },
+  {
+    label: "Programming",
+    ids: ["python-iitb"],
+  },
+  {
+    label: "AI & Technology",
+    ids: ["google-cloud-genai", "genai-simplilearn", "agentic-ai", "hp-life-ai"],
+  },
+  {
+    label: "Professional Development",
+    ids: ["unstop-startup", "deloitte-job-sim", "aws-sim", "ethical-hacking"],
+  },
+];
+
 export default function Certifications() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
   const featuredCerts = portfolio.certifications.filter((c) => Boolean(c.featured));
   const otherCerts = portfolio.certifications.filter((c) => !c.featured);
@@ -36,6 +60,15 @@ export default function Certifications() {
     }
   };
 
+  const activeIds =
+    selectedCategory === "All"
+      ? null
+      : categoryGroups.find((g) => g.label === selectedCategory)?.ids ?? null;
+
+  const visibleOtherCerts = activeIds
+    ? otherCerts.filter((c) => activeIds.includes(c.id))
+    : otherCerts;
+
   return (
     <section
       id="certifications"
@@ -57,11 +90,11 @@ export default function Certifications() {
             </h2>
           </div>
           <p className="text-sm text-[var(--text-secondary)] max-w-md">
-            Core mechanical, CAD, computing, and energy credentials featured first, with all remaining verified certificates listed below.
+            Core mechanical, CAD, MATLAB, solar PV, and HVAC&amp;R credentials featured first, with categorized additional certifications below.
           </p>
         </motion.div>
 
-        {/* 5 Core Engineering Certificate Cards (CFD, AutoCAD, MATLAB, Solar PV, ISHRAE) */}
+        {/* 5 Core Engineering Certificate Cards (Uniform aspect-[16/10] thumbnails) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {featuredCerts.map((cert) => (
             <motion.article
@@ -75,7 +108,7 @@ export default function Certifications() {
                 <button
                   type="button"
                   onClick={() => openFilePreview(cert)}
-                  className="w-full h-48 bg-[var(--bg-muted)] border-b border-[var(--border-hairline)] overflow-hidden relative group"
+                  className="w-full aspect-[16/10] bg-white border-b border-[var(--border-hairline)] overflow-hidden relative group"
                 >
                   {cert.fileUrl!.toLowerCase().endsWith(".pdf") ? (
                     <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-[var(--text-secondary)]">
@@ -143,13 +176,33 @@ export default function Certifications() {
           ))}
         </div>
 
-        {/* Compact Additional Credentials & Memberships List (All files & links preserved) */}
+        {/* Categorized Additional Credentials & Memberships */}
         <div className="space-y-4">
-          <h3 className="text-lg font-bold text-[var(--text-heading)]">
-            Other Certifications &amp; Credentials
-          </h3>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="text-lg font-bold text-[var(--text-heading)]">
+              Other Certifications &amp; Credentials
+            </h3>
+
+            <div className="flex flex-wrap gap-1.5">
+              {["All", ...categoryGroups.map((g) => g.label)].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-medium transition ${
+                    selectedCategory === cat
+                      ? "bg-[var(--btn-primary-bg)] text-white"
+                      : "border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="studio-card rounded-2xl divide-y divide-[var(--border-hairline)] overflow-hidden">
-            {otherCerts.map((cert) => (
+            {visibleOtherCerts.map((cert) => (
               <div
                 key={cert.id}
                 className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg-muted)]/40 transition"
