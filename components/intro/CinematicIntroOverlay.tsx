@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, Music, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Music, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import gsap from "gsap";
 import { portfolio } from "@/data/portfolio";
 import IntroStage3D from "./IntroStage3D";
@@ -11,7 +11,7 @@ import {
 } from "./AmbientIntroAudio";
 
 const INTRO_SESSION_KEY = "portfolio-intro-played";
-const TOTAL_DURATION_SEC = 12.0;
+const TOTAL_DURATION_SEC = 14.5;
 
 function subscribeNothing() {
   return () => {};
@@ -63,22 +63,27 @@ export default function CinematicIntroOverlay() {
   const audioFadedRef = useRef(false);
 
   const whiteCurtainRef = useRef<HTMLDivElement | null>(null);
+  const portraitWrapRef = useRef<HTMLDivElement | null>(null);
   const identityGroupRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLHeadingElement | null>(null);
   const dividerRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLParagraphElement | null>(null);
   const roleRef = useRef<HTMLParagraphElement | null>(null);
 
-  useEffect(() => {
-    const onReplay = () => {
-      elapsedRef.current = 0;
-      audioFadedRef.current = false;
-      setDismissed(false);
-      setReplayNonce((n) => n + 1);
-    };
-    window.addEventListener("portfolio-replay-intro", onReplay);
-    return () => window.removeEventListener("portfolio-replay-intro", onReplay);
+  const triggerReplay = useCallback(() => {
+    audioRef.current?.dispose();
+    audioRef.current = null;
+    elapsedRef.current = 0;
+    audioFadedRef.current = false;
+    setDismissed(false);
+    setReplayNonce((n) => n + 1);
   }, []);
+
+  useEffect(() => {
+    window.addEventListener("portfolio-replay-intro", triggerReplay);
+    return () =>
+      window.removeEventListener("portfolio-replay-intro", triggerReplay);
+  }, [triggerReplay]);
 
   const initialEligibility = mounted
     ? replayNonce > 0 || shouldPlayIntroOnClient()
@@ -108,6 +113,10 @@ export default function CinematicIntroOverlay() {
     updateViewport();
     window.addEventListener("resize", updateViewport);
 
+    if (whiteCurtainRef.current) {
+      whiteCurtainRef.current.style.opacity = "0";
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         completeIntro();
@@ -133,58 +142,65 @@ export default function CinematicIntroOverlay() {
       gsap.set(identityGroupRef.current, { opacity: 0 });
       gsap.set(nameRef.current, {
         opacity: 0,
-        y: 36,
-        scale: 0.92,
-        rotateX: 20,
+        y: 28,
+        scale: 0.95,
       });
       gsap.set(dividerRef.current, { opacity: 0, scaleX: 0 });
-      gsap.set(titleRef.current, { opacity: 0, y: 18 });
-      gsap.set(roleRef.current, { opacity: 0, y: 14 });
+      gsap.set(titleRef.current, { opacity: 0, y: 14 });
+      gsap.set(roleRef.current, { opacity: 0, y: 12 });
+
+      if (portraitWrapRef.current) {
+        gsap.set(portraitWrapRef.current, { opacity: 0, y: 18, scale: 0.97 });
+      }
 
       textTl
         .to(
           identityGroupRef.current,
           { opacity: 1, duration: 0.35, ease: "power2.out" },
-          2.1
+          1.2
         )
         .to(
           nameRef.current,
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            rotateX: 0,
-            duration: 1.25,
-            ease: "power3.out",
-          },
-          2.2
+          { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: "power3.out" },
+          1.25
         )
         .to(
           dividerRef.current,
-          { opacity: 1, scaleX: 1, duration: 0.75, ease: "power2.out" },
-          2.9
+          { opacity: 1, scaleX: 1, duration: 0.65, ease: "power2.out" },
+          1.8
         )
         .to(
           titleRef.current,
-          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          3.15
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+          2.0
         )
         .to(
           roleRef.current,
-          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          3.5
-        )
-        .to(
-          identityGroupRef.current,
-          {
-            opacity: 0,
-            y: -14,
-            scale: 1.02,
-            duration: 1.0,
-            ease: "power2.inOut",
-          },
-          10.1
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+          2.25
         );
+
+      if (portraitWrapRef.current) {
+        textTl.to(
+          portraitWrapRef.current,
+          { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power2.out" },
+          1.45
+        );
+      }
+
+      textTl.to(
+        identityGroupRef.current,
+        { opacity: 0, y: -10, duration: 0.9, ease: "power2.inOut" },
+        12.7
+      );
+
+      if (portraitWrapRef.current) {
+        textTl.to(
+          portraitWrapRef.current,
+          { opacity: 0, duration: 0.9, ease: "power2.inOut" },
+          12.7
+        );
+      }
     }
 
     const startTime = performance.now();
@@ -197,13 +213,13 @@ export default function CinematicIntroOverlay() {
       textTl.time(elapsed, false);
       audioController.syncTimeline(elapsed);
 
-      if (elapsed >= 10.3 && !audioFadedRef.current) {
+      if (elapsed >= 13.0 && !audioFadedRef.current) {
         audioFadedRef.current = true;
-        audioController.fadeOut(1.55);
+        audioController.fadeOut(1.3);
       }
 
       if (whiteCurtainRef.current) {
-        const fade = elapsed >= 10.5 ? Math.min(1, (elapsed - 10.5) / 1.4) : 0;
+        const fade = elapsed >= 13.1 ? Math.min(1, (elapsed - 13.1) / 1.35) : 0;
         whiteCurtainRef.current.style.opacity = String(fade);
       }
 
@@ -250,7 +266,7 @@ export default function CinematicIntroOverlay() {
       aria-label="Portfolio cinematic 3D introduction"
       className="fixed inset-0 z-50 bg-[#10151e] text-white overflow-hidden select-none"
     >
-      {/* Continuous 3D Mechanical Assembly + Dimensional Portrait */}
+      {/* Continuous 3D Mechanical Gear Assembly Background */}
       <div className="absolute inset-0">
         <IntroStage3D
           elapsedRef={elapsedRef}
@@ -259,29 +275,29 @@ export default function CinematicIntroOverlay() {
         />
       </div>
 
-      {/* Subtle directional readability scrim */}
+      {/* Directional readability scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0f17]/82 via-[#0b0f17]/38 to-transparent md:w-3/4"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0f17]/84 via-[#0b0f17]/40 to-transparent md:w-3/4"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0b0f17]/80 via-[#0b0f17]/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0b0f17]/85 via-[#0b0f17]/30 to-transparent"
       />
 
-      {/* Single Identity Lockup */}
-      <div className="relative z-10 h-full w-full pointer-events-none flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-20 sm:py-10">
-        <div className="flex-1 flex items-end md:items-center">
+      {/* Upright Balanced Composition: Left Identity + Right Upright Stationary Avatar + Controls */}
+      <div className="relative z-10 h-full w-full pointer-events-none flex flex-col justify-between px-6 py-7 sm:px-12 lg:px-20 sm:py-9">
+        <div className="flex-1 grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-8 min-h-0">
+          {/* Left Identity */}
           <div
             ref={identityGroupRef}
-            style={{ perspective: "1100px" }}
-            className="w-full max-w-2xl pb-8 md:pb-0 text-center md:text-left space-y-3.5 opacity-0"
+            className="md:col-span-7 text-center md:text-left space-y-3 opacity-0 order-2 md:order-1 pb-2 md:pb-0"
           >
             <h2
               ref={nameRef}
-              className="text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold uppercase tracking-[0.04em] leading-[1.02] bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent"
+              className="text-3xl sm:text-5xl lg:text-[4.15rem] font-extrabold uppercase tracking-[0.04em] leading-[1.03] bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent"
               style={{
-                filter: "drop-shadow(0 14px 30px rgba(0, 0, 0, 0.78))",
+                filter: "drop-shadow(0 12px 26px rgba(0, 0, 0, 0.78))",
               }}
             >
               {portfolio.profile.name}
@@ -294,7 +310,7 @@ export default function CinematicIntroOverlay() {
 
             <p
               ref={titleRef}
-              className="text-lg sm:text-2xl font-medium tracking-wide text-slate-100"
+              className="text-base sm:text-xl font-medium tracking-wide text-slate-100"
             >
               {portfolio.profile.title}
             </p>
@@ -306,16 +322,31 @@ export default function CinematicIntroOverlay() {
               {portfolio.profile.leadershipRole}
             </p>
           </div>
+
+          {/* Right Upright Front-Facing Transparent Avatar Cutout (Zero Tilt, Zero Wobble, object-contain) */}
+          <div
+            ref={portraitWrapRef}
+            className="md:col-span-5 flex items-center justify-center md:justify-end h-[230px] sm:h-[310px] md:h-[430px] lg:h-[490px] opacity-0 order-1 md:order-2"
+          >
+            <img
+              src="/intro-avatar-cutout.png"
+              alt="Siddhi Dattatray Patil — 3D Illustrated Portrait"
+              className="h-full w-auto max-w-full object-contain object-center"
+              style={{
+                filter: "drop-shadow(0 24px 40px rgba(2, 6, 23, 0.65))",
+              }}
+            />
+          </div>
         </div>
 
-        {/* Bottom Controls: Separate Voice, Optional Music, Start with Sound if blocked, & Skip Intro */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
+        {/* Bottom Controls: Start with Sound / Voice / Music / Replay / Skip Intro */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 pointer-events-auto">
           <div className="flex flex-wrap items-center gap-2">
             {audioBlocked && (
               <button
                 type="button"
                 onClick={() => audioRef.current?.startWithSound()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-500/90 hover:bg-sky-400 text-slate-950 text-[11px] font-semibold uppercase tracking-wider shadow-lg transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-semibold uppercase tracking-wider shadow-lg transition cursor-pointer"
               >
                 <Volume2 size={13} />
                 <span>Start with Sound</span>
@@ -363,6 +394,16 @@ export default function CinematicIntroOverlay() {
                 </span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={triggerReplay}
+              aria-label="Replay opening introduction"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-100 backdrop-blur-md transition cursor-pointer"
+            >
+              <RotateCcw size={13} />
+              <span>Replay</span>
+            </button>
           </div>
 
           <button

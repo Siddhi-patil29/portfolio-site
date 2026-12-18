@@ -17,6 +17,120 @@ const LEVEL_WIDTH = {
   Learning: "w-2/5",
 } as const;
 
+function SkillLogoBadge({ name }: { name: string }) {
+  const key = name.toLowerCase();
+
+  if (key.includes("python")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-[#3776AB]/12 text-[#3776AB] flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        Py
+      </span>
+    );
+  }
+  if (key.includes("c / c++")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-[#00599C]/12 text-[#00599C] dark:text-[#60a5fa] flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        C++
+      </span>
+    );
+  }
+  if (key.includes("autocad")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-[#E51937]/12 text-[#E51937] flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        CAD
+      </span>
+    );
+  }
+  if (key.includes("matlab")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-[#E16737]/12 text-[#E16737] flex items-center justify-center shrink-0 text-[9px] font-mono font-bold"
+      >
+        MAT
+      </span>
+    );
+  }
+  if (key.includes("next.js")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-slate-900/10 dark:bg-white/15 text-[var(--text-heading)] flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        TS
+      </span>
+    );
+  }
+  if (key.includes("arduino")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-[#00979D]/14 text-[#00979D] flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        ∞
+      </span>
+    );
+  }
+  if (key.includes("opencv")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-[#5C3EE8]/12 text-[#5C3EE8] dark:text-[#a78bfa] flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        CV
+      </span>
+    );
+  }
+  if (key.includes("generative")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        AI
+      </span>
+    );
+  }
+  if (key.includes("solar")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        PV
+      </span>
+    );
+  }
+  if (key.includes("ev ")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-6 h-6 rounded-md bg-emerald-500/14 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+      >
+        EV
+      </span>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className="w-6 h-6 rounded-md bg-[var(--bg-muted)] text-[var(--text-secondary)] flex items-center justify-center shrink-0 text-[10px] font-mono font-bold"
+    >
+      {name.slice(0, 2).toUpperCase()}
+    </span>
+  );
+}
+
 export default function TechnicalSkillsSection() {
   const [selectedGroup, setSelectedGroup] = useState<string>("all");
 
@@ -37,7 +151,7 @@ export default function TechnicalSkillsSection() {
         </h1>
         <p className="text-sm sm:text-base text-[var(--text-secondary)]">
           Interactive domain breakdown using honest learning and practical
-          application status indicators.
+          application labels.
         </p>
       </div>
 
@@ -98,9 +212,12 @@ export default function TechnicalSkillsSection() {
                 {group.items.map((skill) => (
                   <div key={skill.name} className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-[var(--text-heading)]">
-                        {skill.name}
-                      </span>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <SkillLogoBadge name={skill.name} />
+                        <span className="text-sm font-semibold text-[var(--text-heading)] truncate">
+                          {skill.name}
+                        </span>
+                      </div>
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
                         {skill.status}
                       </span>

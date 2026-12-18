@@ -10,7 +10,7 @@ export interface IntroMediaControlsState {
 const VOICE_MUTE_KEY = "portfolio-intro-voice-muted";
 const MUSIC_MUTE_KEY = "portfolio-intro-music-muted";
 const VOICEOVER_URL = "/audio/intro-voiceover.mp3";
-const VOICEOVER_TRIGGER_SEC = 0.85;
+const VOICEOVER_TRIGGER_SEC = 0.65;
 
 function buildImpulseResponse(
   ctx: AudioContext,
@@ -162,7 +162,7 @@ export class AmbientIntroAudioController {
   private tryStartVoiceFromOffset(offsetSec: number) {
     this.ensureVoiceElement();
     const audio = this.voiceAudio;
-    if (!audio || this.disposed || offsetSec > 10.2) return;
+    if (!audio || this.disposed || offsetSec > 12.6) return;
 
     try {
       audio.muted = false;
@@ -360,7 +360,7 @@ export class AmbientIntroAudioController {
       osc.connect(vg);
       vg.connect(filter);
       osc.start(now);
-      osc.stop(now + 13.0);
+      osc.stop(now + 15.5);
       this.oscillators.push(osc);
     });
   }

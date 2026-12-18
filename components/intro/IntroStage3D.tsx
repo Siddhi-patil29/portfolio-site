@@ -11,7 +11,6 @@ import {
   getWebGLSupported,
   WebGLErrorBoundary,
 } from "../three/gearGeometry";
-import Portrait3DFigure from "../three/Portrait3DFigure";
 
 interface IntroSceneProps {
   elapsedRef: React.MutableRefObject<number>;
@@ -79,9 +78,6 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
   const pinionRefs = useRef<(THREE.Group | null)[]>([null, null, null]);
   const floatGroupRef = useRef<THREE.Group | null>(null);
   const floorRef = useRef<THREE.Mesh | null>(null);
-
-  const portraitOpacityRef = useRef(0);
-  const portraitScaleRef = useRef(0.76);
 
   const keyLightRef = useRef<THREE.DirectionalLight | null>(null);
   const rimLightRef = useRef<THREE.PointLight | null>(null);
@@ -255,19 +251,19 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
       2.6
     );
 
-    // Stage 3 (1.8 -> 3.4s): Layered 3D Studio Portrait Cutout rises cleanly in front of drivetrain
+    // Stage 3 (1.6 -> 3.4s): Camera glides to left identity side, opening clean right-stage space
     tl.to(
       animState,
       {
         portraitOpacity: 1,
         portraitScale: 1,
-        duration: 1.6,
+        duration: 1.5,
         ease: "power3.out",
       },
-      1.8
+      1.6
     );
 
-    // Stage 4 (4.8 -> 10.2s): Gentle hero camera drift beside dimensional portrait & rotating assembly
+    // Stage 4 (4.8 -> 12.8s): Smooth slow rotation beside upright portrait & name
     tl.to(
       animState,
       {
@@ -275,13 +271,13 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         camY: 0.08,
         camZ: 6.65,
         rootRotY: -0.14,
-        duration: 5.4,
+        duration: 8.0,
         ease: "sine.inOut",
       },
       4.8
     );
 
-    // Stage 5 (10.2 -> 12.0s): Continuous pull-back & studio transition into Pure White homepage
+    // Stage 5 (12.8 -> 14.5s): Continuous pull-back & studio transition into Pure White homepage
     tl.to(
       animState,
       {
@@ -294,10 +290,10 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         portraitOpacity: 0,
         portraitScale: 1.06,
         whiteDissolve: 1,
-        duration: 1.8,
+        duration: 1.7,
         ease: "power2.inOut",
       },
-      10.2
+      12.8
     );
 
     timelineRef.current = tl;
@@ -316,13 +312,10 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
   }, [centralGeo, pinionGeo, statorGeo]);
 
   useFrame((state, delta) => {
-    const t = Math.min(12.0, Math.max(0, elapsedRef.current));
+    const t = Math.min(14.5, Math.max(0, elapsedRef.current));
     if (timelineRef.current) {
       timelineRef.current.time(t, false);
     }
-
-    portraitOpacityRef.current = animState.portraitOpacity;
-    portraitScaleRef.current = animState.portraitScale;
 
     const spinRate =
       0.18 + animState.lightRamp * 0.14 - animState.whiteDissolve * 0.06;
@@ -637,19 +630,6 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
           </group>
         ))}
       </group>
-
-      {/* Sculpted Dimensional Portrait with Natural Blink (No Artificial Mouth Deformation) */}
-      <Portrait3DFigure
-        src="/intro-avatar.jpg"
-        height={isMobile ? 2.55 : 3.6}
-        position={isMobile ? [0.15, 0.52, 1.05] : [1.75, -0.22, 1.15]}
-        opacityRef={portraitOpacityRef}
-        scaleRef={portraitScaleRef}
-        enableNaturalBlink
-        parallaxStrength={1.15}
-        shadowColor="#020617"
-        shadowOpacity={0.36}
-      />
     </>
   );
 }
