@@ -105,7 +105,7 @@ export const portfolio = {
     leadershipRole: "President-Elect | ISHRAE Student Chapter, KBTCOE",
     tagline: "Engineering Ideas Into Real-World Possibilities.",
     heroIntro:
-      "Second-year Mechanical Engineering student at KBTCOE, Nashik, focused on mechanical design, automotive systems, HVAC&R, CAD/CAM, and practical AI integration.",
+      "Second-year Mechanical Engineering student focused on mechanical design, automotive systems, HVAC&R, CAD/CAM, and practical AI integration.",
     email: "patilsiddhi168@gmail.com",
     phone: "+91 81800 92764",
     location: "Nashik, Maharashtra, India",

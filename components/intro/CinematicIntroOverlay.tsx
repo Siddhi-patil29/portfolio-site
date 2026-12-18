@@ -151,18 +151,18 @@ export default function CinematicIntroOverlay() {
         )
         .to(
           dividerRef.current,
-          { opacity: 1, scaleX: 1, duration: 0.85, ease: "power2.out" },
-          5.3
+          { opacity: 1, scaleX: 1, duration: 0.75, ease: "power2.out" },
+          5.05
         )
         .to(
           titleRef.current,
-          { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
-          5.65
+          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+          5.25
         )
         .to(
           roleRef.current,
-          { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
-          6.15
+          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+          5.6
         )
         // Smoothly exit as the 3D scene brightens into Pure White
         .to(

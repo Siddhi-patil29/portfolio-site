@@ -72,7 +72,7 @@ export default function Navbar() {
                 {portfolio.profile.shortName}
               </span>
               <span className="hidden sm:block text-[11px] text-[var(--text-secondary)] truncate">
-                Mechanical Engineering
+                B.Tech Mechanical
               </span>
             </div>
           </Link>
