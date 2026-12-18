@@ -158,23 +158,23 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 px-4 sm:px-6 border-t border-[var(--border-hairline)]"
+      className="relative z-10 py-14 sm:py-20 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-7xl mx-auto space-y-12">
         <motion.div
-          className="max-w-2xl"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          className="max-w-3xl space-y-3"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
-            09 · Contact
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
+            Contact &amp; Collaboration
           </p>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-            Have an Engineering Idea? Let&apos;s Build Something Meaningful.
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2">
-            Available for mechanical engineering internships, automotive/HVAC&amp;R projects, AI collaborations, and student initiatives.
+          <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-heading)]">
+            Have an Engineering Idea? Let&apos;s Connect.
+          </h1>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            Available for mechanical engineering internships, automotive and
+            HVAC&amp;R projects, AI collaborations, and student chapter initiatives.
           </p>
         </motion.div>
 

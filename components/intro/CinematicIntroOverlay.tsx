@@ -51,6 +51,7 @@ export default function CinematicIntroOverlay() {
     () => false
   );
   const [dismissed, setDismissed] = useState(false);
+  const [replayNonce, setReplayNonce] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [audioState, setAudioState] = useState<IntroAudioState>("muted");
 
@@ -65,7 +66,20 @@ export default function CinematicIntroOverlay() {
   const titleRef = useRef<HTMLParagraphElement | null>(null);
   const roleRef = useRef<HTMLParagraphElement | null>(null);
 
-  const initialEligibility = mounted ? shouldPlayIntroOnClient() : false;
+  useEffect(() => {
+    const onReplay = () => {
+      elapsedRef.current = 0;
+      audioFadedRef.current = false;
+      setDismissed(false);
+      setReplayNonce((n) => n + 1);
+    };
+    window.addEventListener("portfolio-replay-intro", onReplay);
+    return () => window.removeEventListener("portfolio-replay-intro", onReplay);
+  }, []);
+
+  const initialEligibility = mounted
+    ? replayNonce > 0 || shouldPlayIntroOnClient()
+    : false;
   const active = mounted && initialEligibility && !dismissed;
 
   const completeIntro = useCallback(() => {
@@ -223,7 +237,7 @@ export default function CinematicIntroOverlay() {
       audioController.dispose();
       audioRef.current = null;
     };
-  }, [mounted, initialEligibility, completeIntro]);
+  }, [mounted, initialEligibility, replayNonce, completeIntro]);
 
   if (!active) {
     return null;

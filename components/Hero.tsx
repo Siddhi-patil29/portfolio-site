@@ -1,191 +1,268 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowDown, ArrowRight, Download, Eye, Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowDown,
+  ArrowRight,
+  Compass,
+  FileText,
+  Github,
+  Linkedin,
+  Play,
+  RotateCcw,
+  Square,
+  Volume2,
+} from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import ImageLightbox from "./ImageLightbox";
-
-const NAME_WORDS = [
-  { text: "SIDDHI", metallic: false },
-  { text: "DATTATRAY", metallic: false },
-  { text: "PATIL", metallic: true },
-];
+import ImageLightbox, { LightboxItem } from "./ImageLightbox";
 
 export default function Hero() {
-  const { profile } = portfolio;
-  const [resumeOpen, setResumeOpen] = useState(false);
+  const [resumeIdx, setResumeIdx] = useState<number | null>(null);
+  const [audioPlaying, setAudioPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+      audioRef.current = null;
+    };
+  }, []);
+
+  const toggleWelcomeAudio = async () => {
+    if (audioPlaying && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      setAudioPlaying(false);
+      return;
+    }
+
+    try {
+      if (!audioRef.current) {
+        audioRef.current = new Audio("/audio/siddhi-welcome.mp3");
+        audioRef.current.onended = () => setAudioPlaying(false);
+        audioRef.current.onerror = () => setAudioPlaying(false);
+      }
+      audioRef.current.currentTime = 0;
+      await audioRef.current.play();
+      setAudioPlaying(true);
+    } catch {
+      setAudioPlaying(false);
+    }
+  };
+
+  const replayCinematicIntro = () => {
+    if (typeof window !== "undefined") {
+      try {
+        window.sessionStorage.removeItem("portfolio-intro-played");
+      } catch {
+        // ignore
+      }
+      window.dispatchEvent(new Event("portfolio-replay-intro"));
+    }
+  };
+
+  const resumeItems: LightboxItem[] = [
+    {
+      title: `${portfolio.profile.name} — Curriculum Vitae`,
+      subtitle: `${portfolio.profile.title} · ${portfolio.profile.leadershipRole}`,
+      src: portfolio.profile.resumeUrl,
+      kind: "pdf",
+      downloadName: "Siddhi_Dattatray_Patil_Resume.pdf",
+    },
+  ];
 
   return (
     <section
       id="hero"
-      className="relative min-h-[84vh] flex items-center py-14 sm:py-20 px-4 sm:px-6 overflow-hidden"
+      className="relative z-10 min-h-[calc(100vh-5rem)] flex items-center pt-6 pb-16 sm:pt-10 sm:pb-24 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-7xl mx-auto w-full space-y-10">
-        <div className="grid lg:grid-cols-12 gap-8 items-end">
-          {/* Editorial Mechanical Identity over Integrated 3D Gears */}
-          <div className="lg:col-span-8 space-y-5">
-            <div className="space-y-2">
-              <h1
-                aria-label={profile.name}
-                className="text-4xl sm:text-6xl xl:text-[4.1rem] font-bold tracking-tight leading-[1.05] text-[var(--text-heading)] flex flex-wrap gap-x-3.5 sm:gap-x-4"
-              >
-                {NAME_WORDS.map((word) => (
-                  <span
-                    key={word.text}
-                    className={
-                      word.metallic
-                        ? "whitespace-nowrap bg-gradient-to-r from-[#0f2744] via-[#2c5484] to-[#0f2744] dark:from-white dark:via-[#7dd3fc] dark:to-white bg-clip-text text-transparent"
-                        : "whitespace-nowrap"
-                    }
-                  >
-                    {word.text}
-                  </span>
-                ))}
-              </h1>
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* Left Identity Column */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--bg-surface)]/92 border border-[var(--border-hairline)] shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+              Mechanical Engineering · KBTCOE, Nashik
+            </span>
+          </div>
 
-              <p className="text-xl sm:text-2xl font-medium text-[var(--text-primary)]">
-                {profile.title}
+          <div className="space-y-2.5">
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="font-editorial text-4xl sm:text-5xl xl:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.04] text-[var(--text-heading)]"
+            >
+              {portfolio.profile.name}
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="text-lg sm:text-xl font-medium text-[var(--text-primary)] tracking-tight"
+            >
+              {portfolio.profile.title}
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.14 }}
+              className="text-sm sm:text-base font-medium text-[var(--accent)]"
+            >
+              {portfolio.profile.leadershipRole}
+            </motion.p>
+          </div>
+
+          <p className="text-base sm:text-lg font-medium text-[var(--text-heading)] border-l-2 border-[var(--accent)] pl-4 py-0.5 italic">
+            “{portfolio.profile.tagline}”
+          </p>
+
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+            {portfolio.profile.homeIntro}
+          </p>
+
+          {/* Primary Actions */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-text)] transition-colors shadow-xs"
+            >
+              <span>Explore My Work</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setResumeIdx(0)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[var(--bg-surface)]/95 hover:bg-[var(--bg-muted)] text-[var(--text-heading)] border border-[var(--border-strong)] transition-colors shadow-xs cursor-pointer"
+            >
+              <FileText className="w-4 h-4" />
+              <span>View Resume</span>
+            </button>
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[var(--bg-surface)]/95 hover:bg-[var(--bg-muted)] text-[var(--text-heading)] border border-[var(--border-hairline)] transition-colors shadow-xs"
+            >
+              <span>Let&apos;s Connect</span>
+            </Link>
+          </div>
+
+          {/* Voice Welcome + Replay Intro */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={toggleWelcomeAudio}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                audioPlaying
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 text-[var(--text-secondary)] hover:text-[var(--text-heading)]"
+              }`}
+            >
+              {audioPlaying ? (
+                <>
+                  <Square className="w-3 h-3 fill-current" />
+                  <span>Stop Voice Intro</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <Play className="w-3 h-3" />
+                  <span>Play Voice Introduction</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={replayCinematicIntro}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Replay 3D Intro</span>
+            </button>
+          </div>
+
+          {/* Highlights Strip */}
+          <div className="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-[var(--border-hairline)] max-w-lg">
+            <div>
+              <p className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-heading)]">
+                9.05
               </p>
-
-              <p className="text-sm sm:text-base font-medium text-[var(--accent)]">
-                {profile.leadershipRole}
+              <p className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mt-0.5">
+                First-Year CGPA
               </p>
             </div>
-
-            <p className="font-editorial italic text-2xl sm:text-3xl text-[var(--text-primary)] border-l-2 border-cyan-600 dark:border-cyan-400 pl-4 max-w-2xl">
-              &ldquo;{profile.tagline}&rdquo;
-            </p>
-
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl bg-[var(--bg-page)]/65 backdrop-blur-[2px] rounded-xl py-1">
-              {profile.heroIntro}
-            </p>
-
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="#work"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--btn-primary-bg)] text-white text-sm font-medium hover:opacity-90 transition shadow-sm"
-                >
-                  Explore My Work <ArrowRight size={16} />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => setResumeOpen(true)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full studio-card text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
-                >
-                  <Eye size={16} />
-                  View Resume
-                </button>
-
-                <a
-                  href={profile.resumeUrl}
-                  download="Siddhi_Patil_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
-                >
-                  <Download size={15} />
-                  Download Resume
-                </a>
-
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
-                >
-                  <Mail size={16} />
-                  Contact Me
-                </a>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 max-w-lg">
-                <div className="rounded-2xl bg-[var(--bg-surface)]/85 border border-[var(--border-hairline)] px-4 py-3 backdrop-blur-xs">
-                  <p className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
-                    9.05
-                  </p>
-                  <p className="text-[11px] text-[var(--text-secondary)]">
-                    First-year CGPA
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-[var(--bg-surface)]/85 border border-[var(--border-hairline)] px-4 py-3 backdrop-blur-xs">
-                  <p className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
-                    2nd
-                  </p>
-                  <p className="text-[11px] text-[var(--text-secondary)]">
-                    State-level cricket
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-[var(--bg-surface)]/85 border border-[var(--border-hairline)] px-4 py-3 backdrop-blur-xs">
-                  <p className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
-                    2026–27
-                  </p>
-                  <p className="text-[11px] text-[var(--text-secondary)]">
-                    ISHRAE leadership
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-[var(--text-secondary)]">
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
-                >
-                  LinkedIn
-                </a>
-                <span>·</span>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
-                >
-                  GitHub
-                </a>
-                <span>·</span>
-                <a
-                  href={profile.googleDev}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
-                >
-                  Google Developer Profile
-                </a>
-                <span>·</span>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] transition"
-                >
-                  Email
-                </a>
-              </div>
+            <div>
+              <p className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-heading)]">
+                2nd
+              </p>
+              <p className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mt-0.5">
+                U-19 State Cricket
+              </p>
+            </div>
+            <div>
+              <p className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-heading)]">
+                2026–27
+              </p>
+              <p className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mt-0.5">
+                ISHRAE President-Elect
+              </p>
             </div>
           </div>
 
-          {/* Right bottom anchor over 3D gear background */}
-          <div className="lg:col-span-4 flex lg:justify-end pt-2 lg:pb-1">
+          {/* External Profiles */}
+          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-[var(--text-secondary)]">
             <a
-              href="#about"
-              className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
+              href={portfolio.profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
             >
-              Scroll to explore <ArrowDown size={13} />
+              <Linkedin className="w-3.5 h-3.5" />
+              <span>LinkedIn</span>
             </a>
+            <span className="text-[var(--border-strong)]">/</span>
+            <a
+              href={portfolio.profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GitHub</span>
+            </a>
+            <span className="text-[var(--border-strong)]">/</span>
+            <a
+              href={portfolio.profile.googleDev}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span>Google Developer Profile</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Right Side Stage Spacer for Persistent 3D Gear Assembly */}
+        <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[440px] flex items-end justify-center lg:justify-end pointer-events-none">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-surface)]/80 border border-[var(--border-hairline)] text-[11px] font-mono text-[var(--text-muted)] backdrop-blur-sm">
+            <span>Move cursor to inspect 3D assembly</span>
+            <ArrowDown className="w-3 h-3" />
           </div>
         </div>
       </div>
 
       <ImageLightbox
-        items={[
-          {
-            title: `${profile.shortName} – Resume`,
-            subtitle: profile.title,
-            src: profile.resumeUrl,
-            kind: "pdf",
-            downloadName: "Siddhi_Patil_Resume.pdf",
-          },
-        ]}
-        activeIndex={resumeOpen ? 0 : null}
-        onClose={() => setResumeOpen(false)}
-        onChangeIndex={() => {}}
+        items={resumeItems}
+        activeIndex={resumeIdx}
+        onClose={() => setResumeIdx(null)}
+        onChangeIndex={setResumeIdx}
       />
     </section>
   );

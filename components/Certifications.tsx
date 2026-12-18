@@ -1,271 +1,237 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
 import {
   Award,
+  Calendar,
   Download,
   ExternalLink,
   Eye,
-  FileText,
+  ShieldCheck,
 } from "lucide-react";
-import { portfolio, type CertificationItem } from "@/data/portfolio";
-import ImageLightbox, { type LightboxItem } from "./ImageLightbox";
+import {
+  portfolio,
+  type CertCategory,
+  type CertificationItem,
+} from "@/data/portfolio";
+import ImageLightbox, { LightboxItem } from "./ImageLightbox";
 
-const categoryGroups: { label: string; ids: string[] }[] = [
-  {
-    label: "Mechanical & Academic",
-    ids: ["asme-membership", "kthm-chemiad-quiz"],
-  },
-  {
-    label: "Renewable Energy",
-    ids: ["yali-renewable"],
-  },
-  {
-    label: "Programming",
-    ids: ["python-iitb"],
-  },
-  {
-    label: "AI & Technology",
-    ids: ["google-cloud-genai", "genai-simplilearn", "agentic-ai", "hp-life-ai"],
-  },
-  {
-    label: "Professional Development",
-    ids: ["unstop-startup", "deloitte-job-sim", "aws-sim", "ethical-hacking"],
-  },
+const CERT_CATEGORIES: readonly ("All" | CertCategory)[] = [
+  "All",
+  "Mechanical Engineering",
+  "CAD and Engineering Software",
+  "Renewable Energy",
+  "Programming",
+  "AI and Technology",
+  "Professional Development",
 ];
 
 export default function Certifications() {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedCategory, setSelectedCategory] = useState<
+    "All" | CertCategory
+  >("All");
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const featuredCerts = portfolio.certifications.filter((c) => Boolean(c.featured));
-  const otherCerts = portfolio.certifications.filter((c) => !c.featured);
+  const filteredCerts = useMemo(() => {
+    if (selectedCategory === "All") return portfolio.certifications;
+    return portfolio.certifications.filter(
+      (cert) => cert.category === selectedCategory
+    );
+  }, [selectedCategory]);
 
-  const certsWithFiles = portfolio.certifications.filter((c) => Boolean(c.fileUrl));
-  const lightboxItems: LightboxItem[] = certsWithFiles.map((c) => ({
-    title: c.title,
-    subtitle: `${c.issuer}${c.date ? ` · ${c.date}` : ""}`,
-    src: c.fileUrl!,
-    kind: c.fileUrl!.toLowerCase().endsWith(".pdf") ? "pdf" : "image",
-    externalUrl: c.credentialUrl,
-    downloadName: `${c.id}${c.fileUrl!.toLowerCase().endsWith(".pdf") ? ".pdf" : ".png"}`,
-  }));
+  const previewableCerts = useMemo(
+    () => filteredCerts.filter((c) => Boolean(c.fileUrl)),
+    [filteredCerts]
+  );
 
-  const openFilePreview = (cert: CertificationItem) => {
+  const lightboxItems: LightboxItem[] = useMemo(
+    () =>
+      previewableCerts.map((cert) => ({
+        title: cert.title,
+        subtitle: [cert.issuer, cert.date].filter(Boolean).join(" · "),
+        src: cert.fileUrl!,
+        kind: cert.fileUrl!.endsWith(".pdf") ? "pdf" : "image",
+        externalUrl: cert.credentialUrl,
+        downloadName: `${cert.id}.jpg`,
+      })),
+    [previewableCerts]
+  );
+
+  const openCert = (cert: CertificationItem) => {
     if (!cert.fileUrl) return;
-    const idx = certsWithFiles.findIndex((c) => c.id === cert.id);
-    if (idx !== -1) {
-      setLightboxIndex(idx);
-    }
+    const idx = previewableCerts.findIndex((item) => item.id === cert.id);
+    if (idx >= 0) setLightboxIdx(idx);
   };
 
-  const activeIds =
-    selectedCategory === "All"
-      ? null
-      : categoryGroups.find((g) => g.label === selectedCategory)?.ids ?? null;
-
-  const visibleOtherCerts = activeIds
-    ? otherCerts.filter((c) => activeIds.includes(c.id))
-    : otherCerts;
-
   return (
-    <section
-      id="certifications"
-      className="py-20 sm:py-24 px-4 sm:px-6 border-t border-[var(--border-hairline)]"
-    >
-      <div className="max-w-7xl mx-auto space-y-12">
-        <motion.div
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
-              06 · Verified Learning &amp; Credentials
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-heading)]">
-              Certifications
-            </h2>
+    <section className="relative z-10 py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-10">
+        {/* Header */}
+        <div className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
+            <Award className="w-3.5 h-3.5" />
+            <span>Verified Credentials &amp; Certifications</span>
           </div>
-          <p className="text-sm text-[var(--text-secondary)] max-w-md">
-            Core mechanical, CAD, MATLAB, solar PV, and HVAC&amp;R credentials featured first, with categorized additional certifications below.
+          <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-[var(--text-heading)] tracking-tight">
+            Certifications, Societies &amp; Training
+          </h1>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            Organized across mechanical engineering, CAD/MATLAB software,
+            renewable energy, programming, AI workflows, and technical
+            competitions. Certificate previews preserve each original document&apos;s
+            aspect ratio without cropping seals or signatures.
           </p>
-        </motion.div>
+        </div>
 
-        {/* 5 Core Engineering Certificate Cards (Uniform aspect-[16/10] thumbnails) */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {featuredCerts.map((cert, idx) => (
-            <motion.article
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-2">
+          {CERT_CATEGORIES.map((category) => {
+            const count =
+              category === "All"
+                ? portfolio.certifications.length
+                : portfolio.certifications.filter((c) => c.category === category)
+                    .length;
+            const active = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border ${
+                  active
+                    ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border-transparent shadow-xs"
+                    : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-heading)]"
+                }`}
+              >
+                <span>{category}</span>
+                <span
+                  className={`text-[10px] font-mono ${
+                    active ? "opacity-85" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Certificates Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredCerts.map((cert) => (
+            <article
               key={cert.id}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ delay: idx * 0.05 }}
-              className="studio-card rounded-2xl overflow-hidden flex flex-col justify-between"
+              className="studio-card studio-card-hover rounded-2xl overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <button
-                  type="button"
-                  onClick={() => openFilePreview(cert)}
-                  className="w-full aspect-[16/10] bg-white border-b border-[var(--border-hairline)] overflow-hidden relative group"
-                >
-                  {cert.fileUrl!.toLowerCase().endsWith(".pdf") ? (
-                    <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-[var(--text-secondary)]">
-                      <FileText size={32} className="text-[var(--accent)]" />
-                      <span className="text-xs font-medium">
-                        PDF Certificate Preview
-                      </span>
-                    </div>
-                  ) : (
-                    // eslint-disable-next-line @next/next/no-img-element
+                {/* Document Preview preserving original aspect ratio */}
+                {cert.fileUrl ? (
+                  <button
+                    type="button"
+                    onClick={() => openCert(cert)}
+                    aria-label={`View full certificate for ${cert.title}`}
+                    className="w-full bg-[var(--bg-muted)]/70 border-b border-[var(--border-hairline)] p-3 flex items-center justify-center min-h-[200px] max-h-[250px] cursor-zoom-in group overflow-hidden"
+                  >
                     <img
                       src={cert.fileUrl}
-                      alt={`${cert.title} certificate`}
-                      className="w-full h-full object-contain p-2 bg-white group-hover:scale-[1.03] transition duration-300"
+                      alt={`${cert.title} — ${cert.issuer}`}
+                      className="max-h-[224px] w-auto max-w-full object-contain rounded-lg shadow-xs transition-transform duration-300 group-hover:scale-[1.02]"
+                      loading="lazy"
                     />
-                  )}
-                </button>
+                  </button>
+                ) : (
+                  <div className="w-full bg-[var(--bg-muted)]/60 border-b border-[var(--border-hairline)] px-5 py-7 flex flex-col items-center justify-center text-center min-h-[160px] space-y-2">
+                    <ShieldCheck className="w-6 h-6 text-[var(--accent)]" />
+                    <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--text-heading)]">
+                      Verified Credential Record
+                    </span>
+                    <p className="text-xs text-[var(--text-muted)] max-w-xs">
+                      {cert.credentialUrl
+                        ? "Verify directly via issuer verification URL below."
+                        : "Listed from verified completion records."}
+                    </p>
+                  </div>
+                )}
 
-                <div className="p-4 space-y-1.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                    {cert.category}
-                  </span>
-                  <h3 className="text-sm font-bold text-[var(--text-heading)] leading-snug">
+                <div className="p-5 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                    <span className="text-[var(--accent)] truncate">
+                      {cert.category}
+                    </span>
+                    {cert.date && (
+                      <span className="inline-flex items-center gap-1 text-[var(--text-muted)] shrink-0">
+                        <Calendar className="w-3 h-3" />
+                        {cert.date}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 className="font-editorial text-lg font-bold text-[var(--text-heading)] leading-snug">
                     {cert.title}
-                  </h3>
-                  <p className="text-xs font-medium text-[var(--text-secondary)]">
+                  </h2>
+
+                  <p className="text-xs font-medium text-[var(--text-primary)]">
                     {cert.issuer}
-                    {cert.date ? ` · ${cert.date}` : ""}
                   </p>
+
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {cert.summary}
+                  </p>
+
                   {cert.credentialId && (
-                    <p className="text-[11px] font-mono text-[var(--text-secondary)] truncate">
+                    <p className="text-[10px] font-mono text-[var(--text-muted)] pt-1 break-all">
                       ID: {cert.credentialId}
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="px-4 py-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => openFilePreview(cert)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--btn-primary-bg)] text-white text-[11px] font-medium hover:opacity-90 transition"
-                >
-                  <Eye size={12} /> View Certificate
-                </button>
-                <a
-                  href={cert.fileUrl}
-                  download
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border-hairline)] text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
-                >
-                  <Download size={12} /> Download
-                </a>
+              {/* Action Bar */}
+              <div className="px-5 pb-5 pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-2">
+                {cert.fileUrl && (
+                  <button
+                    type="button"
+                    onClick={() => openCert(cert)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-text)] transition-colors cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>View Certificate</span>
+                  </button>
+                )}
+
+                {cert.fileUrl && (
+                  <a
+                    href={cert.fileUrl}
+                    download
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Save</span>
+                  </a>
+                )}
+
                 {cert.credentialUrl && (
                   <a
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium text-[var(--accent)] hover:underline ml-auto"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-heading)] hover:bg-[var(--bg-muted)] transition-colors"
                   >
-                    Verify <ExternalLink size={11} />
+                    <span>Verify</span>
+                    <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
               </div>
-            </motion.article>
+            </article>
           ))}
-        </div>
-
-        {/* Categorized Additional Credentials & Memberships */}
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-lg font-bold text-[var(--text-heading)]">
-              Other Certifications &amp; Credentials
-            </h3>
-
-            <div className="flex flex-wrap gap-1.5">
-              {["All", ...categoryGroups.map((g) => g.label)].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-medium transition ${
-                    selectedCategory === cat
-                      ? "bg-[var(--btn-primary-bg)] text-white"
-                      : "border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="studio-card rounded-2xl divide-y divide-[var(--border-hairline)] overflow-hidden">
-            {visibleOtherCerts.map((cert) => (
-              <div
-                key={cert.id}
-                className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg-muted)]/40 transition"
-              >
-                <div className="min-w-0 space-y-0.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Award size={14} className="text-[var(--accent)] shrink-0" />
-                    <h4 className="text-sm font-bold text-[var(--text-heading)]">
-                      {cert.title}
-                    </h4>
-                    <span className="text-[11px] font-mono text-[var(--accent)]">
-                      {cert.category}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    {cert.issuer}
-                    {cert.date ? ` · ${cert.date}` : ""}
-                    {cert.credentialId ? ` · ID: ${cert.credentialId}` : ""}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  {cert.fileUrl && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => openFilePreview(cert)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--btn-primary-bg)] text-white text-[11px] font-medium hover:opacity-90 transition"
-                      >
-                        <Eye size={12} /> View Certificate
-                      </button>
-                      <a
-                        href={cert.fileUrl}
-                        download
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border-hairline)] text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition"
-                      >
-                        <Download size={12} /> Download
-                      </a>
-                    </>
-                  )}
-                  {cert.credentialUrl && (
-                    <a
-                      href={cert.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[var(--border-hairline)] text-[11px] font-medium text-[var(--accent)] hover:bg-[var(--bg-muted)] transition"
-                    >
-                      Verify <ExternalLink size={11} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 
       <ImageLightbox
         items={lightboxItems}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
+        activeIndex={lightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        onChangeIndex={setLightboxIdx}
       />
     </section>
   );

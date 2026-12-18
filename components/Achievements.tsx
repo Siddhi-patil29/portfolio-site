@@ -1,175 +1,170 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { Expand, Trophy } from "lucide-react";
+import { Award, Calendar, Maximize2, Medal, Trophy } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import ImageLightbox, { type LightboxItem } from "./ImageLightbox";
+import ImageLightbox, { LightboxItem } from "./ImageLightbox";
 
 export default function Achievements() {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [galleryIdx, setGalleryIdx] = useState<number | null>(null);
 
-  const lightboxItems: LightboxItem[] = portfolio.cricket.photos.map((p) => ({
-    title: p.title,
-    subtitle: p.caption,
-    src: p.src,
-    kind: "image",
-  }));
+  const lightboxItems: LightboxItem[] = portfolio.extracurricular.gallery.map(
+    (item) => ({
+      title: item.title,
+      subtitle: item.date ? `${item.caption} (${item.date})` : item.caption,
+      src: item.src,
+      kind: "image",
+    })
+  );
+
+  const heroPhoto = portfolio.extracurricular.gallery[0];
+  const supportingPhotos = portfolio.extracurricular.gallery.slice(1);
 
   return (
-    <section
-      id="achievements"
-      className="py-20 sm:py-24 px-4 sm:px-6 border-t border-[var(--border-hairline)]"
-    >
-      <div className="max-w-7xl mx-auto space-y-12">
-        <motion.div
-          className="max-w-2xl"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400 mb-2">
-            04 · Sports &amp; Competitive Discipline
+    <section className="relative z-10 py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-16">
+        {/* Header */}
+        <div className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
+            <Trophy className="w-3.5 h-3.5" />
+            <span>Extra-Curricular &amp; Athletics</span>
+          </div>
+          <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-[var(--text-heading)] tracking-tight">
+            Cricket Leadership, State Honours &amp; Athletics
+          </h1>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            Competitive state-level cricket and athletics shaped the calm under
+            pressure, accountability, and team discipline that carry directly
+            into engineering leadership.
           </p>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-            {portfolio.cricket.heading}
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2">
-            Consistency, composure under pressure, and teamwork built through state-level cricket and competitive athletics.
-          </p>
-        </motion.div>
+        </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Featured State-Level Cricket Trophy & Team Photograph */}
-          <motion.div
-            className="lg:col-span-5 studio-card rounded-3xl overflow-hidden flex flex-col justify-between"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="bg-gradient-to-br from-[#0f2744] to-[#0b3a2e] text-white">
-              <div className="px-6 pt-5 pb-3 flex items-center justify-between text-xs uppercase tracking-wider text-emerald-200">
-                <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Trophy size={14} /> State Runner-Up Trophy
-                </span>
-                <span>2024–25 Season</span>
-              </div>
-
-              {portfolio.cricket.photos[0] && (
+        {/* Hero Feature Split */}
+        {heroPhoto && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6">
+              <div className="studio-card rounded-2xl overflow-hidden group">
                 <button
                   type="button"
-                  onClick={() => setLightboxIndex(0)}
-                  className="relative w-full aspect-[4/3] overflow-hidden group block text-left"
+                  onClick={() => setGalleryIdx(0)}
+                  aria-label={`Inspect ${heroPhoto.title}`}
+                  className="relative w-full aspect-[4/3] bg-[var(--bg-muted)] overflow-hidden block cursor-zoom-in"
                 >
-                  <Image
-                    src={portfolio.cricket.photos[0].src}
-                    alt={portfolio.cricket.photos[0].title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover group-hover:scale-[1.03] transition duration-500"
+                  <img
+                    src={heroPhoto.src}
+                    alt={heroPhoto.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-white/95 line-clamp-1">
-                      {portfolio.cricket.photos[0].title}
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 text-[#0f172a] text-[11px] font-semibold shrink-0">
-                      <Expand size={11} /> View Photo
-                    </span>
-                  </div>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs backdrop-blur-xs">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>View Photo</span>
+                  </span>
                 </button>
-              )}
-
-              <div className="px-6 py-4 flex items-center justify-between text-xs text-emerald-100">
-                <span>U-19 Girls State Cricket</span>
-                <span className="font-semibold">State 2nd Place · Runner-Up</span>
+                <div className="p-4 border-t border-[var(--border-hairline)]">
+                  <p className="text-sm font-semibold text-[var(--text-heading)]">
+                    {heroPhoto.title}
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                    {heroPhoto.caption}
+                  </p>
+                </div>
               </div>
             </div>
-          </motion.div>
 
-          {/* Right: Achievement Cards & Verified Cricket/Award Photos */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="grid sm:grid-cols-2 gap-4">
-              {portfolio.cricket.highlights.map((item, idx) => (
-                <motion.div
+            {/* Achievement Highlights */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {portfolio.extracurricular.highlights.map((item) => (
+                <article
                   key={item.title}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ delay: idx * 0.04 }}
-                  className="studio-card rounded-2xl p-5 space-y-2"
+                  className="studio-card studio-card-hover rounded-2xl p-5 flex flex-col justify-between gap-3"
                 >
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 border border-emerald-600/25">
-                    {item.badge}
-                  </span>
-                  <h3 className="text-base font-bold text-[var(--text-primary)]">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {item.detail}
-                  </p>
-                </motion.div>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-soft)] text-[var(--accent)]">
+                        <Medal className="w-3 h-3" />
+                        <span>{item.badge}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)]">
+                        <Calendar className="w-3 h-3" />
+                        {item.period}
+                      </span>
+                    </div>
+                    <h2 className="font-editorial text-lg font-bold text-[var(--text-heading)]">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                </article>
               ))}
             </div>
+          </div>
+        )}
 
-            {portfolio.cricket.photos.length > 1 && (
-              <div className="grid sm:grid-cols-2 gap-4">
-                {portfolio.cricket.photos.slice(1).map((photo, offsetIdx) => {
-                  const idx = offsetIdx + 1;
-                  return (
-                    <motion.div
-                      key={photo.src}
-                      initial={{ opacity: 0, y: 14 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ delay: offsetIdx * 0.06 }}
-                      className="studio-card rounded-2xl overflow-hidden"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setLightboxIndex(idx)}
-                        className="relative h-48 w-full bg-[var(--bg-muted)] block group overflow-hidden"
-                      >
-                        <Image
-                          src={photo.src}
-                          alt={photo.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 360px"
-                          className="object-cover group-hover:scale-[1.03] transition duration-300"
-                        />
-                      </button>
-                      <div className="p-4 flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[var(--text-primary)] truncate">
-                            {photo.title}
-                          </p>
-                          <p className="text-xs text-[var(--text-secondary)] truncate">
-                            {photo.caption}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setLightboxIndex(idx)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--btn-primary-bg)] text-white hover:opacity-90 transition shrink-0"
-                        >
-                          <Expand size={12} /> View Photo
-                        </button>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            )}
+        {/* Complete Sports & Athletics Gallery (4:3) */}
+        <div className="space-y-6">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
+              <Award className="w-3.5 h-3.5" />
+              <span>Original Sports Photography</span>
+            </div>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--text-heading)]">
+              Trophy, Medal, Athletics &amp; Marathon Gallery
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {supportingPhotos.map((photo, offsetIdx) => {
+              const globalIdx = offsetIdx + 1;
+              return (
+                <figure
+                  key={photo.src}
+                  className="studio-card studio-card-hover rounded-2xl overflow-hidden flex flex-col"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setGalleryIdx(globalIdx)}
+                    aria-label={`Open full view of ${photo.title}`}
+                    className="relative w-full aspect-[4/3] bg-[var(--bg-muted)] overflow-hidden block group cursor-zoom-in"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.title}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                    <span className="absolute bottom-2.5 right-2.5 p-2 rounded-full bg-black/65 text-white backdrop-blur-xs">
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+                  <figcaption className="p-4 space-y-1 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-sm font-semibold text-[var(--text-heading)]">
+                        {photo.title}
+                      </h3>
+                      {photo.date && (
+                        <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+                          {photo.date}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                      {photo.caption}
+                    </p>
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         </div>
       </div>
 
       <ImageLightbox
         items={lightboxItems}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
+        activeIndex={galleryIdx}
+        onClose={() => setGalleryIdx(null)}
+        onChangeIndex={setGalleryIdx}
       />
     </section>
   );
