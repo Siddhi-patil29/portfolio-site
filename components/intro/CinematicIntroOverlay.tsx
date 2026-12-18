@@ -184,6 +184,7 @@ export default function CinematicIntroOverlay() {
       elapsedRef.current = elapsed;
 
       textTl.time(elapsed, false);
+      audioController.syncTimeline(elapsed);
 
       if (elapsed >= 8.3 && !audioFadedRef.current) {
         audioFadedRef.current = true;

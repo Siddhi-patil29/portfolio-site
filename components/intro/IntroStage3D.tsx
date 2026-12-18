@@ -638,16 +638,16 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         ))}
       </group>
 
-      {/* Seamless Cutout Volumetric 3D Portrait (Zero Rectangular Box Frame) */}
+      {/* Seamless Cutout Volumetric 3D Illustrated Portrait (Zero Rectangular Box Frame) */}
       <Portrait3DFigure
-        src="/profile-kbtcoe.jpg"
-        height={isMobile ? 2.5 : 3.55}
+        src="/intro-avatar.jpg"
+        height={isMobile ? 2.55 : 3.6}
         position={isMobile ? [0.15, 0.52, 1.05] : [1.75, -0.22, 1.15]}
         opacityRef={portraitOpacityRef}
         scaleRef={portraitScaleRef}
         parallaxStrength={1.15}
         shadowColor="#020617"
-        shadowOpacity={0.34}
+        shadowOpacity={0.36}
       />
     </>
   );
