@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
   ExternalLink,
   FolderKanban,
@@ -58,6 +59,14 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Header */}
         <div className="max-w-3xl space-y-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
+          </Link>
+          <div className="block" />
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
             <FolderKanban className="w-3.5 h-3.5" />
             <span>Engineering &amp; Technical Work</span>

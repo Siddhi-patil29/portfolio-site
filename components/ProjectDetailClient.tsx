@@ -156,14 +156,23 @@ export default function ProjectDetailClient({
           </div>
         )}
 
-        {/* Problem / Contribution / Outcome */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {/* Structured Engineering Breakdown: Problem -> Objective -> Approach -> Contribution -> Outcome */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="studio-card rounded-2xl p-5 space-y-2">
             <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[var(--accent)]">
               Problem Statement
             </h2>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
               {project.problem}
+            </p>
+          </div>
+          <div className="studio-card rounded-2xl p-5 space-y-2">
+            <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[var(--accent)]">
+              Objective &amp; Approach
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              {project.objective || project.subtitle}
+              {project.approach ? ` — ${project.approach}` : ""}
             </p>
           </div>
           <div className="studio-card rounded-2xl p-5 space-y-2">

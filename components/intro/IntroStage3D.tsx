@@ -82,7 +82,6 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
 
   const portraitOpacityRef = useRef(0);
   const portraitScaleRef = useRef(0.76);
-  const speechTimeRef = useRef(-1);
 
   const keyLightRef = useRef<THREE.DirectionalLight | null>(null);
   const rimLightRef = useRef<THREE.PointLight | null>(null);
@@ -256,7 +255,7 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
       2.6
     );
 
-    // Stage 3 (2.8 -> 4.8s): Layered 3D Studio Portrait Cutout rises cleanly in front of drivetrain
+    // Stage 3 (1.8 -> 3.4s): Layered 3D Studio Portrait Cutout rises cleanly in front of drivetrain
     tl.to(
       animState,
       {
@@ -265,10 +264,10 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         duration: 1.6,
         ease: "power3.out",
       },
-      2.85
+      1.8
     );
 
-    // Stage 4 (5.2 -> 8.2s): Gentle hero camera drift beside dimensional portrait & rotating assembly
+    // Stage 4 (4.8 -> 10.2s): Gentle hero camera drift beside dimensional portrait & rotating assembly
     tl.to(
       animState,
       {
@@ -276,13 +275,13 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         camY: 0.08,
         camZ: 6.65,
         rootRotY: -0.14,
-        duration: 3.0,
+        duration: 5.4,
         ease: "sine.inOut",
       },
-      5.2
+      4.8
     );
 
-    // Stage 5 (8.2 -> 10.0s): Continuous pull-back & studio transition into Pure White homepage
+    // Stage 5 (10.2 -> 12.0s): Continuous pull-back & studio transition into Pure White homepage
     tl.to(
       animState,
       {
@@ -298,7 +297,7 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         duration: 1.8,
         ease: "power2.inOut",
       },
-      8.2
+      10.2
     );
 
     timelineRef.current = tl;
@@ -317,14 +316,13 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
   }, [centralGeo, pinionGeo, statorGeo]);
 
   useFrame((state, delta) => {
-    const t = Math.min(10.0, Math.max(0, elapsedRef.current));
+    const t = Math.min(12.0, Math.max(0, elapsedRef.current));
     if (timelineRef.current) {
       timelineRef.current.time(t, false);
     }
 
     portraitOpacityRef.current = animState.portraitOpacity;
     portraitScaleRef.current = animState.portraitScale;
-    speechTimeRef.current = t >= 4.2 && t <= 7.8 ? t - 4.25 : -1;
 
     const spinRate =
       0.18 + animState.lightRamp * 0.14 - animState.whiteDissolve * 0.06;
@@ -640,16 +638,14 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         ))}
       </group>
 
-      {/* Seamless Cutout Volumetric 3D Illustrated Portrait with Lip-Sync & Eye Blink Rig */}
+      {/* Sculpted Dimensional Portrait with Natural Blink (No Artificial Mouth Deformation) */}
       <Portrait3DFigure
         src="/intro-avatar.jpg"
         height={isMobile ? 2.55 : 3.6}
         position={isMobile ? [0.15, 0.52, 1.05] : [1.75, -0.22, 1.15]}
         opacityRef={portraitOpacityRef}
         scaleRef={portraitScaleRef}
-        enableTalkingRig
-        speechEnvelopeUrl="/audio/intro-voiceover.mp3"
-        speechTimeRef={speechTimeRef}
+        enableNaturalBlink
         parallaxStrength={1.15}
         shadowColor="#020617"
         shadowOpacity={0.36}

@@ -2,9 +2,15 @@
 
 export type IntroAudioState = "playing" | "muted" | "blocked" | "unsupported";
 
-const MUTE_STORAGE_KEY = "portfolio-intro-muted";
+export interface IntroMediaControlsState {
+  voiceState: IntroAudioState;
+  musicState: IntroAudioState;
+}
+
+const VOICE_MUTE_KEY = "portfolio-intro-voice-muted";
+const MUSIC_MUTE_KEY = "portfolio-intro-music-muted";
 const VOICEOVER_URL = "/audio/intro-voiceover.mp3";
-const VOICEOVER_TRIGGER_SEC = 4.25;
+const VOICEOVER_TRIGGER_SEC = 0.85;
 
 function buildImpulseResponse(
   ctx: AudioContext,
@@ -39,11 +45,10 @@ function buildNoiseBuffer(ctx: AudioContext, durationSec = 3.2): AudioBuffer {
 }
 
 /**
- * Coordinates the 10-second intro soundscape:
- * - Natural Indian English female voiceover MP3 ("Introducing Siddhi Dattatray Patil.") synced to name reveal
- * - Automatic ambient music ducking so narration remains crisp and intelligible
- * - Soft mechanical startup hum/click, gentle camera whoosh, steel chime, and D-Lydian pad
- * - Mute persistence via localStorage and graceful browser autoplay-block unlocking
+ * Coordinates the 12-second intro soundscape with independent Voice & optional Music controls:
+ * - Natural Indian English female voiceover (/audio/intro-voiceover.mp3)
+ * - Optional subtle ambient instrumental synth & metallic chime (off or muted cleanly if blocked)
+ * - Respects browser autoplay restrictions and provides explicit user unlock triggers
  */
 export class AmbientIntroAudioController {
   private ctx: AudioContext | null = null;
@@ -52,42 +57,40 @@ export class AmbientIntroAudioController {
   private voiceTriggered = false;
   private oscillators: OscillatorNode[] = [];
   private bufferSources: AudioBufferSourceNode[] = [];
-  private state: IntroAudioState = "muted";
-  private onStateChange?: (state: IntroAudioState) => void;
+  private voiceState: IntroAudioState = "muted";
+  private musicState: IntroAudioState = "muted";
+  private onStateChange?: (state: IntroMediaControlsState) => void;
   private disposed = false;
-  private unlockHandler: (() => void) | null = null;
   private elapsedProvider?: () => number;
 
   constructor(
-    onStateChange?: (state: IntroAudioState) => void,
+    onStateChange?: (state: IntroMediaControlsState) => void,
     elapsedProvider?: () => number
   ) {
     this.onStateChange = onStateChange;
     this.elapsedProvider = elapsedProvider;
   }
 
-  public getState(): IntroAudioState {
-    return this.state;
+  private emitState() {
+    this.onStateChange?.({
+      voiceState: this.voiceState,
+      musicState: this.musicState,
+    });
   }
 
-  private setState(next: IntroAudioState) {
-    this.state = next;
-    this.onStateChange?.(next);
-  }
-
-  private getSavedMutePreference(): boolean {
+  private getPref(key: string): boolean {
     try {
-      return window.localStorage.getItem(MUTE_STORAGE_KEY) === "1";
+      return window.localStorage.getItem(key) === "1";
     } catch {
       return false;
     }
   }
 
-  private saveMutePreference(muted: boolean) {
+  private setPref(key: string, muted: boolean) {
     try {
-      window.localStorage.setItem(MUTE_STORAGE_KEY, muted ? "1" : "0");
+      window.localStorage.setItem(key, muted ? "1" : "0");
     } catch {
-      // ignore storage failure
+      // ignore storage errors
     }
   }
 
@@ -95,14 +98,18 @@ export class AmbientIntroAudioController {
     if (this.voiceAudio || typeof Audio === "undefined") return;
     const audio = new Audio(VOICEOVER_URL);
     audio.preload = "auto";
-    audio.volume = 0.92;
+    audio.volume = 0.94;
     this.voiceAudio = audio;
   }
 
   public async start(): Promise<void> {
     if (this.disposed || typeof window === "undefined") return;
-
     this.ensureVoiceElement();
+
+    const voiceMuted = this.getPref(VOICE_MUTE_KEY);
+    const musicMuted = this.getPref(MUSIC_MUTE_KEY);
+
+    this.voiceState = voiceMuted ? "muted" : "blocked";
 
     const AudioCtx =
       window.AudioContext ||
@@ -110,405 +117,264 @@ export class AmbientIntroAudioController {
         .webkitAudioContext;
 
     if (!AudioCtx) {
-      this.setState("unsupported");
-      return;
-    }
-
-    if (this.getSavedMutePreference()) {
-      this.setState("muted");
-      return;
-    }
-
-    this.initGraph(AudioCtx);
-    if (!this.ctx) return;
-
-    try {
-      await this.ctx.resume();
-    } catch {
-      // Autoplay blocked until user interaction
-    }
-
-    if (this.disposed || !this.ctx) return;
-
-    if (this.ctx.state === "running") {
-      this.fadeInMaster(1.0);
-      this.setState("playing");
+      this.musicState = "unsupported";
+    } else if (musicMuted) {
+      this.musicState = "muted";
     } else {
-      this.setState("blocked");
-      this.attachUnlockListeners();
+      this.initGraph(AudioCtx);
+      if (this.ctx) {
+        try {
+          await this.ctx.resume();
+        } catch {
+          // autoplay blocked until explicit interaction
+        }
+        if (!this.disposed && this.ctx) {
+          if (this.ctx.state === "running") {
+            this.fadeInMaster(0.9);
+            this.musicState = "playing";
+          } else {
+            this.musicState = "blocked";
+          }
+        }
+      }
     }
+
+    // Attempt voice playback only if user wasn't muted; browser policy returns rejection if ungestured
+    if (!voiceMuted && (this.elapsedProvider?.() ?? 0) >= VOICEOVER_TRIGGER_SEC) {
+      this.tryStartVoiceFromOffset(0);
+    }
+
+    this.emitState();
   }
 
   public syncTimeline(elapsed: number) {
-    if (this.disposed || this.state !== "playing") return;
-
-    // Trigger natural Indian English female voiceover synchronized with bold name reveal
-    if (!this.voiceTriggered && elapsed >= VOICEOVER_TRIGGER_SEC) {
+    if (this.disposed) return;
+    if (
+      !this.voiceTriggered &&
+      this.voiceState !== "muted" &&
+      elapsed >= VOICEOVER_TRIGGER_SEC
+    ) {
       this.voiceTriggered = true;
-      this.duckMusicDuringVoice();
-      this.playVoiceoverFromOffset(Math.max(0, elapsed - VOICEOVER_TRIGGER_SEC));
+      this.tryStartVoiceFromOffset(Math.max(0, elapsed - VOICEOVER_TRIGGER_SEC));
     }
   }
 
-  private playVoiceoverFromOffset(offsetSec: number) {
+  private tryStartVoiceFromOffset(offsetSec: number) {
     this.ensureVoiceElement();
     const audio = this.voiceAudio;
-    if (!audio || this.disposed) return;
-
-    // Skip if already past the short ~2.5s spoken line
-    if (offsetSec > 2.3) return;
+    if (!audio || this.disposed || offsetSec > 10.2) return;
 
     try {
       audio.muted = false;
       audio.volume = 0.94;
       if (offsetSec > 0.15 && Number.isFinite(audio.duration)) {
-        audio.currentTime = Math.min(offsetSec, Math.max(0, audio.duration - 0.3));
+        audio.currentTime = Math.min(offsetSec, Math.max(0, audio.duration - 0.5));
       } else {
         audio.currentTime = 0;
       }
       const p = audio.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          // If browser blocks ungestured <audio>, surface Enable Sound pill
+      if (p && typeof p.then === "function") {
+        p.then(() => {
           if (!this.disposed) {
-            this.voiceTriggered = false;
-            this.setState("blocked");
-            this.attachUnlockListeners();
+            this.voiceState = "playing";
+            this.duckMusicSoftly();
+            this.emitState();
+          }
+        }).catch(() => {
+          if (!this.disposed) {
+            this.voiceState = "blocked";
+            this.emitState();
           }
         });
       }
     } catch {
-      // Ignore playback error gracefully
+      this.voiceState = "blocked";
+      this.emitState();
     }
   }
 
-  private duckMusicDuringVoice() {
-    if (!this.ctx || !this.masterGain) return;
-    const now = this.ctx.currentTime;
-    this.masterGain.gain.cancelScheduledValues(now);
-    this.masterGain.gain.setValueAtTime(
-      Math.max(0.0001, this.masterGain.gain.value),
-      now
-    );
-    // Duck ambient instrumental softly underneath crisp voiceover, then lift gently
-    this.masterGain.gain.linearRampToValueAtTime(0.055, now + 0.35);
-    this.masterGain.gain.linearRampToValueAtTime(0.055, now + 2.75);
-    this.masterGain.gain.linearRampToValueAtTime(0.11, now + 3.6);
-  }
-
-  private scheduleMechanicalStartup(ctx: AudioContext, dest: AudioNode, offsetSec: number) {
-    if (offsetSec > 1.8) return;
-    const now = ctx.currentTime;
-
-    const servo = ctx.createOscillator();
-    const servoGain = ctx.createGain();
-    servo.type = "triangle";
-    servo.frequency.setValueAtTime(55, now);
-    servo.frequency.exponentialRampToValueAtTime(98, now + Math.max(0.25, 1.3 - offsetSec));
-
-    servoGain.gain.setValueAtTime(0.0001, now);
-    servoGain.gain.linearRampToValueAtTime(0.1, now + 0.35);
-    servoGain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.5, 1.8 - offsetSec));
-
-    servo.connect(servoGain);
-    servoGain.connect(dest);
-    servo.start(now);
-    servo.stop(now + 2.0);
-    this.oscillators.push(servo);
-
-    const clickAt = now + Math.max(0.05, 0.7 - offsetSec);
-    const latch = ctx.createOscillator();
-    const latchGain = ctx.createGain();
-    latch.type = "sine";
-    latch.frequency.setValueAtTime(420, clickAt);
-    latch.frequency.exponentialRampToValueAtTime(160, clickAt + 0.08);
-
-    latchGain.gain.setValueAtTime(0.0001, clickAt);
-    latchGain.gain.linearRampToValueAtTime(0.075, clickAt + 0.01);
-    latchGain.gain.exponentialRampToValueAtTime(0.0001, clickAt + 0.14);
-
-    latch.connect(latchGain);
-    latchGain.connect(dest);
-    latch.start(clickAt);
-    latch.stop(clickAt + 0.18);
-    this.oscillators.push(latch);
-  }
-
-  private scheduleWhoosh(
-    ctx: AudioContext,
-    dest: AudioNode,
-    noiseBuffer: AudioBuffer,
-    triggerAtElapsed: number,
-    currentElapsed: number,
-    peakFreq: number
-  ) {
-    const delay = triggerAtElapsed - currentElapsed;
-    if (delay < -0.5) return;
-
-    const now = ctx.currentTime + Math.max(0, delay);
-    const src = ctx.createBufferSource();
-    src.buffer = noiseBuffer;
-
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.Q.setValueAtTime(1.4, now);
-    bp.frequency.setValueAtTime(220, now);
-    bp.frequency.exponentialRampToValueAtTime(peakFreq, now + 0.65);
-    bp.frequency.exponentialRampToValueAtTime(280, now + 1.4);
-
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.09, now + 0.55);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
-
-    src.connect(bp);
-    bp.connect(g);
-    g.connect(dest);
-    src.start(now);
-    src.stop(now + 1.55);
-    this.bufferSources.push(src);
-  }
-
-  private scheduleMetallicChime(
-    ctx: AudioContext,
-    dest: AudioNode,
-    triggerAtElapsed: number,
-    currentElapsed: number
-  ) {
-    const delay = triggerAtElapsed - currentElapsed;
-    if (delay < -0.4) return;
-
-    const startAt = ctx.currentTime + Math.max(0, delay);
-    const partials = [
-      { freq: 587.33, gain: 0.065, decay: 2.0 },
-      { freq: 880.0, gain: 0.04, decay: 1.7 },
-      { freq: 1479.98, gain: 0.02, decay: 1.3 },
-    ];
-
-    partials.forEach((p) => {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(p.freq, startAt);
-
-      g.gain.setValueAtTime(0.0001, startAt);
-      g.gain.linearRampToValueAtTime(p.gain, startAt + 0.025);
-      g.gain.exponentialRampToValueAtTime(0.0001, startAt + p.decay);
-
-      osc.connect(g);
-      g.connect(dest);
-      osc.start(startAt);
-      osc.stop(startAt + p.decay + 0.1);
-      this.oscillators.push(osc);
-    });
-  }
-
-  private initGraph(AudioCtx: typeof AudioContext) {
-    if (this.ctx) return;
-
-    const ctx = new AudioCtx();
-    this.ctx = ctx;
-
-    const masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    masterGain.connect(ctx.destination);
-    this.masterGain = masterGain;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(420, ctx.currentTime);
-    filter.frequency.linearRampToValueAtTime(1120, ctx.currentTime + 6.5);
-    filter.frequency.linearRampToValueAtTime(360, ctx.currentTime + 9.8);
-    filter.Q.setValueAtTime(0.7, ctx.currentTime);
-
-    const dryGain = ctx.createGain();
-    dryGain.gain.value = 0.66;
-
-    const wetGain = ctx.createGain();
-    wetGain.gain.value = 0.34;
-
-    const convolver = ctx.createConvolver();
-    convolver.buffer = buildImpulseResponse(ctx, 2.8, 2.3);
-
-    filter.connect(dryGain);
-    dryGain.connect(masterGain);
-
-    filter.connect(convolver);
-    convolver.connect(wetGain);
-    wetGain.connect(masterGain);
-
-    const sfxBus = ctx.createGain();
-    sfxBus.gain.value = 0.85;
-    sfxBus.connect(dryGain);
-    sfxBus.connect(convolver);
+  public async startWithSound(): Promise<void> {
+    if (this.disposed) return;
+    this.setPref(VOICE_MUTE_KEY, false);
+    this.ensureVoiceElement();
 
     const elapsedNow = this.elapsedProvider ? this.elapsedProvider() : 0;
-    const now = ctx.currentTime;
+    this.voiceTriggered = true;
+    this.tryStartVoiceFromOffset(Math.max(0, elapsedNow - VOICEOVER_TRIGGER_SEC));
 
-    this.scheduleMechanicalStartup(ctx, sfxBus, elapsedNow);
-
-    const noiseBuf = buildNoiseBuffer(ctx, 2.2);
-    this.scheduleWhoosh(ctx, sfxBus, noiseBuf, 2.1, elapsedNow, 720);
-    this.scheduleWhoosh(ctx, sfxBus, noiseBuf, 4.1, elapsedNow, 920);
-
-    // Subtle steel chime right before voiceover speaks Siddhi's name
-    this.scheduleMetallicChime(ctx, sfxBus, 4.18, elapsedNow);
-
-    const padVoices: {
-      freq: number;
-      type: OscillatorType;
-      detune: number;
-      gain: number;
-      startOffset: number;
-      fadeOutAt?: number;
-    }[] = [
-      { freq: 73.42, type: "sine", detune: 0, gain: 0.2, startOffset: 0 },
-      { freq: 146.83, type: "triangle", detune: -4, gain: 0.12, startOffset: 0.1 },
-      { freq: 146.83, type: "sine", detune: 5, gain: 0.14, startOffset: 0.1 },
-      { freq: 220.0, type: "sine", detune: -3, gain: 0.11, startOffset: 0.35 },
-      { freq: 329.63, type: "sine", detune: 4, gain: 0.065, startOffset: 1.0, fadeOutAt: 5.2 },
-      { freq: 369.99, type: "sine", detune: -2, gain: 0.06, startOffset: 1.7, fadeOutAt: 5.8 },
-      { freq: 123.47, type: "sine", detune: 2, gain: 0.12, startOffset: 4.1 },
-      { freq: 185.0, type: "sine", detune: -4, gain: 0.09, startOffset: 4.4 },
-      { freq: 277.18, type: "sine", detune: 3, gain: 0.055, startOffset: 4.8 },
-      { freq: 440.0, type: "sine", detune: -3, gain: 0.035, startOffset: 5.3 },
-    ];
-
-    padVoices.forEach((v) => {
-      const osc = ctx.createOscillator();
-      const voiceGain = ctx.createGain();
-      osc.type = v.type;
-      osc.frequency.setValueAtTime(v.freq, now);
-      osc.detune.setValueAtTime(v.detune, now);
-
-      const relStart = Math.max(0, v.startOffset - elapsedNow);
-      const startAt = now + relStart;
-      voiceGain.gain.setValueAtTime(0.0001, now);
-      voiceGain.gain.setValueAtTime(0.0001, startAt);
-      voiceGain.gain.linearRampToValueAtTime(v.gain, startAt + 1.3);
-
-      if (v.fadeOutAt !== undefined) {
-        const relFade = Math.max(relStart + 0.4, v.fadeOutAt - elapsedNow);
-        voiceGain.gain.linearRampToValueAtTime(0.0001, now + relFade + 1.0);
-      }
-
-      osc.connect(voiceGain);
-      voiceGain.connect(filter);
-      osc.start(now);
-      osc.stop(now + 11.2);
-      this.oscillators.push(osc);
-    });
+    if (!this.getPref(MUSIC_MUTE_KEY) && this.musicState !== "playing") {
+      await this.enableMusic();
+    }
   }
 
-  private fadeInMaster(durationSec = 1.0) {
-    if (!this.ctx || !this.masterGain) return;
-    const now = this.ctx.currentTime;
-    this.masterGain.gain.cancelScheduledValues(now);
-    this.masterGain.gain.setValueAtTime(
-      Math.max(0.0001, this.masterGain.gain.value),
-      now
-    );
-    this.masterGain.gain.linearRampToValueAtTime(0.125, now + durationSec);
-  }
+  public async toggleVoice(): Promise<void> {
+    if (this.disposed) return;
 
-  private attachUnlockListeners() {
-    if (this.unlockHandler) return;
-
-    const unlock = async () => {
-      if (this.disposed || this.state !== "blocked" || !this.ctx) {
-        this.detachUnlockListeners();
-        return;
-      }
-      try {
-        await this.ctx.resume();
-        if (!this.disposed && this.ctx.state === "running") {
-          this.fadeInMaster(0.8);
-          this.setState("playing");
-          this.detachUnlockListeners();
-
-          const elapsedNow = this.elapsedProvider ? this.elapsedProvider() : 0;
-          if (elapsedNow >= VOICEOVER_TRIGGER_SEC && !this.voiceTriggered) {
-            this.voiceTriggered = true;
-            this.duckMusicDuringVoice();
-            this.playVoiceoverFromOffset(elapsedNow - VOICEOVER_TRIGGER_SEC);
-          }
-        }
-      } catch {
-        // remain blocked if still rejected
-      }
-    };
-
-    this.unlockHandler = unlock;
-    window.addEventListener("pointerdown", unlock, { passive: true });
-    window.addEventListener("keydown", unlock, { passive: true });
-    window.addEventListener("touchstart", unlock, { passive: true });
-  }
-
-  private detachUnlockListeners() {
-    if (!this.unlockHandler || typeof window === "undefined") return;
-    window.removeEventListener("pointerdown", this.unlockHandler);
-    window.removeEventListener("keydown", this.unlockHandler);
-    window.removeEventListener("touchstart", this.unlockHandler);
-    this.unlockHandler = null;
-  }
-
-  public async toggleMute(): Promise<void> {
-    if (this.disposed || this.state === "unsupported") return;
-
-    if (this.state === "playing") {
-      this.saveMutePreference(true);
-      this.detachUnlockListeners();
+    if (this.voiceState === "playing") {
+      this.setPref(VOICE_MUTE_KEY, true);
       if (this.voiceAudio) {
+        this.voiceAudio.pause();
         this.voiceAudio.muted = true;
       }
-      if (this.ctx && this.masterGain) {
-        const now = this.ctx.currentTime;
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
-        this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.3);
-      }
-      this.setState("muted");
+      this.voiceState = "muted";
+      this.emitState();
       return;
     }
 
-    this.saveMutePreference(false);
-    this.detachUnlockListeners();
-    this.ensureVoiceElement();
-    if (this.voiceAudio) {
-      this.voiceAudio.muted = false;
-    }
+    this.setPref(VOICE_MUTE_KEY, false);
+    const elapsedNow = this.elapsedProvider ? this.elapsedProvider() : 0;
+    this.voiceTriggered = true;
+    this.tryStartVoiceFromOffset(Math.max(0, elapsedNow - VOICEOVER_TRIGGER_SEC));
+  }
 
+  private async enableMusic(): Promise<void> {
     const AudioCtx =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext?: typeof AudioContext })
         .webkitAudioContext;
     if (!AudioCtx) {
-      this.setState("unsupported");
+      this.musicState = "unsupported";
+      this.emitState();
       return;
     }
-
     if (!this.ctx) {
       this.initGraph(AudioCtx);
     }
-
     if (this.ctx) {
       try {
         await this.ctx.resume();
         if (!this.disposed && this.ctx.state === "running") {
-          this.fadeInMaster(0.75);
-          this.setState("playing");
-
-          const elapsedNow = this.elapsedProvider ? this.elapsedProvider() : 0;
-          if (elapsedNow >= VOICEOVER_TRIGGER_SEC && !this.voiceTriggered) {
-            this.voiceTriggered = true;
-            this.duckMusicDuringVoice();
-            this.playVoiceoverFromOffset(elapsedNow - VOICEOVER_TRIGGER_SEC);
-          }
+          this.fadeInMaster(0.7);
+          this.musicState = "playing";
+          this.emitState();
         }
       } catch {
-        this.setState("blocked");
+        this.musicState = "blocked";
+        this.emitState();
       }
     }
+  }
+
+  public async toggleMusic(): Promise<void> {
+    if (this.disposed || this.musicState === "unsupported") return;
+
+    if (this.musicState === "playing") {
+      this.setPref(MUSIC_MUTE_KEY, true);
+      if (this.ctx && this.masterGain) {
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+        this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+      }
+      this.musicState = "muted";
+      this.emitState();
+      return;
+    }
+
+    this.setPref(MUSIC_MUTE_KEY, false);
+    await this.enableMusic();
+  }
+
+  private duckMusicSoftly() {
+    if (!this.ctx || !this.masterGain || this.musicState !== "playing") return;
+    const now = this.ctx.currentTime;
+    this.masterGain.gain.cancelScheduledValues(now);
+    this.masterGain.gain.setValueAtTime(
+      Math.max(0.0001, this.masterGain.gain.value),
+      now
+    );
+    this.masterGain.gain.linearRampToValueAtTime(0.032, now + 0.4);
+  }
+
+  private initGraph(AudioCtx: typeof AudioContext) {
+    if (this.ctx) return;
+    const ctx = new AudioCtx();
+    this.ctx = ctx;
+
+    const now = ctx.currentTime;
+    const elapsedNow = this.elapsedProvider ? this.elapsedProvider() : 0;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.0001, now);
+    masterGain.connect(ctx.destination);
+    this.masterGain = masterGain;
+
+    const sfxBus = ctx.createGain();
+    sfxBus.gain.setValueAtTime(0.7, now);
+    sfxBus.connect(masterGain);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(340, now);
+    filter.frequency.linearRampToValueAtTime(1020, now + 5.0);
+    filter.frequency.linearRampToValueAtTime(520, now + 11.2);
+    filter.Q.setValueAtTime(0.55, now);
+
+    const convolver = ctx.createConvolver();
+    convolver.buffer = buildImpulseResponse(ctx, 2.8, 2.5);
+    const wetGain = ctx.createGain();
+    wetGain.gain.setValueAtTime(0.45, now);
+    const dryGain = ctx.createGain();
+    dryGain.gain.setValueAtTime(0.55, now);
+
+    filter.connect(dryGain);
+    dryGain.connect(masterGain);
+    filter.connect(convolver);
+    convolver.connect(wetGain);
+    wetGain.connect(masterGain);
+
+    if (elapsedNow <= 2.2) {
+      const noiseBuf = buildNoiseBuffer(ctx, 2.0);
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(220, now);
+      bp.frequency.exponentialRampToValueAtTime(700, now + 1.1);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.04, now + 0.5);
+      g.gain.linearRampToValueAtTime(0.0001, now + 1.5);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(sfxBus);
+      src.start(now);
+      src.stop(now + 1.6);
+      this.bufferSources.push(src);
+    }
+
+    const padVoices = [
+      { freq: 73.42, type: "sine" as OscillatorType, gain: 0.14 },
+      { freq: 146.83, type: "sine" as OscillatorType, gain: 0.1 },
+      { freq: 220.0, type: "sine" as OscillatorType, gain: 0.08 },
+      { freq: 293.66, type: "sine" as OscillatorType, gain: 0.05 },
+    ];
+
+    padVoices.forEach((v) => {
+      const osc = ctx.createOscillator();
+      const vg = ctx.createGain();
+      osc.type = v.type;
+      osc.frequency.setValueAtTime(v.freq, now);
+      vg.gain.setValueAtTime(0.0001, now);
+      vg.gain.linearRampToValueAtTime(v.gain, now + 1.6);
+      osc.connect(vg);
+      vg.connect(filter);
+      osc.start(now);
+      osc.stop(now + 13.0);
+      this.oscillators.push(osc);
+    });
+  }
+
+  private fadeInMaster(durationSec = 0.9) {
+    if (!this.ctx || !this.masterGain) return;
+    const now = this.ctx.currentTime;
+    const targetGain = this.voiceState === "playing" ? 0.032 : 0.085;
+    this.masterGain.gain.cancelScheduledValues(now);
+    this.masterGain.gain.setValueAtTime(
+      Math.max(0.0001, this.masterGain.gain.value),
+      now
+    );
+    this.masterGain.gain.linearRampToValueAtTime(targetGain, now + durationSec);
   }
 
   public fadeOut(durationSec = 1.2) {
@@ -525,7 +391,6 @@ export class AmbientIntroAudioController {
   public dispose() {
     if (this.disposed) return;
     this.disposed = true;
-    this.detachUnlockListeners();
 
     if (this.voiceAudio) {
       try {
@@ -542,7 +407,7 @@ export class AmbientIntroAudioController {
         const now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);
         this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
-        this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.18);
+        this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.15);
       } catch {
         // ignore
       }
@@ -562,7 +427,7 @@ export class AmbientIntroAudioController {
           o.stop();
           o.disconnect();
         } catch {
-          // already stopped
+          // ignore
         }
       });
       bufs.forEach((b) => {
@@ -570,12 +435,12 @@ export class AmbientIntroAudioController {
           b.stop();
           b.disconnect();
         } catch {
-          // already stopped
+          // ignore
         }
       });
       if (ctxToClose && ctxToClose.state !== "closed") {
         ctxToClose.close().catch(() => {});
       }
-    }, 220);
+    }, 200);
   }
 }

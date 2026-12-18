@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import About from "@/components/About";
+import OverviewSection from "@/components/about/OverviewSection";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About — Overview",
   description:
-    "Academic profile, B.Tech Mechanical Engineering background (9.05 CGPA at KBTCOE), technical skills, soft skills, and internships of Siddhi Dattatray Patil.",
+    "Mechanical engineering overview, formal portrait, and academic profile (9.05 CGPA) of Siddhi Dattatray Patil at KBTCOE, Nashik.",
 };
 
-export default function AboutPage() {
-  return <About />;
+export default function AboutOverviewPage() {
+  return <OverviewSection />;
 }

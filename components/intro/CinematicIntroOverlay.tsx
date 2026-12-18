@@ -1,17 +1,17 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Music, Volume2, VolumeX } from "lucide-react";
 import gsap from "gsap";
 import { portfolio } from "@/data/portfolio";
 import IntroStage3D from "./IntroStage3D";
 import {
   AmbientIntroAudioController,
-  type IntroAudioState,
+  type IntroMediaControlsState,
 } from "./AmbientIntroAudio";
 
 const INTRO_SESSION_KEY = "portfolio-intro-played";
-const TOTAL_DURATION_SEC = 10.0;
+const TOTAL_DURATION_SEC = 12.0;
 
 function subscribeNothing() {
   return () => {};
@@ -53,7 +53,10 @@ export default function CinematicIntroOverlay() {
   const [dismissed, setDismissed] = useState(false);
   const [replayNonce, setReplayNonce] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const [audioState, setAudioState] = useState<IntroAudioState>("muted");
+  const [mediaState, setMediaState] = useState<IntroMediaControlsState>({
+    voiceState: "muted",
+    musicState: "muted",
+  });
 
   const elapsedRef = useRef(0);
   const audioRef = useRef<AmbientIntroAudioController | null>(null);
@@ -94,10 +97,6 @@ export default function CinematicIntroOverlay() {
     setDismissed(true);
   }, []);
 
-  const handleToggleAudio = useCallback(() => {
-    audioRef.current?.toggleMute();
-  }, []);
-
   useEffect(() => {
     if (!mounted) return;
     if (!initialEligibility) {
@@ -116,15 +115,13 @@ export default function CinematicIntroOverlay() {
     };
     window.addEventListener("keydown", onKeyDown);
 
-    // Initialize layered intro sound (mechanical startup, whoosh, chime, ambient pad)
     const audioController = new AmbientIntroAudioController(
-      (next) => setAudioState(next),
+      (next) => setMediaState(next),
       () => elapsedRef.current
     );
     audioRef.current = audioController;
     audioController.start();
 
-    // Coordinated GSAP typography reveal alongside the 3D KBTCOE portrait & gears
     const textTl = gsap.timeline({ paused: true });
     if (
       identityGroupRef.current &&
@@ -148,7 +145,7 @@ export default function CinematicIntroOverlay() {
         .to(
           identityGroupRef.current,
           { opacity: 1, duration: 0.35, ease: "power2.out" },
-          4.15
+          2.1
         )
         .to(
           nameRef.current,
@@ -160,22 +157,22 @@ export default function CinematicIntroOverlay() {
             duration: 1.25,
             ease: "power3.out",
           },
-          4.2
+          2.2
         )
         .to(
           dividerRef.current,
           { opacity: 1, scaleX: 1, duration: 0.75, ease: "power2.out" },
-          4.95
+          2.9
         )
         .to(
           titleRef.current,
           { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          5.2
+          3.15
         )
         .to(
           roleRef.current,
           { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          5.55
+          3.5
         )
         .to(
           identityGroupRef.current,
@@ -186,7 +183,7 @@ export default function CinematicIntroOverlay() {
             duration: 1.0,
             ease: "power2.inOut",
           },
-          8.1
+          10.1
         );
     }
 
@@ -200,13 +197,13 @@ export default function CinematicIntroOverlay() {
       textTl.time(elapsed, false);
       audioController.syncTimeline(elapsed);
 
-      if (elapsed >= 8.3 && !audioFadedRef.current) {
+      if (elapsed >= 10.3 && !audioFadedRef.current) {
         audioFadedRef.current = true;
         audioController.fadeOut(1.55);
       }
 
       if (whiteCurtainRef.current) {
-        const fade = elapsed >= 8.6 ? Math.min(1, (elapsed - 8.6) / 1.35) : 0;
+        const fade = elapsed >= 10.5 ? Math.min(1, (elapsed - 10.5) / 1.4) : 0;
         whiteCurtainRef.current.style.opacity = String(fade);
       }
 
@@ -243,6 +240,9 @@ export default function CinematicIntroOverlay() {
     return null;
   }
 
+  const audioBlocked =
+    mediaState.voiceState === "blocked" || mediaState.musicState === "blocked";
+
   return (
     <div
       role="dialog"
@@ -250,7 +250,7 @@ export default function CinematicIntroOverlay() {
       aria-label="Portfolio cinematic 3D introduction"
       className="fixed inset-0 z-50 bg-[#10151e] text-white overflow-hidden select-none"
     >
-      {/* Continuous 3D Mechanical Assembly + Seamless KBTCOE Portrait Scene */}
+      {/* Continuous 3D Mechanical Assembly + Dimensional Portrait */}
       <div className="absolute inset-0">
         <IntroStage3D
           elapsedRef={elapsedRef}
@@ -259,7 +259,7 @@ export default function CinematicIntroOverlay() {
         />
       </div>
 
-      {/* Subtle directional readability scrim (no solid boxes) */}
+      {/* Subtle directional readability scrim */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0f17]/82 via-[#0b0f17]/38 to-transparent md:w-3/4"
@@ -269,7 +269,7 @@ export default function CinematicIntroOverlay() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0b0f17]/80 via-[#0b0f17]/25 to-transparent"
       />
 
-      {/* Single Bold Identity Lockup (Left Editorial Stack on Desktop, Lower-Center on Mobile) */}
+      {/* Single Identity Lockup */}
       <div className="relative z-10 h-full w-full pointer-events-none flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-20 sm:py-10">
         <div className="flex-1 flex items-end md:items-center">
           <div
@@ -308,51 +308,79 @@ export default function CinematicIntroOverlay() {
           </div>
         </div>
 
-        {/* Discreet Sound Toggle & Skip Intro */}
-        <div className="flex items-center justify-between gap-4 pointer-events-auto">
-          {audioState !== "unsupported" ? (
+        {/* Bottom Controls: Separate Voice, Optional Music, Start with Sound if blocked, & Skip Intro */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
+          <div className="flex flex-wrap items-center gap-2">
+            {audioBlocked && (
+              <button
+                type="button"
+                onClick={() => audioRef.current?.startWithSound()}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-500/90 hover:bg-sky-400 text-slate-950 text-[11px] font-semibold uppercase tracking-wider shadow-lg transition cursor-pointer"
+              >
+                <Volume2 size={13} />
+                <span>Start with Sound</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={handleToggleAudio}
-              aria-pressed={audioState === "playing"}
-              aria-label={
-                audioState === "playing"
-                  ? "Mute ambient audio"
-                  : "Enable ambient audio"
-              }
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-200 backdrop-blur-md transition"
+              onClick={() => audioRef.current?.toggleVoice()}
+              aria-pressed={mediaState.voiceState === "playing"}
+              aria-label="Toggle voice introduction"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-100 backdrop-blur-md transition cursor-pointer"
             >
-              {audioState === "playing" ? (
+              {mediaState.voiceState === "playing" ? (
                 <>
                   <Volume2 size={13} className="text-sky-300" />
-                  <span>Sound On</span>
+                  <span>Voice On</span>
                 </>
               ) : (
                 <>
                   <VolumeX size={13} className="text-slate-300" />
-                  <span>{audioState === "blocked" ? "Enable Sound" : "Sound Off"}</span>
+                  <span>Voice Off</span>
                 </>
               )}
             </button>
-          ) : (
-            <span />
-          )}
+
+            {mediaState.musicState !== "unsupported" && (
+              <button
+                type="button"
+                onClick={() => audioRef.current?.toggleMusic()}
+                aria-pressed={mediaState.musicState === "playing"}
+                aria-label="Toggle subtle background music"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-100 backdrop-blur-md transition cursor-pointer"
+              >
+                <Music
+                  size={13}
+                  className={
+                    mediaState.musicState === "playing"
+                      ? "text-sky-300"
+                      : "text-slate-400"
+                  }
+                />
+                <span>
+                  {mediaState.musicState === "playing" ? "Music On" : "Music Off"}
+                </span>
+              </button>
+            )}
+          </div>
 
           <button
             type="button"
             onClick={completeIntro}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-100 backdrop-blur-md transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.1] hover:bg-white/[0.2] border border-white/20 text-[11px] font-mono uppercase tracking-wider text-slate-100 backdrop-blur-md transition cursor-pointer"
           >
-            Skip Intro <ArrowRight size={13} />
+            <span>Skip Intro</span>
+            <ArrowRight size={13} />
           </button>
         </div>
       </div>
 
-      {/* Continuous Seamless Dissolve Veil Into Pure White Homepage */}
+      {/* Seamless Dissolve Curtain to Pure White Portfolio */}
       <div
         ref={whiteCurtainRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 bg-white opacity-0"
+        className="pointer-events-none absolute inset-0 bg-white opacity-0 z-20"
       />
     </div>
   );

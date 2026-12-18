@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Award, Calendar, Maximize2, Medal, Trophy } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Award, Calendar, Maximize2, Medal, Trophy } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import ImageLightbox, { LightboxItem } from "./ImageLightbox";
 
@@ -25,6 +26,14 @@ export default function Achievements() {
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Header */}
         <div className="max-w-3xl space-y-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
+          </Link>
+          <div className="block" />
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
             <Trophy className="w-3.5 h-3.5" />
             <span>Extra-Curricular &amp; Athletics</span>

@@ -3,9 +3,21 @@ export interface CategorizedSkillGroup {
   category: string;
   items: {
     name: string;
-    status: "Academic Foundation" | "Applied Coursework" | "Project-Verified" | "Practical Exposure";
+    status: "Working Knowledge" | "Familiar" | "Learning";
     detail: string;
   }[];
+}
+
+export interface InterestItem {
+  title: string;
+  tag: string;
+  summary: string;
+  focusAreas: string[];
+}
+
+export interface SoftSkillItem {
+  name: string;
+  context: string;
 }
 
 export interface PortfolioProject {
@@ -20,6 +32,8 @@ export interface PortfolioProject {
   imageAlt?: string;
   gallery?: { src: string; caption: string; kind: "photo" | "screenshot" }[];
   problem: string;
+  objective?: string;
+  approach?: string;
   contribution: string;
   outcome: string;
   overview: string;
@@ -149,32 +163,32 @@ export const portfolio = {
   skillGroups: [
     {
       id: "mechanical",
-      category: "Mechanical",
+      category: "Mechanical Engineering",
       items: [
         {
-          name: "Mechanical Engineering",
-          status: "Academic Foundation",
-          detail: "Core B.Tech mechanical systems, statics, kinematics, and energy systems coursework.",
-        },
-        {
           name: "Engineering Mechanics",
-          status: "Academic Foundation",
+          status: "Working Knowledge",
           detail: "Force equilibrium, truss analysis, friction, centroids, and rigid-body dynamics.",
         },
         {
           name: "Thermodynamics",
-          status: "Academic Foundation",
+          status: "Working Knowledge",
           detail: "First and second laws, steam cycles, heat transfer basics, and refrigeration cycles.",
         },
         {
           name: "Manufacturing Fundamentals",
-          status: "Applied Coursework",
+          status: "Familiar",
           detail: "Machining tolerances, forming workflows, and shop-floor fabrication awareness.",
         },
         {
+          name: "Mechanical Design",
+          status: "Working Knowledge",
+          detail: "Orthographic assemblies, tolerance awareness, and structural part layout.",
+        },
+        {
           name: "Automotive Engineering",
-          status: "Practical Exposure",
-          detail: "Vehicle subsystem familiarity via SAE TIFAN, AGROWARRIORS, and EV swapping design.",
+          status: "Familiar",
+          detail: "Vehicle subsystem study through SAE TIFAN, AGROWARRIORS, and EV swapping design.",
         },
       ],
     },
@@ -183,19 +197,19 @@ export const portfolio = {
       category: "CAD and Engineering Tools",
       items: [
         {
-          name: "AutoCAD 2D/3D",
-          status: "Applied Coursework",
+          name: "AutoCAD 2D and 3D",
+          status: "Working Knowledge",
           detail: "2D orthographic projection, technical dimensioning, and 3D bracket geometry (SourceCAD).",
         },
         {
           name: "CAD/CAM",
-          status: "Academic Foundation",
-          detail: "Part representation, tolerance awareness, and manufacturable geometry workflows.",
+          status: "Learning",
+          detail: "Part representation, surface workflows, and manufacturable geometry.",
         },
         {
           name: "MATLAB",
-          status: "Applied Coursework",
-          detail: "Matrix computation, engineering plotting, and numerical analysis (MathWorks Onramp).",
+          status: "Familiar",
+          detail: "Matrix computation, engineering plotting, and numerical modeling (MathWorks Onramp).",
         },
       ],
     },
@@ -205,38 +219,33 @@ export const portfolio = {
       items: [
         {
           name: "C / C++",
-          status: "Project-Verified",
-          detail: "Cognifyz C/C++ internship, DSA with C++ bootcamp, and Arduino microcontroller control loops.",
+          status: "Working Knowledge",
+          detail: "Cognifyz C/C++ internship, DSA with C++ bootcamp, and embedded control logic.",
         },
         {
           name: "Python",
-          status: "Project-Verified",
-          detail: "IIT Bombay Spoken Tutorial (90.00%), One Roadmap certification, and vision automation.",
+          status: "Working Knowledge",
+          detail: "IIT Bombay Spoken Tutorial (90.00%), One Roadmap certification, and vision utilities.",
         },
         {
-          name: "OpenCV",
-          status: "Project-Verified",
-          detail: "Real-time webcam frame capture and threshold processing for gesture control.",
+          name: "Arduino & Embedded Systems",
+          status: "Working Knowledge",
+          detail: "Moisture-sensor actuation thresholds and hardware prototype testing.",
         },
         {
-          name: "MediaPipe",
-          status: "Project-Verified",
-          detail: "Hand-landmark & eye-aspect tracking mapped to OS cursor and brightness actions.",
+          name: "OpenCV & MediaPipe",
+          status: "Familiar",
+          detail: "Real-time webcam landmark detection mapped to OS cursor and brightness control.",
         },
         {
-          name: "Generative AI",
-          status: "Project-Verified",
-          detail: "Gemini API workflows, AutoGen agent concepts, NotebookLM, and GenAI Literacy.",
-        },
-        {
-          name: "Prompt Engineering",
-          status: "Project-Verified",
-          detail: "Multi-stage prompt architectures built during Future Interns projects.",
+          name: "Generative AI & Prompt Engineering",
+          status: "Working Knowledge",
+          detail: "Gemini API workflows, AutoGen concepts, NotebookLM, and structured prompt playbooks.",
         },
         {
           name: "Next.js and TypeScript",
-          status: "Project-Verified",
-          detail: "Full-stack TypeScript web apps with Supabase and Vercel deployment (EngineerReady AI).",
+          status: "Working Knowledge",
+          detail: "Full-stack React/Next.js web applications deployed with Supabase on Vercel.",
         },
       ],
     },
@@ -245,28 +254,28 @@ export const portfolio = {
       category: "HVAC&R and Sustainability",
       items: [
         {
-          name: "HVAC&R fundamentals",
-          status: "Applied Coursework",
-          detail: "Thermal comfort, psychrometrics awareness, and ISHRAE technical sessions.",
+          name: "HVAC&R Fundamentals",
+          status: "Working Knowledge",
+          detail: "Thermal comfort, psychrometrics awareness, and ISHRAE technical leadership.",
         },
         {
           name: "Refrigeration",
-          status: "Practical Exposure",
-          detail: "Low-GWP ozone-safe refrigeration systems researched for Daikin Poster Competition.",
+          status: "Familiar",
+          detail: "Low-GWP ozone-safe refrigeration pathways studied for Daikin Poster Competition.",
         },
         {
           name: "Renewable Energy",
-          status: "Applied Coursework",
+          status: "Familiar",
           detail: "Clean power integration and industrial wind/thermal plant exposure (Jamgaon & Eklahare).",
         },
         {
           name: "Solar PV",
-          status: "Project-Verified",
+          status: "Working Knowledge",
           detail: "HeatSpring Solar PV Design coursework & rooftop solar inspection for SIH 2026.",
         },
         {
           name: "EV Technology",
-          status: "Project-Verified",
+          status: "Working Knowledge",
           detail: "Modular 2W/3W battery swapping bay concept and BMS safety architecture.",
         },
       ],
@@ -275,14 +284,94 @@ export const portfolio = {
 
   softSkills: [
     "Leadership",
-    "Team Coordination",
     "Communication",
     "Public Speaking",
+    "Team Coordination",
     "Problem Solving",
     "Collaboration",
     "Event Management",
     "Time Management",
   ],
+
+  softSkillDetails: [
+    {
+      name: "Leadership",
+      context: "President-Elect (ISHRAE KBTCOE), Team Sustainable Leader (SIH 2026), and DSO Cricket Captain.",
+    },
+    {
+      name: "Communication",
+      context: "Translating technical engineering concepts clearly across multidisciplinary teams and juries.",
+    },
+    {
+      name: "Public Speaking",
+      context: "Anchored ISHRAE Student Chapter installations, 'AI in HVAC&R' seminars, and MESA sessions.",
+    },
+    {
+      name: "Team Coordination",
+      context: "Secretary at MESA and Operations & Logistics Lead at Team Forge.",
+    },
+    {
+      name: "Problem Solving",
+      context: "Applying structured mechanical & algorithmic debugging across SIH blueprints and hardware builds.",
+    },
+    {
+      name: "Collaboration",
+      context: "Cross-branch execution across mechanical, computer, and electrical student members.",
+    },
+    {
+      name: "Event Management",
+      context: "Coordinating guest lectures, lamp-lighting protocols, and student chapter technical sessions.",
+    },
+    {
+      name: "Time Management",
+      context: "Balancing 9.05 CGPA coursework alongside chapter governance, internships, and state-level sports.",
+    },
+  ] as SoftSkillItem[],
+
+  interests: [
+    {
+      title: "Automotive R&D",
+      tag: "Mobility & Subsystems",
+      summary:
+        "Exploring drivetrain architecture, vehicle dynamics fundamentals, and clean 2W/3W electrified platforms.",
+      focusAreas: ["SAE TIFAN", "Team AGROWARRIORS", "EV Battery Swapping"],
+    },
+    {
+      title: "Mechanical Design",
+      tag: "Core Engineering",
+      summary:
+        "Structural part layout, orthographic assemblies, manufacturing tolerances, and mechanism reliability.",
+      focusAreas: ["Engineering Mechanics", "Part Assemblies", "Tolerance Awareness"],
+    },
+    {
+      title: "CAD / CAM",
+      tag: "Digital Prototyping",
+      summary:
+        "Transforming engineering sketches into accurate 2D/3D CAD geometry and manufacturable workflows.",
+      focusAreas: ["AutoCAD 2D/3D", "Technical Dimensioning", "MATLAB"],
+    },
+    {
+      title: "HVAC&R",
+      tag: "Thermal Systems",
+      summary:
+        "Heat transfer, refrigeration cycles, low-GWP refrigerants, and AI-assisted climate control awareness.",
+      focusAreas: ["ISHRAE KBTCOE", "Daikin Poster Showcase", "Low-GWP Cooling"],
+    },
+    {
+      title: "EV Technology",
+      tag: "Clean Transport",
+      summary:
+        "Swappable modular battery cassettes, charge-buffering stations, and battery safety monitoring.",
+      focusAreas: ["SIH 2026 Concept", "Modular 3.6 kWh Bays", "Telemetry Dashboard"],
+    },
+    {
+      title: "Renewable Energy",
+      tag: "Sustainable Power",
+      summary:
+        "Solar PV array sizing, wind-turbine field exposure, and practical industrial efficiency studies.",
+      focusAreas: ["Solar PV Design", "Suzlon Wind Farm Visit", "Eklahare Thermal Study"],
+    },
+  ] as InterestItem[],
 
   experience: [
     {

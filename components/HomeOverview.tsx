@@ -1,16 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Award, Compass, FolderKanban, GraduationCap, Mail, Trophy } from "lucide-react";
+import { ArrowRight, Award, Compass, FolderKanban, GraduationCap, Mail, Trophy, Wrench } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 
 const ROUTE_DIRECTORY = [
   {
     href: "/about",
-    title: "About & Experience",
+    title: "About Overview",
     description:
-      "Academic profile (9.05 CGPA at KBTCOE), mechanical & CAD skills, and internships.",
+      "Academic profile (9.05 CGPA at KBTCOE), background, and engineering perspective.",
     icon: GraduationCap,
+  },
+  {
+    href: "/about/skills",
+    title: "Technical Skills",
+    description:
+      "Interactive toolkit spanning Mechanical Design, AutoCAD, MATLAB, Python & HVAC&R.",
+    icon: Wrench,
   },
   {
     href: "/co-curricular",
@@ -21,7 +28,7 @@ const ROUTE_DIRECTORY = [
   },
   {
     href: "/extra-curricular",
-    title: "Sports & Athletics",
+    title: "Extra-curricular & Sports",
     description:
       "U-19 State Cricket Runner-Up (2nd Place), DSO Captain, and marathon representation.",
     icon: Trophy,
@@ -30,7 +37,7 @@ const ROUTE_DIRECTORY = [
     href: "/certifications",
     title: "Certifications",
     description:
-      "26+ verified certificate scans across Mechanical, CAD, Renewable Energy, Python & AI.",
+      "Verified certificate scans across Mechanical, CAD, Renewable Energy, Python & AI.",
     icon: Award,
   },
   {
@@ -147,14 +154,14 @@ export default function HomeOverview() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-[var(--text-muted)] mb-1.5">
-            Portfolio Directory
+            Portfolio Sections
           </p>
           <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-heading)]">
-            Explore Dedicated Sections
+            Explore Dedicated Pages
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {ROUTE_DIRECTORY.map((item) => {
             const Icon = item.icon;
             return (
