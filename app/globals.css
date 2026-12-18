@@ -28,9 +28,14 @@ html[data-theme="pure"] {
   --text-primary: #0b0f17;
   --text-heading: #0f2744;
   --text-secondary: #475569;
+  --text-muted: #64748b;
   --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
   --accent: #0f2744;
+  --accent-soft: rgba(15, 39, 68, 0.08);
   --btn-primary-bg: #0f2744;
+  --btn-primary-hover: #1e3a5f;
+  --btn-primary-text: #ffffff;
 }
 
 /* 2. WARM WHITE */
@@ -42,9 +47,14 @@ html[data-theme="warm"] {
   --text-primary: #141a24;
   --text-heading: #0f2744;
   --text-secondary: #4b5563;
+  --text-muted: #6b7280;
   --border-hairline: rgba(15, 39, 68, 0.13);
+  --border-strong: rgba(15, 39, 68, 0.24);
   --accent: #0f2744;
+  --accent-soft: rgba(15, 39, 68, 0.08);
   --btn-primary-bg: #0f2744;
+  --btn-primary-hover: #1e3a5f;
+  --btn-primary-text: #ffffff;
 }
 
 /* 3. DARK MODE */
@@ -57,9 +67,14 @@ html.dark {
   --text-primary: #f8fafc;
   --text-heading: #ffffff;
   --text-secondary: #94a3b8;
+  --text-muted: #94a3b8;
   --border-hairline: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
   --accent: #7ba6d6;
+  --accent-soft: rgba(123, 166, 214, 0.14);
   --btn-primary-bg: #25588a;
+  --btn-primary-hover: #316ca6;
+  --btn-primary-text: #ffffff;
 }
 
 body {
@@ -86,6 +101,16 @@ html[data-intro-pending="1"] body::before {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -18px rgba(15, 23, 42, 0.08);
+}
+
+.studio-card-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.studio-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.14);
 }
 
 .dark .studio-card {

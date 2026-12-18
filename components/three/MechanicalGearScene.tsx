@@ -127,8 +127,8 @@ function InterlockingGearTrain({ mode, motionEnabled, isMobile }: GearTrainProps
       const mouseX = motionEnabled && !isMobile ? state.pointer.y * 0.09 : 0;
       const mouseY = motionEnabled && !isMobile ? state.pointer.x * 0.11 : 0;
 
-      const targetPosX = isMobile ? 0.65 : 2.55 - scrollProgress * 0.35;
-      const targetPosY = isMobile ? -1.45 : 0.05 - scrollProgress * 0.45;
+      const targetPosX = isMobile ? 0.85 : 3.15 - scrollProgress * 0.25;
+      const targetPosY = isMobile ? -1.95 : -0.05 - scrollProgress * 0.4;
 
       assemblyRef.current.rotation.x = THREE.MathUtils.lerp(
         assemblyRef.current.rotation.x,
@@ -210,8 +210,8 @@ function InterlockingGearTrain({ mode, motionEnabled, isMobile }: GearTrainProps
 
       <group
         ref={assemblyRef}
-        position={[isMobile ? 0.65 : 2.55, isMobile ? -1.45 : 0.05, -1.5]}
-        scale={isMobile ? 0.56 : 0.84}
+        position={[isMobile ? 0.85 : 3.15, isMobile ? -1.95 : -0.05, -1.5]}
+        scale={isMobile ? 0.48 : 0.78}
       >
         {/* 1. Large Central 20-Tooth Brushed Steel Spur Gear */}
         <group ref={centralGearRef}>
@@ -361,15 +361,21 @@ export default function MechanicalGearScene() {
       <div
         aria-hidden="true"
         className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-500 ${
-          isDark ? "opacity-65" : "opacity-52"
+          isDark
+            ? isMobile
+              ? "opacity-50"
+              : "opacity-65"
+            : isMobile
+              ? "opacity-40"
+              : "opacity-52"
         }`}
         style={{
           maskImage: isMobile
-            ? "radial-gradient(ellipse 90% 60% at 62% 78%, black 25%, rgba(0,0,0,0.3) 65%, transparent 98%)"
-            : "radial-gradient(ellipse 72% 84% at 75% 46%, black 34%, rgba(0,0,0,0.32) 72%, transparent 98%)",
+            ? "radial-gradient(ellipse 85% 54% at 65% 84%, black 22%, rgba(0,0,0,0.22) 62%, transparent 94%)"
+            : "radial-gradient(ellipse 56% 80% at 78% 48%, black 34%, rgba(0,0,0,0.22) 66%, transparent 94%)",
           WebkitMaskImage: isMobile
-            ? "radial-gradient(ellipse 90% 60% at 62% 78%, black 25%, rgba(0,0,0,0.3) 65%, transparent 98%)"
-            : "radial-gradient(ellipse 72% 84% at 75% 46%, black 34%, rgba(0,0,0,0.32) 72%, transparent 98%)",
+            ? "radial-gradient(ellipse 85% 54% at 65% 84%, black 22%, rgba(0,0,0,0.22) 62%, transparent 94%)"
+            : "radial-gradient(ellipse 56% 80% at 78% 48%, black 34%, rgba(0,0,0,0.22) 66%, transparent 94%)",
         }}
       >
         <Canvas
