@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
@@ -18,10 +19,37 @@ import {
 import { portfolio } from "@/data/portfolio";
 import ImageLightbox, { LightboxItem } from "./ImageLightbox";
 
+const TalkingHeroWidget = dynamic(() => import("./TalkingHeroWidget"), {
+  ssr: false,
+});
+
 export default function Hero() {
   const [resumeIdx, setResumeIdx] = useState<number | null>(null);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const speechTimeRef = useRef(-1);
+
+  useEffect(() => {
+    let rafId = 0;
+    const syncTime = () => {
+      if (audioRef.current && !audioRef.current.paused) {
+        speechTimeRef.current = audioRef.current.currentTime;
+        rafId = window.requestAnimationFrame(syncTime);
+      } else {
+        speechTimeRef.current = -1;
+      }
+    };
+
+    if (audioPlaying) {
+      rafId = window.requestAnimationFrame(syncTime);
+    } else {
+      speechTimeRef.current = -1;
+    }
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [audioPlaying]);
 
   useEffect(() => {
     return () => {
@@ -30,19 +58,32 @@ export default function Hero() {
     };
   }, []);
 
-  const toggleWelcomeAudio = async () => {
-    if (audioPlaying && audioRef.current) {
+  const stopWelcomeAudio = () => {
+    if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
-      setAudioPlaying(false);
+    }
+    speechTimeRef.current = -1;
+    setAudioPlaying(false);
+  };
+
+  const toggleWelcomeAudio = async () => {
+    if (audioPlaying) {
+      stopWelcomeAudio();
       return;
     }
 
     try {
       if (!audioRef.current) {
         audioRef.current = new Audio("/audio/siddhi-welcome.mp3");
-        audioRef.current.onended = () => setAudioPlaying(false);
-        audioRef.current.onerror = () => setAudioPlaying(false);
+        audioRef.current.onended = () => {
+          speechTimeRef.current = -1;
+          setAudioPlaying(false);
+        };
+        audioRef.current.onerror = () => {
+          speechTimeRef.current = -1;
+          setAudioPlaying(false);
+        };
       }
       audioRef.current.currentTime = 0;
       await audioRef.current.play();
@@ -188,28 +229,28 @@ export default function Hero() {
           </div>
 
           {/* Highlights Strip */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-[var(--border-hairline)] max-w-lg">
-            <div>
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-3 max-w-lg">
+            <div className="rounded-xl p-2.5 sm:p-3 bg-[var(--bg-surface)]/88 border border-[var(--border-hairline)] backdrop-blur-xs">
               <p className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-heading)]">
                 9.05
               </p>
-              <p className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mt-0.5">
+              <p className="text-[10px] sm:text-[11px] font-mono text-[var(--text-secondary)] uppercase tracking-wider mt-0.5">
                 First-Year CGPA
               </p>
             </div>
-            <div>
+            <div className="rounded-xl p-2.5 sm:p-3 bg-[var(--bg-surface)]/88 border border-[var(--border-hairline)] backdrop-blur-xs">
               <p className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-heading)]">
                 2nd
               </p>
-              <p className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mt-0.5">
+              <p className="text-[10px] sm:text-[11px] font-mono text-[var(--text-secondary)] uppercase tracking-wider mt-0.5">
                 U-19 State Cricket
               </p>
             </div>
-            <div>
+            <div className="rounded-xl p-2.5 sm:p-3 bg-[var(--bg-surface)]/88 border border-[var(--border-hairline)] backdrop-blur-xs">
               <p className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-heading)]">
                 2026–27
               </p>
-              <p className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider mt-0.5">
+              <p className="text-[10px] sm:text-[11px] font-mono text-[var(--text-secondary)] uppercase tracking-wider mt-0.5">
                 ISHRAE President-Elect
               </p>
             </div>
@@ -264,6 +305,13 @@ export default function Hero() {
         onClose={() => setResumeIdx(null)}
         onChangeIndex={setResumeIdx}
       />
+
+      {audioPlaying && (
+        <TalkingHeroWidget
+          speechTimeRef={speechTimeRef}
+          onStop={stopWelcomeAudio}
+        />
+      )}
     </section>
   );
 }

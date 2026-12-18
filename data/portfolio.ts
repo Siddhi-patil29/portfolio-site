@@ -498,7 +498,8 @@ export const portfolio = {
       overview:
         "Combines domain familiarity from ISHRAE HVAC&R study with structured SEO keyword clustering for AC servicing, indoor air quality, and refrigeration maintenance.",
       highlights: [
-        "Service-pillar and seasonal maintenance content cluster strategy",
+        "Pillar page + 5 supporting HVAC&R intent articles (S1–S5) mapped for Nashik local SEO",
+        "Covered AC cooling faults, preventive maintenance, Split vs Window comparison, and energy reduction",
         "Published open specification repository on GitHub",
       ],
       technologies: ["Prompt Engineering", "Local SEO", "HVAC&R"],
@@ -510,6 +511,9 @@ export const portfolio = {
       category: "AI VIDEO WORKFLOW · FUTURE INTERNS TASK 02",
       title: "UGC AdCraft AI",
       subtitle: "Automated UGC Campaign Scripting & Synthesia Pipeline",
+      image: "/images/projects/ugc-adcraft-poster.jpg",
+      imageKind: "screenshot",
+      imageAlt: "boAt Airdopes 141 Gen 2 campaign poster deliverable from FUTURE_PE_02",
       problem:
         "Producing consistent short-form product explainers manually slows down iterative marketing tests.",
       contribution:

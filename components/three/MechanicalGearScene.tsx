@@ -128,7 +128,7 @@ function InterlockingGearTrain({ mode, motionEnabled, isMobile }: GearTrainProps
       const mouseY = motionEnabled && !isMobile ? state.pointer.x * 0.11 : 0;
 
       const targetPosX = isMobile ? 0.85 : 3.15 - scrollProgress * 0.25;
-      const targetPosY = isMobile ? -1.95 : -0.05 - scrollProgress * 0.4;
+      const targetPosY = isMobile ? -2.2 : -0.05 - scrollProgress * 0.4;
 
       assemblyRef.current.rotation.x = THREE.MathUtils.lerp(
         assemblyRef.current.rotation.x,
@@ -363,10 +363,10 @@ export default function MechanicalGearScene() {
         className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-500 ${
           isDark
             ? isMobile
-              ? "opacity-50"
+              ? "opacity-42"
               : "opacity-65"
             : isMobile
-              ? "opacity-40"
+              ? "opacity-30"
               : "opacity-52"
         }`}
         style={{

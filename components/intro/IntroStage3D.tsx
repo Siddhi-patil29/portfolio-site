@@ -82,6 +82,7 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
 
   const portraitOpacityRef = useRef(0);
   const portraitScaleRef = useRef(0.76);
+  const speechTimeRef = useRef(-1);
 
   const keyLightRef = useRef<THREE.DirectionalLight | null>(null);
   const rimLightRef = useRef<THREE.PointLight | null>(null);
@@ -323,6 +324,7 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
 
     portraitOpacityRef.current = animState.portraitOpacity;
     portraitScaleRef.current = animState.portraitScale;
+    speechTimeRef.current = t >= 4.2 && t <= 7.8 ? t - 4.25 : -1;
 
     const spinRate =
       0.18 + animState.lightRamp * 0.14 - animState.whiteDissolve * 0.06;
@@ -638,13 +640,16 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         ))}
       </group>
 
-      {/* Seamless Cutout Volumetric 3D Illustrated Portrait (Zero Rectangular Box Frame) */}
+      {/* Seamless Cutout Volumetric 3D Illustrated Portrait with Lip-Sync & Eye Blink Rig */}
       <Portrait3DFigure
         src="/intro-avatar.jpg"
         height={isMobile ? 2.55 : 3.6}
         position={isMobile ? [0.15, 0.52, 1.05] : [1.75, -0.22, 1.15]}
         opacityRef={portraitOpacityRef}
         scaleRef={portraitScaleRef}
+        enableTalkingRig
+        speechEnvelopeUrl="/audio/intro-voiceover.mp3"
+        speechTimeRef={speechTimeRef}
         parallaxStrength={1.15}
         shadowColor="#020617"
         shadowOpacity={0.36}
