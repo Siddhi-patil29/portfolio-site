@@ -102,14 +102,15 @@ export default function CinematicIntroOverlay() {
     };
     window.addEventListener("keydown", onKeyDown);
 
-    // Initialize low-volume soothing ambient audio
-    const audioController = new AmbientIntroAudioController((next) => {
-      setAudioState(next);
-    });
+    // Initialize layered intro sound (mechanical startup, whoosh, chime, ambient pad)
+    const audioController = new AmbientIntroAudioController(
+      (next) => setAudioState(next),
+      () => elapsedRef.current
+    );
     audioRef.current = audioController;
     audioController.start();
 
-    // Coordinated GSAP typography reveal timeline synced to elapsed time
+    // Coordinated GSAP typography reveal alongside the 3D KBTCOE portrait & gears
     const textTl = gsap.timeline({ paused: true });
     if (
       identityGroupRef.current &&
@@ -121,10 +122,9 @@ export default function CinematicIntroOverlay() {
       gsap.set(identityGroupRef.current, { opacity: 0 });
       gsap.set(nameRef.current, {
         opacity: 0,
-        y: 34,
+        y: 36,
         scale: 0.92,
-        rotateX: 22,
-        letterSpacing: "0.14em",
+        rotateX: 20,
       });
       gsap.set(dividerRef.current, { opacity: 0, scaleX: 0 });
       gsap.set(titleRef.current, { opacity: 0, y: 18 });
@@ -133,8 +133,8 @@ export default function CinematicIntroOverlay() {
       textTl
         .to(
           identityGroupRef.current,
-          { opacity: 1, duration: 0.4, ease: "power2.out" },
-          4.4
+          { opacity: 1, duration: 0.35, ease: "power2.out" },
+          4.15
         )
         .to(
           nameRef.current,
@@ -143,34 +143,32 @@ export default function CinematicIntroOverlay() {
             y: 0,
             scale: 1,
             rotateX: 0,
-            letterSpacing: "0.07em",
-            duration: 1.35,
+            duration: 1.25,
             ease: "power3.out",
           },
-          4.5
+          4.2
         )
         .to(
           dividerRef.current,
           { opacity: 1, scaleX: 1, duration: 0.75, ease: "power2.out" },
-          5.05
+          4.95
         )
         .to(
           titleRef.current,
           { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          5.25
+          5.2
         )
         .to(
           roleRef.current,
           { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          5.6
+          5.55
         )
-        // Smoothly exit as the 3D scene brightens into Pure White
         .to(
           identityGroupRef.current,
           {
             opacity: 0,
             y: -14,
-            scale: 1.03,
+            scale: 1.02,
             duration: 1.0,
             ease: "power2.inOut",
           },
@@ -187,13 +185,11 @@ export default function CinematicIntroOverlay() {
 
       textTl.time(elapsed, false);
 
-      // Gentle audio fade-out before transition into homepage
       if (elapsed >= 8.3 && !audioFadedRef.current) {
         audioFadedRef.current = true;
         audioController.fadeOut(1.55);
       }
 
-      // Smooth 8.6s -> 10.0s dissolve into Pure White portfolio homepage
       if (whiteCurtainRef.current) {
         const fade = elapsed >= 8.6 ? Math.min(1, (elapsed - 8.6) / 1.35) : 0;
         whiteCurtainRef.current.style.opacity = String(fade);
@@ -239,7 +235,7 @@ export default function CinematicIntroOverlay() {
       aria-label="Portfolio cinematic 3D introduction"
       className="fixed inset-0 z-50 bg-[#10151e] text-white overflow-hidden select-none"
     >
-      {/* Continuous 3D Mechanical Assembly Scene */}
+      {/* Continuous 3D Mechanical Assembly + Seamless KBTCOE Portrait Scene */}
       <div className="absolute inset-0">
         <IntroStage3D
           elapsedRef={elapsedRef}
@@ -248,47 +244,53 @@ export default function CinematicIntroOverlay() {
         />
       </div>
 
-      {/* Subtle Bottom Vignette so Typography Reads Cleanly Without Any Solid Boxes */}
+      {/* Subtle directional readability scrim (no solid boxes) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0b0f17]/78 via-[#0b0f17]/28 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0f17]/82 via-[#0b0f17]/38 to-transparent md:w-3/4"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0b0f17]/80 via-[#0b0f17]/25 to-transparent"
       />
 
-      {/* Single Coordinated Identity Lockup + Discreet Sound & Skip Controls */}
-      <div className="relative z-10 h-full w-full pointer-events-none flex flex-col justify-end px-6 py-8 sm:px-10 sm:py-10">
-        <div
-          ref={identityGroupRef}
-          style={{ perspective: "1100px" }}
-          className="mb-10 sm:mb-14 text-center space-y-3 opacity-0"
-        >
-          <h2
-            ref={nameRef}
-            className="text-3xl sm:text-5xl md:text-6xl font-bold uppercase bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent"
-            style={{
-              filter: "drop-shadow(0 12px 28px rgba(0, 0, 0, 0.72))",
-            }}
-          >
-            {portfolio.profile.name}
-          </h2>
-
+      {/* Single Bold Identity Lockup (Left Editorial Stack on Desktop, Lower-Center on Mobile) */}
+      <div className="relative z-10 h-full w-full pointer-events-none flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-20 sm:py-10">
+        <div className="flex-1 flex items-end md:items-center">
           <div
-            ref={dividerRef}
-            className="w-28 h-px mx-auto bg-gradient-to-r from-transparent via-sky-300/75 to-transparent origin-center"
-          />
-
-          <p
-            ref={titleRef}
-            className="text-lg sm:text-2xl font-medium tracking-wide text-slate-100"
+            ref={identityGroupRef}
+            style={{ perspective: "1100px" }}
+            className="w-full max-w-2xl pb-8 md:pb-0 text-center md:text-left space-y-3.5 opacity-0"
           >
-            {portfolio.profile.title}
-          </p>
+            <h2
+              ref={nameRef}
+              className="text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold uppercase tracking-[0.04em] leading-[1.02] bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent"
+              style={{
+                filter: "drop-shadow(0 14px 30px rgba(0, 0, 0, 0.78))",
+              }}
+            >
+              {portfolio.profile.name}
+            </h2>
 
-          <p
-            ref={roleRef}
-            className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-sky-300"
-          >
-            {portfolio.profile.leadershipRole}
-          </p>
+            <div
+              ref={dividerRef}
+              className="w-28 h-px mx-auto md:mx-0 bg-gradient-to-r from-sky-300/80 via-slate-200/70 to-transparent origin-center md:origin-left"
+            />
+
+            <p
+              ref={titleRef}
+              className="text-lg sm:text-2xl font-medium tracking-wide text-slate-100"
+            >
+              {portfolio.profile.title}
+            </p>
+
+            <p
+              ref={roleRef}
+              className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-sky-300"
+            >
+              {portfolio.profile.leadershipRole}
+            </p>
+          </div>
         </div>
 
         {/* Discreet Sound Toggle & Skip Intro */}

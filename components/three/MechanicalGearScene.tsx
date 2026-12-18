@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useSyncExternalStore } from "react";
+import React, { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
@@ -339,6 +339,7 @@ function StaticGearFallback({ isDark }: { isDark: boolean }) {
 
 export default function MechanicalGearScene() {
   const { theme, mounted, motionEnabled } = useTheme();
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const isMobile = useSyncExternalStore(
     subscribeViewport,
     getIsMobile,
@@ -352,6 +353,24 @@ export default function MechanicalGearScene() {
 
   const isDark = theme === "dark";
 
+  // Fade out Hero background gears smoothly before reaching About cards so text stays crisp
+  useEffect(() => {
+    const updateFade = () => {
+      if (!wrapperRef.current) return;
+      const vh = Math.max(400, window.innerHeight || 800);
+      const y = window.scrollY;
+      const fadeStart = vh * 0.35;
+      const fadeEnd = vh * 0.95;
+      const ratio =
+        y <= fadeStart ? 1 : y >= fadeEnd ? 0 : 1 - (y - fadeStart) / (fadeEnd - fadeStart);
+      const baseOpacity = isDark ? 0.65 : 0.52;
+      wrapperRef.current.style.opacity = String(Number((baseOpacity * ratio).toFixed(3)));
+    };
+    updateFade();
+    window.addEventListener("scroll", updateFade, { passive: true });
+    return () => window.removeEventListener("scroll", updateFade);
+  }, [isDark]);
+
   if (!mounted || !webglSupported) {
     return <StaticGearFallback isDark={isDark} />;
   }
@@ -359,11 +378,11 @@ export default function MechanicalGearScene() {
   return (
     <WebGLErrorBoundary fallback={<StaticGearFallback isDark={isDark} />}>
       <div
+        ref={wrapperRef}
         aria-hidden="true"
-        className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-500 ${
-          isDark ? "opacity-65" : "opacity-52"
-        }`}
+        className="fixed inset-0 -z-10 pointer-events-none transition-opacity duration-200"
         style={{
+          opacity: isDark ? 0.65 : 0.52,
           maskImage: isMobile
             ? "radial-gradient(ellipse 90% 60% at 62% 78%, black 25%, rgba(0,0,0,0.3) 65%, transparent 98%)"
             : "radial-gradient(ellipse 72% 84% at 75% 46%, black 34%, rgba(0,0,0,0.32) 72%, transparent 98%)",

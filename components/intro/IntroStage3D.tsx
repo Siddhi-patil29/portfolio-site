@@ -11,6 +11,7 @@ import {
   getWebGLSupported,
   WebGLErrorBoundary,
 } from "../three/gearGeometry";
+import Portrait3DFigure from "../three/Portrait3DFigure";
 
 interface IntroSceneProps {
   elapsedRef: React.MutableRefObject<number>;
@@ -33,9 +34,8 @@ function AtmosphericMotes({ count }: { count: number }) {
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      // Deterministic golden-angle cylindrical scatter
       const angle = i * 2.39996;
-      const radius = 1.6 + ((i * 37) % 100) * 0.065;
+      const radius = 1.8 + ((i * 37) % 100) * 0.065;
       const y = (((i * 53) % 100) / 100 - 0.5) * 6.8;
       const z = (((i * 71) % 100) / 100 - 0.5) * 9.5;
       arr[i * 3] = Math.cos(angle) * radius;
@@ -47,7 +47,7 @@ function AtmosphericMotes({ count }: { count: number }) {
 
   useFrame((state, delta) => {
     if (pointsRef.current) {
-      pointsRef.current.rotation.y += delta * 0.025;
+      pointsRef.current.rotation.y += delta * 0.024;
       pointsRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.18) * 0.04;
     }
   });
@@ -55,17 +55,14 @@ function AtmosphericMotes({ count }: { count: number }) {
   return (
     <points ref={pointsRef}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         color="#cbd5e1"
         size={0.036}
         sizeAttenuation
         transparent
-        opacity={0.34}
+        opacity={0.32}
         depthWrite={false}
       />
     </points>
@@ -83,37 +80,39 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
   const floatGroupRef = useRef<THREE.Group | null>(null);
   const floorRef = useRef<THREE.Mesh | null>(null);
 
+  const portraitOpacityRef = useRef(0);
+  const portraitScaleRef = useRef(0.76);
+
   const keyLightRef = useRef<THREE.DirectionalLight | null>(null);
   const rimLightRef = useRef<THREE.PointLight | null>(null);
   const ambientLightRef = useRef<THREE.AmbientLight | null>(null);
 
   const spinRef = useRef(0);
 
-  // GSAP-choreographed motion state (mutated smoothly without React re-renders)
   const animState = useMemo(
     () => ({
-      camX: 4.8,
-      camY: -1.65,
-      camZ: 5.5,
-      lookX: 0.2,
-      lookY: -0.15,
-      lookZ: -0.4,
+      camX: 4.5,
+      camY: -1.45,
+      camZ: 5.6,
+      lookX: 0.1,
+      lookY: -0.1,
+      lookZ: -0.3,
       rootX: 0,
       rootY: 0,
-      rootZ: -0.6,
+      rootZ: -0.8,
       rootScale: 0.88,
-      rootRotX: 0.24,
-      rootRotY: -0.42,
-      centralZ: -2.4,
+      rootRotX: 0.22,
+      rootRotY: -0.38,
+      centralZ: -2.2,
       centralScale: 0.78,
-      axleZ: 4.6,
-      axleSpinBoost: 0,
-      statorZ: -5.0,
+      axleZ: 4.4,
+      statorZ: -4.8,
       statorScale: 1.24,
-      pinionProgress: 0, // 0 = dispersed outer guides, 1 = meshed at pitch radius
+      pinionProgress: 0,
+      portraitOpacity: 0,
+      portraitScale: 0.82,
       lightRamp: 0,
       whiteDissolve: 0,
-      floatOpacity: 0.85,
     }),
     []
   );
@@ -128,12 +127,11 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
   );
   const floatingElements = useMemo(
     () => [
-      { pos: [-4.2, 1.9, -2.4] as [number, number, number], scale: 0.42, speed: 0.45 },
-      { pos: [4.1, -1.6, -1.9] as [number, number, number], scale: 0.36, speed: -0.38 },
-      { pos: [-3.6, -2.0, 1.2] as [number, number, number], scale: 0.32, speed: 0.52 },
-      { pos: [3.9, 2.2, 0.9] as [number, number, number], scale: 0.28, speed: -0.48 },
-      { pos: [0.4, 2.9, -3.5] as [number, number, number], scale: 0.34, speed: 0.35 },
-      { pos: [-2.1, 2.7, 1.9] as [number, number, number], scale: 0.24, speed: -0.4 },
+      { pos: [-4.2, 1.9, -2.4] as [number, number, number], scale: 0.4, speed: 0.42 },
+      { pos: [4.2, -1.5, -1.9] as [number, number, number], scale: 0.34, speed: -0.38 },
+      { pos: [-3.5, -2.1, 1.1] as [number, number, number], scale: 0.3, speed: 0.48 },
+      { pos: [4.0, 2.2, 0.8] as [number, number, number], scale: 0.28, speed: -0.45 },
+      { pos: [0.3, 2.9, -3.5] as [number, number, number], scale: 0.32, speed: 0.35 },
     ],
     []
   );
@@ -182,113 +180,120 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
   useEffect(() => {
     const tl = gsap.timeline({ paused: true });
 
-    // Stage 1 (0.0 -> 2.8s): Emerge from charcoal depth, camera sweep from low oblique profile
+    // Stage 1 (0 -> 2.7s): Charcoal mechanical emergence & low oblique fly-in
     tl.to(
       animState,
       {
-        camX: 2.2,
-        camY: 1.15,
+        camX: 2.1,
+        camY: 1.05,
         camZ: 6.2,
-        lookX: 0.0,
+        lookX: 0.2,
         lookY: 0.05,
         lookZ: 0.0,
         rootRotX: 0.14,
         rootRotY: -0.18,
-        rootScale: 0.96,
+        rootScale: 0.94,
         centralZ: 0,
         centralScale: 1,
         lightRamp: 1,
-        duration: 2.7,
+        duration: 2.6,
         ease: "power3.inOut",
       },
       0
     );
 
-    // Machined turbine drive shaft slides cleanly into bore (0.5 -> 3.3s)
     tl.to(
       animState,
       {
         axleZ: 0.06,
-        axleSpinBoost: 1,
-        duration: 2.7,
+        duration: 2.6,
         ease: "power3.out",
       },
-      0.55
+      0.5
     );
 
-    // Precision stator bearing ring advances and locks around assembly (0.9 -> 3.7s)
     tl.to(
       animState,
       {
         statorZ: -0.22,
         statorScale: 1.0,
-        duration: 2.8,
+        duration: 2.7,
         ease: "expo.out",
       },
-      0.95
+      0.9
     );
 
-    // Stage 2 (1.8 -> 4.8s): 3 Planetary Pinions converge radially/axially into synchronized mesh
+    // Stage 2 (1.6 -> 4.3s): Planetary pinions lock into mesh while drivetrain glides smoothly right
     tl.to(
       animState,
       {
         pinionProgress: 1,
-        duration: 2.9,
+        duration: 2.6,
         ease: "power3.inOut",
       },
-      1.8
+      1.6
     );
 
-    // Stage 3 (2.7 -> 5.6s): Orbit into commanding architectural front-three-quarter frame
-    // Lift mechanical assembly slightly upward so coordinated identity typography sits crisply below
     tl.to(
       animState,
       {
-        camX: -0.75,
-        camY: 0.2,
-        camZ: 7.1,
-        lookX: 0.0,
-        lookY: -0.15,
-        lookZ: 0.0,
-        rootX: 0.15,
-        rootY: isMobile ? 0.65 : 0.42,
-        rootRotX: 0.2,
-        rootRotY: -0.24,
-        duration: 2.9,
+        camX: -0.55,
+        camY: 0.15,
+        camZ: 6.9,
+        lookX: isMobile ? 0 : 0.25,
+        lookY: -0.05,
+        lookZ: 0.2,
+        rootX: isMobile ? 0.15 : 1.55,
+        rootY: isMobile ? 0.55 : 0.08,
+        rootZ: -1.45,
+        rootScale: isMobile ? 0.78 : 0.88,
+        rootRotX: 0.16,
+        rootRotY: -0.28,
+        duration: 2.6,
         ease: "power2.inOut",
       },
-      2.7
+      2.6
     );
 
-    // Stage 4 (5.6 -> 8.2s): Controlled steady orbit during full identity presence
+    // Stage 3 (2.8 -> 4.8s): Layered 3D Studio Portrait Cutout rises cleanly in front of drivetrain
+    tl.to(
+      animState,
+      {
+        portraitOpacity: 1,
+        portraitScale: 1,
+        duration: 1.6,
+        ease: "power3.out",
+      },
+      2.85
+    );
+
+    // Stage 4 (5.2 -> 8.2s): Gentle hero camera drift beside dimensional portrait & rotating assembly
     tl.to(
       animState,
       {
         camX: 0.15,
         camY: 0.08,
-        camZ: 6.75,
-        lookY: -0.22,
-        rootRotY: -0.1,
-        duration: 2.6,
+        camZ: 6.65,
+        rootRotY: -0.14,
+        duration: 3.0,
         ease: "sine.inOut",
       },
-      5.6
+      5.2
     );
 
-    // Stage 5 (8.2 -> 10.0s): Continuous transition into Pure White Hero studio
-    // Assembly glides smoothly right/back as studio atmosphere turns clean white
+    // Stage 5 (8.2 -> 10.0s): Continuous pull-back & studio transition into Pure White homepage
     tl.to(
       animState,
       {
-        camX: 1.4,
+        camX: 1.35,
         camY: 0.15,
-        camZ: 9.8,
-        rootX: isMobile ? 0.9 : 2.35,
-        rootY: 0.05,
-        rootZ: -2.0,
-        rootScale: 0.78,
+        camZ: 9.6,
+        rootX: isMobile ? 0.8 : 2.35,
+        rootZ: -2.2,
+        rootScale: 0.76,
+        portraitOpacity: 0,
+        portraitScale: 1.06,
         whiteDissolve: 1,
-        floatOpacity: 0,
         duration: 1.8,
         ease: "power2.inOut",
       },
@@ -316,8 +321,11 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
       timelineRef.current.time(t, false);
     }
 
-    // Continuous coordinated gear train rotation
-    const spinRate = 0.18 + animState.lightRamp * 0.14 - animState.whiteDissolve * 0.06;
+    portraitOpacityRef.current = animState.portraitOpacity;
+    portraitScaleRef.current = animState.portraitScale;
+
+    const spinRate =
+      0.18 + animState.lightRamp * 0.14 - animState.whiteDissolve * 0.06;
     spinRef.current -= delta * spinRate;
     const angle = spinRef.current;
 
@@ -350,12 +358,11 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         zOffset
       );
       pinion.scale.setScalar(THREE.MathUtils.lerp(0.65, 1.0, p));
-      // Inverse 24:12 gear mesh ratio (-2x) with alternating tooth phase
       pinion.rotation.z = -angle * (24 / 12) + Math.PI / 12 + idx * 0.12;
     });
 
     if (worldRootRef.current) {
-      const mobileScale = isMobile ? 0.62 : 0.9;
+      const mobileScale = isMobile ? 0.58 : 0.88;
       worldRootRef.current.position.set(
         animState.rootX,
         animState.rootY,
@@ -379,19 +386,18 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
       });
     }
 
-    // Dynamic lighting & continuous charcoal -> pure white studio dissolve
     if (keyLightRef.current) {
-      keyLightRef.current.intensity = 1.4 + animState.lightRamp * 1.4 + animState.whiteDissolve * 1.1;
+      keyLightRef.current.intensity =
+        1.45 + animState.lightRamp * 1.25 + animState.whiteDissolve * 1.1;
     }
     if (rimLightRef.current) {
       rimLightRef.current.intensity =
-        (1.0 + animState.lightRamp * 1.6) * (1 - animState.whiteDissolve * 0.7);
+        (1.0 + animState.lightRamp * 1.45) * (1 - animState.whiteDissolve * 0.7);
     }
     if (ambientLightRef.current) {
-      ambientLightRef.current.intensity = 0.58 + animState.whiteDissolve * 1.25;
+      ambientLightRef.current.intensity = 0.68 + animState.whiteDissolve * 1.2;
     }
 
-    // Interpolate background & fog continuously at end of timeline
     const d = animState.whiteDissolve;
     const activeColor = CHARCOAL_BG.clone();
     if (d <= 0.45) {
@@ -408,13 +414,12 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
 
     if (floorRef.current) {
       const mat = floorRef.current.material as THREE.MeshStandardMaterial;
-      mat.opacity = 0.65 * (1 - d);
+      mat.opacity = 0.62 * (1 - d);
     }
 
-    // Camera flight + subtle pointer parallax
     camera.position.set(
-      animState.camX + state.pointer.x * 0.18,
-      animState.camY + state.pointer.y * 0.12,
+      animState.camX + state.pointer.x * 0.16,
+      animState.camY + state.pointer.y * 0.1,
       animState.camZ
     );
     camera.lookAt(animState.lookX, animState.lookY, animState.lookZ);
@@ -429,14 +434,14 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         <group rotation={[-Math.PI / 5, 0, 0]}>
           <Lightformer
             form="rect"
-            intensity={3.0}
+            intensity={2.9}
             position={[2, 5.5, 5]}
             scale={[11, 3.6, 1]}
             color="#ffffff"
           />
           <Lightformer
             form="rect"
-            intensity={2.2}
+            intensity={2.1}
             position={[-6, 2, 4]}
             rotation={[0, Math.PI / 3, 0]}
             scale={[8, 3, 1]}
@@ -450,22 +455,14 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
             scale={[7, 2.5, 1]}
             color="#fde68a"
           />
-          <Lightformer
-            form="ring"
-            intensity={1.1}
-            position={[0, -5, 2]}
-            rotation={[-Math.PI / 2, 0, 0]}
-            scale={[6, 6, 1]}
-            color="#475569"
-          />
         </group>
       </Environment>
 
-      <ambientLight ref={ambientLightRef} intensity={0.58} />
+      <ambientLight ref={ambientLightRef} intensity={0.68} />
       <directionalLight
         ref={keyLightRef}
         position={[5.5, 7, 6]}
-        intensity={1.4}
+        intensity={1.45}
         color="#ffffff"
         castShadow
       />
@@ -476,7 +473,6 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         color="#7dd3fc"
       />
 
-      {/* Subtle architectural floor plane for shadow depth */}
       <mesh
         ref={floorRef}
         position={[0, -3.7, -1]}
@@ -489,14 +485,12 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
           metalness={0.55}
           roughness={0.72}
           transparent
-          opacity={0.65}
+          opacity={0.62}
         />
       </mesh>
 
-      {/* Atmospheric Floating Precision Dust Motes */}
-      <AtmosphericMotes count={isMobile ? 55 : 95} />
+      <AtmosphericMotes count={isMobile ? 50 : 88} />
 
-      {/* Floating Peripheral Precision Collars & Fasteners */}
       <group ref={floatGroupRef}>
         {floatingElements.map((item, idx) => (
           <group key={idx} position={item.pos} scale={item.scale}>
@@ -521,9 +515,8 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
         ))}
       </group>
 
-      {/* Core Assembling Mechanical Drivetrain */}
+      {/* Background Integrated Mechanical Drivetrain */}
       <group ref={worldRootRef}>
-        {/* 1. Central Bull Spur Gear (24T) */}
         <group ref={centralGearRef}>
           <mesh geometry={centralGeo} castShadow receiveShadow>
             <meshStandardMaterial
@@ -557,8 +550,7 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
           ))}
         </group>
 
-        {/* 2. Axial Splined Drive Shaft & Precision Rotor Hub */}
-        <group ref={axleGroupRef} position={[0, 0, 4.6]}>
+        <group ref={axleGroupRef} position={[0, 0, 4.4]}>
           <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
             <cylinderGeometry args={[0.38, 0.38, 1.35, 36]} />
             <meshStandardMaterial
@@ -586,8 +578,7 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
           </mesh>
         </group>
 
-        {/* 3. Outer Precision Stator Bearing Ring */}
-        <group ref={statorRingRef} position={[0, 0, -5.0]}>
+        <group ref={statorRingRef} position={[0, 0, -4.8]}>
           <mesh geometry={statorGeo} castShadow receiveShadow>
             <meshStandardMaterial
               color="#64748b"
@@ -612,7 +603,6 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
           ))}
         </group>
 
-        {/* 4. Three Planetary Pinion Gears (12T each) Converging into Mesh */}
         {PINION_ANGLES.map((_, idx) => (
           <group
             key={idx}
@@ -647,6 +637,18 @@ function IntroMechanicalWorld({ elapsedRef, isMobile }: IntroSceneProps) {
           </group>
         ))}
       </group>
+
+      {/* Seamless Cutout Volumetric 3D Portrait (Zero Rectangular Box Frame) */}
+      <Portrait3DFigure
+        src="/profile-kbtcoe.jpg"
+        height={isMobile ? 2.5 : 3.55}
+        position={isMobile ? [0.15, 0.52, 1.05] : [1.75, -0.22, 1.15]}
+        opacityRef={portraitOpacityRef}
+        scaleRef={portraitScaleRef}
+        parallaxStrength={1.15}
+        shadowColor="#020617"
+        shadowOpacity={0.34}
+      />
     </>
   );
 }
@@ -671,7 +673,7 @@ export default function IntroStage3D({
       <Canvas
         shadows
         dpr={isMobile ? [1, 1.25] : [1, 1.6]}
-        camera={{ position: [4.8, -1.65, 5.5], fov: 40 }}
+        camera={{ position: [4.5, -1.45, 5.6], fov: 40 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
       >
         <IntroMechanicalWorld elapsedRef={elapsedRef} isMobile={isMobile} />
