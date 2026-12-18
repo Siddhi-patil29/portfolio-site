@@ -79,7 +79,7 @@ html[data-intro-pending="1"] body::before {
   position: fixed;
   inset: 0;
   z-index: 49;
-  background-color: #06090f;
+  background-color: #10151e;
 }
 
 .studio-card {

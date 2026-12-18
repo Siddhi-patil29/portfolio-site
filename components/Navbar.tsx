@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Download, Menu, Moon, Sparkles, Sun, Waves, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { useTheme, type ThemeMode } from "./ThemeProvider";
@@ -63,23 +62,17 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-page)]/90 backdrop-blur-xl transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-          {/* Left: Avatar & Identity */}
+          {/* Left: Monogram & Identity (no photo or location clutter) */}
           <Link href="#hero" className="flex items-center gap-3 min-w-0">
-            <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[var(--border-hairline)] bg-white shrink-0">
-              <Image
-                src={portfolio.profile.profileImage}
-                alt={portfolio.profile.shortName}
-                fill
-                sizes="36px"
-                className="object-cover object-top"
-              />
-            </div>
+            <span className="w-9 h-9 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-center text-xs font-mono font-bold tracking-wider text-[var(--text-heading)] shrink-0 shadow-xs">
+              SP
+            </span>
             <div className="min-w-0">
               <span className="block text-sm font-semibold text-[var(--text-primary)] truncate">
                 {portfolio.profile.shortName}
               </span>
               <span className="hidden sm:block text-[11px] text-[var(--text-secondary)] truncate">
-                Nashik, India
+                Mechanical Engineering
               </span>
             </div>
           </Link>

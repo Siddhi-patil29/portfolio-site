@@ -1,11 +1,8 @@
 "use client";
 
-import { memo, useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Download, Expand, Eye, Mail } from "lucide-react";
+import { useState } from "react";
+import { ArrowDown, ArrowRight, Download, Eye, Mail } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { useTheme } from "./ThemeProvider";
 import ImageLightbox from "./ImageLightbox";
 
 const NAME_WORDS = [
@@ -14,68 +11,9 @@ const NAME_WORDS = [
   { text: "PATIL", metallic: true },
 ];
 
-const HeroPortrait = memo(function HeroPortrait({
-  motionEnabled,
-  onOpenLightbox,
-}: {
-  motionEnabled: boolean;
-  onOpenLightbox: () => void;
-}) {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (!motionEnabled) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rx: Number((-py * 10).toFixed(2)),
-      ry: Number((px * 12).toFixed(2)),
-    });
-  };
-
-  return (
-    <motion.div
-      animate={motionEnabled ? { y: [0, -5, 0] } : { y: 0 }}
-      transition={
-        motionEnabled
-          ? { duration: 4.6, repeat: Infinity, ease: "easeInOut" }
-          : { duration: 0 }
-      }
-      className="shrink-0"
-    >
-      <button
-        type="button"
-        onClick={onOpenLightbox}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-        aria-label="View profile photo full size"
-        style={{
-          transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-        }}
-        className="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-[var(--border-hairline)] bg-white shadow-[0_18px_36px_-14px_rgba(15,39,68,0.28)] dark:shadow-[0_18px_36px_-14px_rgba(0,0,0,0.75)] transition-transform duration-200 ease-out block"
-      >
-        <Image
-          src={portfolio.profile.profileImage}
-          alt={portfolio.profile.name}
-          fill
-          priority
-          sizes="112px"
-          className="object-cover object-top group-hover:scale-105 transition duration-300"
-        />
-        <span className="absolute bottom-1.5 right-1.5 p-1 rounded-full bg-black/65 text-white opacity-0 group-hover:opacity-100 transition">
-          <Expand size={10} />
-        </span>
-      </button>
-    </motion.div>
-  );
-});
-
 export default function Hero() {
   const { profile } = portfolio;
-  const { motionEnabled } = useTheme();
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [photoOpen, setPhotoOpen] = useState(false);
 
   return (
     <section
@@ -86,23 +24,6 @@ export default function Hero() {
         <div className="grid lg:grid-cols-12 gap-8 items-end">
           {/* Editorial Mechanical Identity over Integrated 3D Gears */}
           <div className="lg:col-span-8 space-y-5">
-            <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-              <HeroPortrait
-                motionEnabled={motionEnabled}
-                onOpenLightbox={() => setPhotoOpen(true)}
-              />
-
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
-                  <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
-                  <span>{profile.location}</span>
-                </div>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  KBTCOE, Nashik · Savitribai Phule Pune University
-                </p>
-              </div>
-            </div>
-
             <div className="space-y-2">
               <h1
                 aria-label={profile.name}
@@ -256,7 +177,7 @@ export default function Hero() {
         items={[
           {
             title: `${profile.shortName} – Resume`,
-            subtitle: `${profile.title} · KBTCOE, Nashik`,
+            subtitle: profile.title,
             src: profile.resumeUrl,
             kind: "pdf",
             downloadName: "Siddhi_Patil_Resume.pdf",
@@ -264,21 +185,6 @@ export default function Hero() {
         ]}
         activeIndex={resumeOpen ? 0 : null}
         onClose={() => setResumeOpen(false)}
-        onChangeIndex={() => {}}
-      />
-
-      <ImageLightbox
-        items={[
-          {
-            title: profile.name,
-            subtitle: `${profile.title} · KBTCOE, Nashik`,
-            src: profile.profileImage,
-            kind: "image",
-            downloadName: "Siddhi_Patil_Portrait.jpg",
-          },
-        ]}
-        activeIndex={photoOpen ? 0 : null}
-        onClose={() => setPhotoOpen(false)}
         onChangeIndex={() => {}}
       />
     </section>

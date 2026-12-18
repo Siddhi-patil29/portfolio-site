@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Volume2, VolumeX } from "lucide-react";
+import gsap from "gsap";
 import { portfolio } from "@/data/portfolio";
 import IntroStage3D from "./IntroStage3D";
+import {
+  AmbientIntroAudioController,
+  type IntroAudioState,
+} from "./AmbientIntroAudio";
 
 const INTRO_SESSION_KEY = "portfolio-intro-played";
 const TOTAL_DURATION_SEC = 10.0;
@@ -32,22 +35,12 @@ function shouldPlayIntroOnClient(): boolean {
   return true;
 }
 
-function WebGLUnavailableStage({ phase }: { phase: number }) {
+function WebGLUnavailableStage() {
   return (
-    <div className="absolute inset-0 bg-[#06090f] flex items-center justify-center">
-      {phase >= 1 && (
-        <div className="relative w-40 h-40 rounded-2xl overflow-hidden border-2 border-slate-500/60 shadow-2xl -translate-y-24">
-          <Image
-            src={portfolio.profile.profileImage}
-            alt={portfolio.profile.name}
-            fill
-            priority
-            sizes="160px"
-            className="object-cover object-top"
-          />
-        </div>
-      )}
-    </div>
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 bg-gradient-to-b from-[#10151e] via-[#151d2b] to-[#0d121a]"
+    />
   );
 }
 
@@ -58,13 +51,19 @@ export default function CinematicIntroOverlay() {
     () => false
   );
   const [dismissed, setDismissed] = useState(false);
-  // phase: 0 (0-2s darkness/gears), 1 (2-5s photo), 2 (5-7s name), 3 (7-9s identity), 4 (9-10s dissolve)
-  const [phase, setPhase] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [audioState, setAudioState] = useState<IntroAudioState>("muted");
+
   const elapsedRef = useRef(0);
-  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const audioRef = useRef<AmbientIntroAudioController | null>(null);
+  const audioFadedRef = useRef(false);
+
   const whiteCurtainRef = useRef<HTMLDivElement | null>(null);
-  const timerLabelRef = useRef<HTMLSpanElement | null>(null);
+  const identityGroupRef = useRef<HTMLDivElement | null>(null);
+  const nameRef = useRef<HTMLHeadingElement | null>(null);
+  const dividerRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLParagraphElement | null>(null);
+  const roleRef = useRef<HTMLParagraphElement | null>(null);
 
   const initialEligibility = mounted ? shouldPlayIntroOnClient() : false;
   const active = mounted && initialEligibility && !dismissed;
@@ -76,7 +75,13 @@ export default function CinematicIntroOverlay() {
     } catch {
       // ignore storage errors
     }
+    audioRef.current?.dispose();
+    audioRef.current = null;
     setDismissed(true);
+  }, []);
+
+  const handleToggleAudio = useCallback(() => {
+    audioRef.current?.toggleMute();
   }, []);
 
   useEffect(() => {
@@ -97,43 +102,100 @@ export default function CinematicIntroOverlay() {
     };
     window.addEventListener("keydown", onKeyDown);
 
+    // Initialize low-volume soothing ambient audio
+    const audioController = new AmbientIntroAudioController((next) => {
+      setAudioState(next);
+    });
+    audioRef.current = audioController;
+    audioController.start();
+
+    // Coordinated GSAP typography reveal timeline synced to elapsed time
+    const textTl = gsap.timeline({ paused: true });
+    if (
+      identityGroupRef.current &&
+      nameRef.current &&
+      dividerRef.current &&
+      titleRef.current &&
+      roleRef.current
+    ) {
+      gsap.set(identityGroupRef.current, { opacity: 0 });
+      gsap.set(nameRef.current, {
+        opacity: 0,
+        y: 34,
+        scale: 0.92,
+        rotateX: 22,
+        letterSpacing: "0.14em",
+      });
+      gsap.set(dividerRef.current, { opacity: 0, scaleX: 0 });
+      gsap.set(titleRef.current, { opacity: 0, y: 18 });
+      gsap.set(roleRef.current, { opacity: 0, y: 14 });
+
+      textTl
+        .to(
+          identityGroupRef.current,
+          { opacity: 1, duration: 0.4, ease: "power2.out" },
+          4.4
+        )
+        .to(
+          nameRef.current,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotateX: 0,
+            letterSpacing: "0.07em",
+            duration: 1.35,
+            ease: "power3.out",
+          },
+          4.5
+        )
+        .to(
+          dividerRef.current,
+          { opacity: 1, scaleX: 1, duration: 0.85, ease: "power2.out" },
+          5.3
+        )
+        .to(
+          titleRef.current,
+          { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
+          5.65
+        )
+        .to(
+          roleRef.current,
+          { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
+          6.15
+        )
+        // Smoothly exit as the 3D scene brightens into Pure White
+        .to(
+          identityGroupRef.current,
+          {
+            opacity: 0,
+            y: -14,
+            scale: 1.03,
+            duration: 1.0,
+            ease: "power2.inOut",
+          },
+          8.1
+        );
+    }
+
     const startTime = performance.now();
     let rafId = 0;
-    let lastPhase = 0;
 
-    // Fallback interval + rAF ensures smooth timer updates even under headless timer throttling
     const advanceAt = (now: number) => {
       const elapsed = Math.min(TOTAL_DURATION_SEC, (now - startTime) / 1000);
       elapsedRef.current = elapsed;
 
-      const nextPhase =
-        elapsed >= 9.0
-          ? 4
-          : elapsed >= 7.0
-            ? 3
-            : elapsed >= 5.0
-              ? 2
-              : elapsed >= 2.0
-                ? 1
-                : 0;
+      textTl.time(elapsed, false);
 
-      if (nextPhase !== lastPhase) {
-        lastPhase = nextPhase;
-        setPhase(nextPhase);
+      // Gentle audio fade-out before transition into homepage
+      if (elapsed >= 8.3 && !audioFadedRef.current) {
+        audioFadedRef.current = true;
+        audioController.fadeOut(1.55);
       }
 
-      if (progressBarRef.current) {
-        progressBarRef.current.style.width = `${(elapsed / TOTAL_DURATION_SEC) * 100}%`;
-      }
-
-      if (timerLabelRef.current) {
-        const secs = Math.min(10, Math.floor(elapsed)).toString().padStart(2, "0");
-        timerLabelRef.current.textContent = `00:${secs} / 00:10`;
-      }
-
-      // Smooth 9.0s -> 10.0s dissolve into Pure White homepage
+      // Smooth 8.6s -> 10.0s dissolve into Pure White portfolio homepage
       if (whiteCurtainRef.current) {
-        const fade = elapsed >= 9.0 ? Math.min(1, (elapsed - 9.0) / 0.95) : 0;
+        const fade = elapsed >= 8.6 ? Math.min(1, (elapsed - 8.6) / 1.35) : 0;
         whiteCurtainRef.current.style.opacity = String(fade);
       }
 
@@ -153,17 +215,19 @@ export default function CinematicIntroOverlay() {
     rafId = window.requestAnimationFrame(tick);
     const intervalId = window.setInterval(() => {
       advanceAt(performance.now());
-    }, 100);
+    }, 80);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.clearInterval(intervalId);
       window.removeEventListener("resize", updateViewport);
       window.removeEventListener("keydown", onKeyDown);
+      textTl.kill();
+      audioController.dispose();
+      audioRef.current = null;
     };
   }, [mounted, initialEligibility, completeIntro]);
 
-  // Remove overlay completely after completion so homepage has zero blocking layer
   if (!active) {
     return null;
   }
@@ -173,105 +237,101 @@ export default function CinematicIntroOverlay() {
       role="dialog"
       aria-modal="true"
       aria-label="Portfolio cinematic 3D introduction"
-      className="fixed inset-0 z-50 bg-[#06090f] text-white overflow-hidden select-none"
+      className="fixed inset-0 z-50 bg-[#10151e] text-white overflow-hidden select-none"
     >
-      {/* Full-Screen 3D WebGL Scene */}
+      {/* Continuous 3D Mechanical Assembly Scene */}
       <div className="absolute inset-0">
         <IntroStage3D
           elapsedRef={elapsedRef}
           isMobile={isMobile}
-          fallback={<WebGLUnavailableStage phase={phase} />}
+          fallback={<WebGLUnavailableStage />}
         />
       </div>
 
-      {/* Synchronized 3D Perspective Typography HUD (Acts 3 & 4: 5–9s) */}
-      <div className="relative z-10 h-full w-full pointer-events-none flex flex-col justify-between px-6 py-8 sm:px-10 sm:py-10">
-        {/* Top bar */}
-        <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-slate-300/80">
-          <span>Mechanical Engineering Portfolio</span>
-          <span ref={timerLabelRef}>00:00 / 00:10</span>
+      {/* Subtle Bottom Vignette so Typography Reads Cleanly Without Any Solid Boxes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0b0f17]/78 via-[#0b0f17]/28 to-transparent"
+      />
+
+      {/* Single Coordinated Identity Lockup + Discreet Sound & Skip Controls */}
+      <div className="relative z-10 h-full w-full pointer-events-none flex flex-col justify-end px-6 py-8 sm:px-10 sm:py-10">
+        <div
+          ref={identityGroupRef}
+          style={{ perspective: "1100px" }}
+          className="mb-10 sm:mb-14 text-center space-y-3 opacity-0"
+        >
+          <h2
+            ref={nameRef}
+            className="text-3xl sm:text-5xl md:text-6xl font-bold uppercase bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent"
+            style={{
+              filter: "drop-shadow(0 12px 28px rgba(0, 0, 0, 0.72))",
+            }}
+          >
+            {portfolio.profile.name}
+          </h2>
+
+          <div
+            ref={dividerRef}
+            className="w-28 h-px mx-auto bg-gradient-to-r from-transparent via-sky-300/75 to-transparent origin-center"
+          />
+
+          <p
+            ref={titleRef}
+            className="text-lg sm:text-2xl font-medium tracking-wide text-slate-100"
+          >
+            {portfolio.profile.title}
+          </p>
+
+          <p
+            ref={roleRef}
+            className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-sky-300"
+          >
+            {portfolio.profile.leadershipRole}
+          </p>
         </div>
 
-        {/* Lower-Center Dramatic 3D Depth Name & Professional Identity */}
-        <div className="mt-auto mb-12 sm:mb-16 text-center space-y-4">
-          {phase >= 1 && phase < 2 && (
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-xs sm:text-sm font-mono uppercase tracking-[0.26em] text-sky-300/90"
-            >
-              Siddhi Dattatray Patil · Identity
-            </motion.p>
-          )}
-
-          {phase >= 2 && (
-            <motion.div
-              initial={{
-                opacity: 0,
-                scale: 0.86,
-                y: 28,
-                rotateX: 28,
-              }}
-              animate={{
-                opacity: phase >= 4 ? 0 : 1,
-                scale: 1,
-                y: 0,
-                rotateX: 0,
-              }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformPerspective: 1100 }}
-              className="space-y-3"
-            >
-              <h2
-                className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-[0.06em] uppercase bg-gradient-to-b from-white via-slate-200 to-slate-400 bg-clip-text text-transparent"
-                style={{
-                  filter: "drop-shadow(0 10px 24px rgba(0, 0, 0, 0.85))",
-                }}
-              >
-                {portfolio.profile.name}
-              </h2>
-
-              {phase >= 3 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: phase >= 4 ? 0 : 1, y: 0 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-1.5"
-                >
-                  <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-sky-400/70 to-transparent mb-2.5" />
-                  <p className="text-lg sm:text-2xl font-medium tracking-wide text-slate-100">
-                    {portfolio.profile.title}
-                  </p>
-                  <p className="text-xs sm:text-base font-mono uppercase tracking-[0.16em] text-sky-300">
-                    {portfolio.profile.leadershipRole}
-                  </p>
-                </motion.div>
-              )}
-            </motion.div>
-          )}
-        </div>
-
-        {/* Bottom Progress & Skip Intro CTA */}
+        {/* Discreet Sound Toggle & Skip Intro */}
         <div className="flex items-center justify-between gap-4 pointer-events-auto">
-          <div className="flex-1 max-w-xs h-1 rounded-full bg-white/15 overflow-hidden">
-            <div
-              ref={progressBarRef}
-              className="h-full w-0 bg-gradient-to-r from-slate-300 to-sky-400"
-            />
-          </div>
+          {audioState !== "unsupported" ? (
+            <button
+              type="button"
+              onClick={handleToggleAudio}
+              aria-pressed={audioState === "playing"}
+              aria-label={
+                audioState === "playing"
+                  ? "Mute ambient audio"
+                  : "Enable ambient audio"
+              }
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-200 backdrop-blur-md transition"
+            >
+              {audioState === "playing" ? (
+                <>
+                  <Volume2 size={13} className="text-sky-300" />
+                  <span>Sound On</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX size={13} className="text-slate-300" />
+                  <span>{audioState === "blocked" ? "Enable Sound" : "Sound Off"}</span>
+                </>
+              )}
+            </button>
+          ) : (
+            <span />
+          )}
 
           <button
             type="button"
             onClick={completeIntro}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-mono uppercase tracking-wider text-white backdrop-blur-md transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-100 backdrop-blur-md transition"
           >
             Skip Intro <ArrowRight size={13} />
           </button>
         </div>
       </div>
 
-      {/* 9-10s Smooth Dissolve Into Pure White Portfolio Homepage */}
+      {/* Continuous Seamless Dissolve Veil Into Pure White Homepage */}
       <div
         ref={whiteCurtainRef}
         aria-hidden="true"

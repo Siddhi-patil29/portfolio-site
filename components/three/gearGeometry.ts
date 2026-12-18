@@ -125,6 +125,66 @@ export function buildPrecisionSpurGearGeometry(
   return extrude;
 }
 
+/**
+ * Generates an outer precision bearing flange / architectural stator ring with radially pierced weight-reduction slots.
+ */
+export function buildPrecisionStatorRingGeometry(options: {
+  outerRadius: number;
+  innerRadius: number;
+  thickness: number;
+  slotCount?: number;
+}): THREE.ExtrudeGeometry {
+  const { outerRadius, innerRadius, thickness, slotCount = 12 } = options;
+
+  const shape = new THREE.Shape();
+  shape.absarc(0, 0, outerRadius, 0, Math.PI * 2, false);
+
+  const innerHole = new THREE.Path();
+  innerHole.absarc(0, 0, innerRadius, 0, Math.PI * 2, true);
+  shape.holes.push(innerHole);
+
+  const midInner = innerRadius + (outerRadius - innerRadius) * 0.28;
+  const midOuter = outerRadius - (outerRadius - innerRadius) * 0.24;
+
+  if (slotCount > 0 && midOuter > midInner + 0.08) {
+    const slotSpan = (Math.PI * 2) / slotCount;
+    const halfArc = slotSpan * 0.26;
+    const segs = 6;
+
+    for (let i = 0; i < slotCount; i++) {
+      const center = i * slotSpan;
+      const startA = center - halfArc;
+      const endA = center + halfArc;
+      const hole = new THREE.Path();
+
+      hole.moveTo(Math.cos(startA) * midInner, Math.sin(startA) * midInner);
+      for (let s = 1; s <= segs; s++) {
+        const a = startA + ((endA - startA) * s) / segs;
+        hole.lineTo(Math.cos(a) * midInner, Math.sin(a) * midInner);
+      }
+      for (let s = segs; s >= 0; s--) {
+        const a = startA + ((endA - startA) * s) / segs;
+        hole.lineTo(Math.cos(a) * midOuter, Math.sin(a) * midOuter);
+      }
+      hole.closePath();
+      shape.holes.push(hole);
+    }
+  }
+
+  const extrude = new THREE.ExtrudeGeometry(shape, {
+    depth: thickness,
+    bevelEnabled: true,
+    bevelThickness: 0.025,
+    bevelSize: 0.02,
+    bevelSegments: 3,
+    curveSegments: 36,
+  });
+
+  extrude.center();
+  extrude.computeVertexNormals();
+  return extrude;
+}
+
 export class WebGLErrorBoundary extends Component<
   { fallback: React.ReactNode; children: React.ReactNode },
   { hasError: boolean }
